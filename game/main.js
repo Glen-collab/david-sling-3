@@ -365,7 +365,7 @@ const input2 = { now: {}, prev: {} };   // the second controller: the lamb (only
 function padState(p) { const m = mapFor(p); return m ? withStick(p, Object.fromEntries(BUTTONS.map(b => [b, padControl(p, m[b])]))) : defaultPadState(p); }
 // (Part Two) Player 2 on the keyboard: the number pad. p2Swap (key P, player2.js): the one controller plays Player 2
 const P2_KEYMAP = { up: ["Numpad8"], down: ["Numpad5", "Numpad2"], left: ["Numpad4"], right: ["Numpad6"], a: ["Numpad0"], b: ["NumpadDecimal"],
-  select: ["NumpadAdd"], start: [], x: ["Numpad3"], y: [], r: [], l: [] };
+  select: ["NumpadAdd"], start: [], x: ["Numpad3"], y: ["Numpad1"], r: [], l: [] };
 let p2Swap = false;
 function pollInput() {
   input2.prev = input2.now;

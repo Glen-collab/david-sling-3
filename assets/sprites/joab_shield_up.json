@@ -1,0 +1,18 @@
+{
+  "frames": 5,
+  "frame_w": 189,
+  "frame_h": 265,
+  "ms_per_frame": 40,
+  "loop": false,
+  "align": "feet",
+  "anchor_x": 102,
+  "anchor_y": 258,
+  "source": "joab_shield_run_block.mp4",
+  "video_frames": [
+    124,
+    126,
+    128,
+    130,
+    133
+  ]
+}

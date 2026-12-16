@@ -241,6 +241,7 @@ function tfShield() {   // ours, not the Bible's: how Abishai comes by his shiel
     { wait: 0.5 },
     tfSay("Abishai", "Their captain ran and left his shield behind. It's a good one."),
     { fn() { toast(`Abishai has a shield! Hold Y to raise it. It stops a blow from the front.`); } }, { wait: 2.6 },
+    ...(tfTwo() && p2.who === "joab" ? [tfSay("Joab", "They dropped more than one. I'll take this."), { fn() { toast("Player 2: Joab has a shield too! Hold Y (1 on the number pad) to raise it."); } }, { wait: 2.6 }] : []),
     { fn() { tfPart(tfNext()); } },
   ]);
 }
@@ -424,7 +425,8 @@ function tfStrike(e) {   // his spear, at one of the brothers
     if (o === david) { const b = david.inv <= 0 && heroBlock(david, e.x, e.cap);
       if (b) { if (b === "parry") { e.st = "stagger"; e.t = 0; e.kv = -e.dir * 160; tfTell("parry", "Just in time! He's off balance. Strike now!"); } continue; }
       if (david.inv <= 0) { const back = RTUNE.HIT.default; RTUNE.HIT.default = tfDiff().hit / DIFF.hit; hurtDavid(e.x); RTUNE.HIT.default = back; } }
-    else if (p2.inv <= 0) { p2.hitT = P2.HIT_T; p2.inv = P2.INV_T; p2.act = null; p2.vx = e.dir * P2.KNOCK; p2.vy = -420; p2.onGround = false; sfx("stone_hit", p2.x, 0.4, 0.7);
+    else { const b = p2.inv <= 0 && p2Block(e.x, e.cap); if (b) { if (b === "parry") { e.st = "stagger"; e.t = 0; e.kv = -e.dir * 160; } continue; } }
+    if (o === p2 && p2.inv <= 0) { p2.hitT = P2.HIT_T; p2.inv = P2.INV_T; p2.act = null; p2.vx = e.dir * P2.KNOCK; p2.vy = -420; p2.onGround = false; sfx("stone_hit", p2.x, 0.4, 0.7);
       if (tf.on) tf.line[e.f] = Math.max(1, tf.line[e.f] - 4); }   // (Joab has no hearts to lose: his line gives a little)
   }
 }

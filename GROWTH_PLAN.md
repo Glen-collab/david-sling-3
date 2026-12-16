@@ -2,7 +2,7 @@
 
 **Glen's idea, 2026-12-16:** we've never played as Abishai and the others before, and they only have a single jump. So let them level up: a double jump, then something more to earn in later stages, like a sword or a shield. Keep it in mind in every world's plan.
 
-The idea is approved. **Everything below is Claude's draft.** Built so far (2026-12-16): the double jump in Two Fronts (steps 1 and 2 of "First step"), on Glen's backflip clip. Abishai's shield and spear throw are built too (same day, on Glen's clips). Joab's shield and the rest aren't.
+The idea is approved. **Everything below is Claude's draft.** Built so far (2026-12-16): the double jump in Two Fronts (steps 1 and 2 of "First step"), on Glen's backflip clip. Abishai's shield and spear throw are built too (same day, on Glen's clips). Joab's shield, jump and backflip are in for Player 2. The rest isn't built.
 
 ## The rules
 1. **David starts skilled; his men start simple.** One jump, one weapon.
@@ -19,7 +19,7 @@ The idea is approved. **Everything below is Claude's draft.** Built so far (2026
 | Man | Starts with | Learns (move) | Earns (gear) |
 |---|---|---|---|
 | **Abishai** | spear (thrust, hard thrust, throw), one jump, sneak | World 3: **double jump** | World 3, before the last part of the battle: **shield**. World 7: **the giant's sword** |
-| **Joab** | sword, one jump, horn, climbs walls (Glen's clip, 2026-12-16) | World 3: double jump, with Abishai | World 3, at the end: **shield** |
+| **Joab** | sword, one jump, horn, climbs walls (Glen's clip, 2026-12-16) | World 3: double jump, with Abishai | World 3, before the last part of the battle, with Abishai: **shield** |
 | **Benaiah** | club, one jump, pushes heavy things | World 1: **double jump**, a backflip (Glen's clip, 2026-12-16), and perhaps a **ground pound** out of it | World 1: **the Egyptian's spear**, for longer reach |
 | **Uriah** | sword and shield, double jump | nothing new | nothing new: he is already faithful, and that's the point |
 | **Jonathan and Ahimaaz**, the priests' sons | fast, double jump, no weapon | World 6: **long running jump** | none: they carry a message, not a weapon |
@@ -56,10 +56,10 @@ New weapons replace what B does, so there's no weapon menu.
 ## First step: Two Fronts
 1. **The road:** add a ledge one jump can't reach. Abishai learns the double jump there, then uses it right away to get past a broken wall.
 2. **The battle:** he can leap over the front enemy and strike the captain from behind, where there's no shield. Today's way of winning still works.
-3. **Built: Abishai's shield.** Their captain runs at the end of part 3 and leaves his behind, so Abishai has it for part 4, the hardest. (Moved up from the end of the battle: new things get used right away.) Joab's waits for his clips.
+3. **Built: Abishai's shield.** Their captain runs at the end of part 3 and leaves his behind, so Abishai has it for part 4, the hardest. (Moved up from the end of the battle: new things get used right away.) Joab (Player 2) takes one up in the same scene.
 4. **Test again:** the bots must still win and lose as they should on Easy, Medium and Hard, and both Truths must still be reachable.
 
-**Clips needed from Glen:** Joab's flip, and Joab walking, running and blocking with a shield. (Abishai's and Benaiah's, and Joab's sword, came 2026-12-16. Joab's picture is turned over in the air until his comes.)
+**Clips from Glen:** all in for now (2026-12-16). Nice to have: Joab walking slowly behind his shield (his shield run, slowed, stands in).
 
 ## What the Bible says, and what's ours
 To check against the WEB before any words go in the game:

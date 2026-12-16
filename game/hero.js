@@ -27,9 +27,17 @@ const heroSpeed = (d, dir, target) => heroS.blockT > 0 ? d.vx * 0.9 : heroS.up ?
 function heroBlock(d, fromX, cap) {
   const H_ = heroS; if (!heroOn() || !H_.up || (fromX - d.x) * d.facing <= 0) return false;
   const parry = H_.upT < HERO.SHIELD.PARRY; H_.blockT = HERO.SHIELD.BLOCK; d.vx = -d.facing * (parry ? 0 : cap ? HERO.SHIELD.CAP_PUSH : HERO.SHIELD.PUSH);
+  shieldRing(d, parry); return parry ? "parry" : true;
+}
+function shieldRing(d, parry) {   // a blow rings on a shield (Player 2's too)
   sfx("stone_hit", d.x, parry ? 0.7 : 0.5, parry ? 1.9 : 1.4);
   for (let k = 0; k < (parry ? 16 : 7); k++) bits.push({ x: d.x + d.facing * 44, y: d.y - 74, vx: d.facing * Math.random() * 320, vy: (Math.random() - 0.7) * 340, life: 0.35, color: parry ? "#ffe27a" : "#fff0b0" });
-  return parry ? "parry" : true;
+}
+function shieldSheet(C, sp, t, upT, blockT) {   // [sheet, frame] behind it: either player
+  const S_ = C.shield; if (blockT > 0) return [S_.hit, Math.min(SPR[S_.hit].frames - 1, Math.floor((1 - blockT / HERO.SHIELD.BLOCK) * SPR[S_.hit].frames))];
+  if (sp > (HERO.SHIELD.WALK + HERO.SHIELD.RUN) / 2) return [S_.run, frameOf(S_.run, t)];
+  if (sp > 15) return [S_.walk, frameOf(S_.walk, t * (S_.WALK_K || 1))];
+  return [S_.up, Math.min(SPR[S_.up].frames - 1, Math.floor(upT * 1000 / SPR[S_.up].ms))];
 }
 const heroStill = () => !!heroS.act;
 const heroLunge = d => heroS.act && heroS.act.hard && heroS.act.t < heroS.act.m.time * 0.6 ? d.facing * HERO.HARD.step : 0;
@@ -74,12 +82,7 @@ function heroSheet(d) {   // [sheet, frame]
     const n = SPR[C.hit].frames, u = TUNE.HURT_INVINCIBLE * DIFF.inv - d.inv;
     if (d.inv > 0 && u >= 0 && (u < 0.45 || (n > 1 && u < HERO.HURT_T && sp < 40 && d.onGround && !H_.up && H_.hold <= 0))) return [C.hit, Math.min(n - 1, Math.floor(u / HERO.HURT_T * n))];
   }
-  if (H_.up && C.shield) {
-    const S_ = C.shield; if (H_.blockT > 0) return [S_.hit, Math.min(SPR[S_.hit].frames - 1, Math.floor((1 - H_.blockT / HERO.SHIELD.BLOCK) * SPR[S_.hit].frames))];
-    if (sp > (HERO.SHIELD.WALK + HERO.SHIELD.RUN) / 2) return [S_.run, frameOf(S_.run, H_.t)];
-    if (sp > 15) return [S_.walk, frameOf(S_.walk, H_.t)];
-    return [S_.up, Math.min(SPR[S_.up].frames - 1, Math.floor(H_.upT * 1000 / SPR[S_.up].ms))];
-  }
+  if (H_.up && C.shield) return shieldSheet(C, sp, H_.t, H_.upT, H_.blockT);
   if (d.state === "flip" && C.flipA) return [C.flipA, Math.min(SPR[C.flipA].frames - 1, Math.floor(d.t * 1000 / SPR[C.flipA].ms))];
   if (!d.onGround) { if (!C.jumpA) return C.airFrame; const n = SPR[C.jumpA].frames; return [C.jumpA, Math.max(1, Math.min(n - 2, Math.round((n - 1) / 2 + d.vy / 1000 * (n / 3))))]; }
   if (d.h === LOW_H && !C.crawlA && C.crouch) return C.crouch;
@@ -106,6 +109,6 @@ const heroHelp = () => [...(heroLeaps() ? ["Z / Space again in the air: a second
   `X = B: ${P2_CHARS[heroWho()].name}'s weapon. Hold it, then let go: a hard thrust that breaks a guard. Down or Up held: low or high`,
   ...(heroShield() ? ["G = Y, held: raise the shield. It stops a blow from the front. Raise it just in time and he's thrown off balance"] : []),
   "V or F = X: call your brother   Up by someone: talk   Shift = Select: the map, the card and the Journal",
-  "Player 2 (Joab): a second controller, or the number pad (8 4 5 6 move, 0 = A, . = B, 2 = X)",
+  "Player 2 (Joab): a second controller, or the number pad (8 4 5 6 move, 0 = A, . = B, 1 = Y, 3 = X)",
   "M: set up a controller   H: hide this",
 ];

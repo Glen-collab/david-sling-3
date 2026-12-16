@@ -1,0 +1,27 @@
+{
+  "frames": 14,
+  "frame_w": 214,
+  "frame_h": 271,
+  "ms_per_frame": 36,
+  "loop": false,
+  "align": "center",
+  "anchor_x": 107,
+  "anchor_y": 247,
+  "source": "joab_backflip.mp4",
+  "video_frames": [
+    70,
+    73,
+    76,
+    79,
+    82,
+    85,
+    88,
+    91,
+    94,
+    97,
+    100,
+    103,
+    106,
+    109
+  ]
+}

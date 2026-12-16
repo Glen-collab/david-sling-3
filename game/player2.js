@@ -75,10 +75,11 @@ const P2_CHARS = {
   },
 };
 // (Part Three) Joab, on Glen's clips (12-06, and 12-16: the sword, the slash, the run, hurt). His sword's on his belt till
-//  there's a fight (sword: those sheets; p2.sw, 0 to 1, is how far it's out: swordOut below). STAND-IN: his jump, a frame of his run
+//  there's a fight (sword: those sheets; p2.sw, 0 to 1, is how far it's out: swordOut below)
 P2_CHARS.joab = {
   name: "Joab", w: 34, h: 112, lowH: 0, walk: 265, run: 420, jump: 940, crawl: 0,
-  idle: "joab_idle", walkA: "joab_walk", runA: "joab_run", jumpA: null, airFrame: ["joab_run", 3], hit: "joab_hurt", talk: "joab_talk", wallA: "joab_wallclimb", ledgeA: "joab_ledge",
+  idle: "joab_idle", walkA: "joab_walk", runA: "joab_run", jumpA: "joab_jump", flipA: "joab_flip", hit: "joab_hurt", talk: "joab_talk", wallA: "joab_wallclimb", ledgeA: "joab_ledge",
+  shield: { up: "joab_shield_up", walk: "joab_shield_run", WALK_K: 0.55, run: "joab_shield_run", hit: "joab_shield_hit" },   // (walk: STAND-IN, his run, slower)
   sword: { idle: "joab_sword_idle", walk: "joab_sword_walk", run: "joab_sword_run", air: ["joab_sword_run", 3], put: "joab_sheathe", DRAW: 0.35, PUT: 0.8, WAIT: 1.2 },
   act: { sheet: "joab_slash", time: 0.45, from: 0.3, to: 0.75, kind: "melee", reach: [36, 114], y: [-112, -66] },
 };
@@ -213,6 +214,7 @@ function updateP2(dt) {
     toast(gone ? `Asahel has fallen (2 Samuel 2:23). Player 2 is ${P2C().name} now.` : `Player 2 is ${P2C().name} for now.`); } }
   if (david.deadT > 0 || inCutscene() || (typeof drill !== "undefined" && (drill.on || mash.on))) { p2.vx = 0; return; }   // (a drill: Player 2's hands are busy)
   const C = P2C(); p2.t += dt;
+  const wasUp = p2.up; p2.up = false; p2.blockT = Math.max(0, (p2.blockT || 0) - dt);
   p2.inv = Math.max(0, p2.inv - dt);
   // too far from David (left behind, run off ahead, or he went into a cave): back beside him
   const inCaveD = david.x >= MAIN_COLS * T, inCaveP = p2.x >= MAIN_COLS * T;
@@ -235,6 +237,8 @@ function updateP2(dt) {
     let target = dir * (p2.holdT > P2.RUN_DELAY ? (C.sprint && p2.holdT > 1.6 ? C.sprint : C.run) : C.walk);
     if (p2.low) target = dir * (C.crawl || 0);
     if (p2.act && p2.onGround) target = 0;
+    p2.up = p2HasShield() && held2("y") && !held2("b") && !pressed2("a") && !p2.act && p2.onGround && !p2.low;   // (Part Three) his shield: as Player 1's (hero.js)
+    if (p2.up) { const S_ = HERO.SHIELD; p2.upT = wasUp ? p2.upT + dt : 0; if (!wasUp) sfx("sling_throw", p2.x, 0.25, 0.7); target = p2.blockT > 0 ? p2.vx * 0.9 : dir * Math.min(Math.abs(target), p2.holdT > P2.RUN_DELAY ? S_.RUN : S_.WALK); }
     if (p2.slideT > 0) { p2.slideT -= dt; target = p2.vx * 0.985; }
     const acc = p2.onGround ? (dir ? P2.ACCEL : P2.FRICTION) : P2.ACCEL * 0.6;
     if (p2.slideT > 0) p2.vx = target;
@@ -462,6 +466,13 @@ function p2Gather(C, reach = 26) {
 }
 
 // animals that bite: a knock back, no heart lost
+const p2HasShield = () => !!(REGION_ON && REGION.heroShield && REGION.heroShield() && P2C().shield);
+// a blow from fromX: true if his shield took it; "parry": raised just in time (hero.js heroBlock, for Player 2)
+function p2Block(fromX, cap) {
+  if (!p2.up || (fromX - p2.x) * p2.facing <= 0) return false;
+  const S_ = HERO.SHIELD, parry = p2.upT < S_.PARRY; p2.blockT = S_.BLOCK; p2.vx = -p2.facing * (parry ? 0 : cap ? S_.CAP_PUSH : S_.PUSH); shieldRing(p2, parry);
+  return parry ? "parry" : true;
+}
 function p2Hurts() {
   if (p2.inv > 0 || p2.hitT > 0 || (region.trans && REGION_ON)) return;
   const C = P2C(), x0 = p2.x - C.w / 2, x1 = p2.x + C.w / 2, y0 = p2.y - (p2.low ? C.lowH : C.h), y1 = p2.y;
@@ -497,10 +508,13 @@ function p2Sheet() {   // [sheet, frame]
   if (p2.act && p2.act.m.seq) { const m = p2.act.m; return [m.sheet, m.seq[Math.min(m.seq.length - 1, Math.floor(p2.act.t / m.time * m.seq.length))]]; }
   if (p2.act) { const m = p2.act.m, n = SPR[m.sheet].frames; return [m.sheet, Math.min(n - 1, Math.floor(p2.act.t / m.time * n))]; }
   if (p2.hitT > 0 && C.hit) { const n = SPR[C.hit].frames; return [C.hit, Math.min(n - 1, Math.floor((1 - p2.hitT / P2.HIT_T) * n))]; }
+  if (p2.up) return shieldSheet(C, Math.abs(p2.vx), now, p2.upT, p2.blockT);
+  if (p2.flipT > 0 && !p2.onGround && C.flipA) { const n = SPR[C.flipA].frames; return [C.flipA, Math.min(n - 1, Math.floor((1 - p2.flipT / P2.FLIP_T) * n))]; }
   if (p2.slideT > 0) return [C.slideA, p2.slideT > 0.45 ? 1 : p2.slideT > 0.12 ? 3 : 4];
   if (!p2.onGround) {
+    if (C.sword && p2.sw > 0.5) return C.sword.air;
     if (C.jumpA) { const n = SPR[C.jumpA].frames; return [C.jumpA, Math.max(1, Math.min(n - 2, Math.round((n - 1) / 2 + p2.vy / 1000 * (n / 3))))]; }
-    return C.sword && p2.sw > 0.5 ? C.sword.air : C.airFrame;
+    return C.airFrame;
   }
   if (p2.low) {
     if (C.crawlA) return [C.crawlA, Math.abs(p2.vx) > 10 ? frameOf(C.crawlA, now) : 0];
@@ -518,7 +532,7 @@ function drawP2(camX) {
   if (!p2.on || WORLD !== 9 || p2.hide) return;
   const [nm, i] = p2Sheet(); if (!SPR[nm]) return;
   const blink = p2.inv > 0 && Math.floor(performance.now() / 80) % 2;
-  if (p2.flipT > 0 && !p2.onGround && !p2.act) {   // (a man with no flip clip yet, Joab: his picture in the air, turned over)
+  if (p2.flipT > 0 && !p2.onGround && !p2.act && !P2C().flipA) {   // (a man with no flip clip: his picture in the air, turned over)
     const y0 = p2.y - P2C().h * 0.5; ctx.save(); ctx.translate(Math.round(p2.x - camX), Math.round(y0)); ctx.rotate(-p2.facing * (1 - p2.flipT / P2.FLIP_T) * Math.PI * 2); drawSprite(nm, i, 0, P2C().h * 0.5, p2.facing, 1, blink ? 0.45 : 1); ctx.restore();
   } else if (!p2DrawMove(P2C(), p2.x - camX, blink ? 0.45 : 1)) drawSprite(nm, i, p2.x - camX, p2.y, p2.facing, 1, blink ? 0.45 : 1);
   // a little "2" over his head, so a young player can find himself
