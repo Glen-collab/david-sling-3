@@ -83,6 +83,13 @@ P2_CHARS.joab = {
   sword: { idle: "joab_sword_idle", walk: "joab_sword_walk", run: "joab_sword_run", air: ["joab_sword_run", 3], put: "joab_sheathe", DRAW: 0.35, PUT: 0.8, WAIT: 1.2 },
   act: { sheet: "joab_slash", time: 0.45, from: 0.3, to: 0.75, kind: "melee", reach: [36, 114], y: [-112, -66] },
 };
+// King David himself (Glen's clips, 12-16: no crown on missions; king_crown_* are for Jerusalem). Tried out with ?hero=king; his
+//  sling and harp wait for clips, and so do a hurt and a climb. king_draw, king_guard and king_point are cut and not used yet
+P2_CHARS.king = {
+  name: "David", w: 34, h: 110, lowH: 72, walk: 265, run: 420, jump: 960, crawl: 0,
+  idle: "king_idle", walkA: "king_walk", runA: "king_run", jumpA: "king_jump", flipA: "king_flip", crouch: ["king_crouch", 3], talk: "king_point", pull: 1,
+  act: { sheet: "king_slash", seq: [1, 3, 4, 5, 6, 7, 8], time: 0.36, from: 0.4, to: 0.85, kind: "melee", reach: [36, 108], y: [-96, -70] },
+};
 // o (Player 2, or the Joab the game plays) draws his sword when there's a fight, and puts it away a moment after
 function swordOut(o, fight, dt) {
   const K = P2_CHARS.joab.sword; o.calm = fight ? 0 : (o.calm || 0) + dt;

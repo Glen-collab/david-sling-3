@@ -1,0 +1,23 @@
+{
+  "frames": 10,
+  "frame_w": 114,
+  "frame_h": 246,
+  "ms_per_frame": 110,
+  "loop": false,
+  "align": "feet",
+  "anchor_x": 39,
+  "anchor_y": 239,
+  "source": "king_jump_flip.mp4",
+  "video_frames": [
+    33,
+    29,
+    25,
+    21,
+    17,
+    9,
+    17,
+    21,
+    25,
+    29
+  ]
+}

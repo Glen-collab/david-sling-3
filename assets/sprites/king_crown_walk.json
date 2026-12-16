@@ -1,0 +1,27 @@
+{
+  "frames": 14,
+  "frame_w": 156,
+  "frame_h": 249,
+  "ms_per_frame": 72,
+  "loop": true,
+  "align": "feet",
+  "anchor_x": 70,
+  "anchor_y": 242,
+  "source": "king_crown_walk_run.mp4",
+  "video_frames": [
+    68,
+    70,
+    72,
+    74,
+    77,
+    79,
+    81,
+    83,
+    85,
+    87,
+    89,
+    92,
+    94,
+    96
+  ]
+}

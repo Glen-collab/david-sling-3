@@ -1,0 +1,22 @@
+{
+  "frames": 9,
+  "frame_w": 133,
+  "frame_h": 271,
+  "ms_per_frame": 70,
+  "loop": false,
+  "align": "feet",
+  "anchor_x": 49,
+  "anchor_y": 264,
+  "source": "king_sword.mp4",
+  "video_frames": [
+    17,
+    25,
+    33,
+    37,
+    41,
+    45,
+    49,
+    51,
+    53
+  ]
+}

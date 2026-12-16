@@ -22,7 +22,7 @@ def key_white(a):
 def key(d, n, white=False, keep=0.02, shade=False):   # keep: a loose piece smaller than this share of the biggest goes (specks; a spear in the air)
     a = np.asarray(Image.open(os.path.join(d, f"{n:03d}.png")).convert("RGB")).astype(float).copy()
     al = key_white(a) if white else key_green(a)
-    if shade: r, g, b = a[..., 0], a[..., 1], a[..., 2]; al[(g > 45) & (g > r * 1.3) & (g > b * 1.3)] = 0   # (shadows on the green; only for a man with no green on him)
+    if shade: r, g, b = a[..., 0], a[..., 1], a[..., 2]; al[(g > 45) & (g > r * 1.3) & (g > b * 1.3)] = 0; a[..., 1] = np.minimum(g, 0.75 * r + 0.25 * b)   # (shadows on the green, and its tint on blurred edges; only for a man with no green on him)
     lab, k = ndimage.label(al > 0.3); size = ndimage.sum(al > 0.3, lab, range(1, k + 1))
     al[(lab > 0) & ~np.isin(lab, 1 + np.where(size > keep * size.max())[0])] = 0
     im = Image.fromarray(a.clip(0, 255).astype(np.uint8)).convert("RGBA")

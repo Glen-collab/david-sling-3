@@ -1,0 +1,27 @@
+{
+  "frames": 14,
+  "frame_w": 172,
+  "frame_h": 243,
+  "ms_per_frame": 72,
+  "loop": true,
+  "align": "feet",
+  "anchor_x": 80,
+  "anchor_y": 235,
+  "source": "king_walk_run.mp4",
+  "video_frames": [
+    43,
+    45,
+    47,
+    49,
+    51,
+    53,
+    55,
+    57,
+    59,
+    61,
+    63,
+    65,
+    67,
+    69
+  ]
+}

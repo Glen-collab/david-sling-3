@@ -47,7 +47,7 @@ const TF = {
   GATE: [1700, 2000, 300],           // the fortress wall picture: its doorway, px from the picture's left, and its top
   K: { joab: 1, isr: 1.1, king: 1.15 },
 };
-const TF_HERO = new URLSearchParams(location.search).get("hero") === "benaiah" ? "benaiah" : "abishai";   // (testing: ?hero=benaiah tries him here before his own world's built; the words stay Abishai's)
+const TF_HERO = (h => ["benaiah", "king"].includes(h) ? h : "abishai")(new URLSearchParams(location.search).get("hero"));   // (testing: ?hero=benaiah or ?hero=king tries him here before his own world's built; the words stay Abishai's)
 // each side's sheets. wind / thrust: [sheet, first frame, last frame]
 const TF_ART = {
   sy: { idle: "raider_idle", walk: "raider_walk", run: "raider_run", wind: ["raider_attack", 5, 6], thrust: ["raider_attack", 0, 3], hit: "raider_hit", flee: "raider_flee", k: 1 },
