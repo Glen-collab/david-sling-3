@@ -42,6 +42,7 @@ const TF = {
     { id: "tf_p4", am: { n: 999, max: 2 }, sy: { n: 13, max: 6, every: 0.35, from: 900, cap: true }, horn: true, last: true, say: "Both at once! Help Joab break the Syrians (left)." },
   ],
   WALL: 1040,                        // ...and the part of it used: from this far along it, a corner tower at its end
+  LEAP: { AT: 70, H: 6, LOST: 1.1 },   // the wall across the road: its column, how many tiles high; a man leapt over loses sight of him for this many s
   GATE: [1700, 2000, 300],           // the fortress wall picture: its doorway, px from the picture's left, and its top
   K: { joab: 1, isr: 1.1, king: 1.15 },
 };
@@ -94,6 +95,7 @@ const TWOFRONTS = {
     "A steadfast heart": [["tf_truth_courage", "A Truth over the middle of the battle"], ["tf_end", "He held the gate until they ran"]],
   },
   hero: () => "abishai",
+  heroLeap: () => tfHas("tf_leap") || tfHas("tf_road"),   // the double jump, learned at the broken wall (tf_road: a game saved before there was one)
   split: () => !!region.room && region.room.id === "field",
   p2Apart: () => !!region.room && region.room.id === "field",
   build: R => tfBuild(R), enter: r => tfEnter(r), update: (dt, r) => tfUpdate(dt, r),
@@ -135,6 +137,7 @@ function tfBuild(R) {
   rLedge("road", c + 52, 500, 4); rLedge("road", c + 46, 400, 4); rLedge("road", c + 40, 305, 4); rLedge("road", c + 31, 250, 5);
   oliveRow(c + 47, Math.floor(400 / T) - 1, 2);
   rRelic("tf_truth_kindness", "truth", c + 32, 250 / T - 1, "“I will show kindness to Hanun the son of Nahash, as his father showed kindness to me.” (2 Samuel 10:2)");
+  block(c + TF.LEAP.AT, GR - TF.LEAP.H, 3, TF.LEAP.H, 1); for (let x = 0; x < 3; x++) for (let y = 1; y <= TF.LEAP.H; y++) artSolid.add((c + TF.LEAP.AT + x) + "," + (GR - y));   // (Glen 12-16: the men level up) too high for one jump: here he learns the second
   rLedge("road", c + 84, 500, 5); oliveRow(c + 85, Math.floor(500 / T) - 1, 3);
   campfire(c + 104, GR - 1);
   oliveRow(c + 96, 16, 4);
@@ -180,6 +183,14 @@ function tfCourt() {
     tfSay("", "When David heard of it, he sent Joab, and all the army of the mighty men. (2 Samuel 10:7)"),
     tfSay("Joab", "Abishai. Bring your spear, brother."),
     { fn() { regionAdd("taken", "tf_court"); toast("You are Abishai, Joab's brother. To the road (right)."); } },
+  ]);
+}
+function tfLeap() {   // ours, not the Bible's: how Abishai comes by his second jump
+  regionAdd("taken", "tf_leap");
+  rPlay([
+    tfSay("Abishai", "The wall has come down across the road. One jump won't clear that."),
+    tfSay("Abishai", "David used to go over higher than this, when we hid in the wilderness. He kicked off the air itself. Let me try."),
+    { fn() { if (typeof chime === "function") chime(3); toast("Abishai can double jump! Jump, then press jump again in the air."); } },
   ]);
 }
 function tfRoadEnd() {
@@ -254,6 +265,7 @@ function tfUpdate(dt, r) {
   if (tf.shut > 0) tf.shut -= dt;
   if (tf.ring) { tf.ring.t += dt; if (tf.ring.t > 1.2) tf.ring = null; }
   if (r.id === "court" && !tfHas("tf_court") && free && d.onGround && d.x > tfX("court", 12)) tfCourt();
+  if (r.id === "road" && !TWOFRONTS.heroLeap() && free && d.onGround && Math.abs(d.x - tfX("road", TF.LEAP.AT)) < 170) tfLeap();
   if (r.id === "road" && !tfHas("tf_road") && free && d.onGround && d.x > tfX("road", 108)) tfRoadEnd();
   if (r.id === "field") {
     J.on = !tfTwo();
@@ -340,6 +352,7 @@ function tfJoab(dt) {
 function tfTarget(e) {   // who he'd go for: the nearest of the brothers in reach of him
   let best = null;
   for (const o of e.room === "road" ? [david, ...(tfTwo() ? [p2] : [])] : tfLeaders()) {
+    if (e.room === "road" && (o.x < tfX("road", TF.LEAP.AT + 1.5)) !== (e.x < tfX("road", TF.LEAP.AT + 1.5))) continue;   // (the wall is between them)
     if (o === tf.joab) continue;   // (Joab, played by the game, trades blows at the line instead)
     const dx = Math.abs(o.x - e.x); if (dx < TF.SEE && Math.abs(o.y - e.y) < 110 && (!best || dx < Math.abs(best.x - e.x))) best = o;
   }
@@ -361,6 +374,11 @@ function tfFoeUpdate(e, dt, live) {
     if (e.t >= TF.LUNGE) { e.st = "rest"; e.t = 0; } return;
   }
   if (e.st === "rest") { if (e.t >= TF.REST * tfDiff().open) { e.st = "come"; e.t = 0; e.cool = 0.3 + Math.random() * 0.7; } return; }
+  // a brother turning over in the air above him: he loses sight of him, and stands looking the old way a moment, his back open
+  // (a plain jump over him: he watches it go by, and turns as the man lands)
+  for (const o of [david, ...(tfTwo() ? [p2] : [])]) { const dx = Math.abs(o.x - e.x); if (o.onGround || e.y - o.y < 70) continue;
+    if ((o === david ? david.flipUsed : p2.flipped) && dx < 260) e.lost = TF.LEAP.LOST; else if (dx < 200) return; }
+  if (e.lost > 0) { e.lost -= dt; return; }
   // go for a brother, if there's room around him
   const busy = tf.foes.filter(o => o !== e && o.room === e.room && o.atk === tg && ["wind", "lunge"].includes(o.st)).length;
   if (tg && (near < TF.REACH + 40 || e.post || e.slot < 2)) {
@@ -399,7 +417,7 @@ function tfHurt(e, dmg, fromX, hard) {
   const front = Math.sign(fromX - e.x) === e.dir, guard = e.cap && front && !["lunge", "rest", "stagger"].includes(e.st);
   e.inv = 0.3;
   const spark = (n, col) => { for (let k = 0; k < n; k++) bits.push({ x: e.x + e.dir * 24, y: e.y - 80, vx: (Math.random() - 0.5) * 360, vy: -Math.random() * 300, life: 0.4, color: col }); };
-  if (guard && !hard) { spark(8, "#fff0b0"); sfx("stone_hit", e.x, 0.5, 1.7); tfTell("guard", "His shield turned it. Hold B for a hard thrust, or strike when he lunges."); return; }
+  if (guard && !hard) { spark(8, "#fff0b0"); sfx("stone_hit", e.x, 0.5, 1.7); tfTell("guard", "His shield turned it. Hold B for a hard thrust, or leap over him and strike from behind."); return; }
   e.hp -= guard ? 1 : dmg; spark(7, "#e8c890"); sfx("stone_hit", e.x, 0.55, 0.95); e.flash = 0.12;
   if (e.hp <= 0) { if (fromX === david.x && david.deadT <= 0) david.hearts = Math.min(david.maxHearts, david.hearts + TF.CHEER); tfRun(e); return; }
   e.kv = Math.sign(e.x - fromX) * (hard ? 420 : 200); e.t = 0; e.st = guard ? "stagger" : "hit";
@@ -470,7 +488,22 @@ function tfWall(r, camX) {   // the city: its wall along the right of the field
   }
   return false;   // (the room's ground is still the earth tiles)
 }
+let tfWallPic = null;
+function tfBrokenWall(camX) {   // the wall across the road: the city wall's own stones, its top broken off, a few blocks at its foot
+  const x = tfX("road", TF.LEAP.AT) - camX, w = 3 * T, h = TF.LEAP.H * T;
+  if (!tfWallPic) {
+    const im = roomImg("w8/jerusalem/jvalley/fortress_wall.png"); if (!im || !im.naturalWidth) return;
+    const M = 70, c = tfWallPic = document.createElement("canvas"); c.width = w + M * 2; c.height = h + 40; const g = c.getContext("2d"), y0 = 24;
+    const stones = (pts, sx, sy, dx, dy, dw, dh) => { g.save(); g.beginPath(); pts.forEach(([a, b], i) => i ? g.lineTo(a, b) : g.moveTo(a, b)); g.closePath(); g.save(); g.clip(); g.drawImage(im, sx, sy, dw, dh, dx, dy, dw, dh); g.restore(); g.strokeStyle = "rgba(60,36,16,0.55)"; g.lineWidth = 3; g.lineJoin = "round"; g.stroke(); g.restore(); };
+    stones([[M, y0 + h], [M - 5, y0 + 130], [M, y0 + 60], [M + 2, y0 + 2], [M + 26, y0 - 4], [M + 30, y0 + 3], [M + 58, y0], [M + 62, y0 - 14], [M + 84, y0 - 12], [M + 88, y0 + 2], [M + w, y0 + 3], [M + w + 4, y0 + 70], [M + w, y0 + 140], [M + w + 5, y0 + h]], 330, 330, M - 8, y0 - 16, w + 16, h + 18);
+    const s = g.createLinearGradient(M, 0, M + w, 0); s.addColorStop(0, "rgba(214,150,80,0.20)"); s.addColorStop(0.55, "rgba(170,105,50,0.26)"); s.addColorStop(1, "rgba(80,44,18,0.5)"); g.globalCompositeOperation = "source-atop"; g.fillStyle = s; g.fillRect(0, 0, c.width, c.height);
+    g.globalCompositeOperation = "source-over";
+    const f = y0 + h; stones([[6, f + 2], [4, f - 24], [12, f - 32], [44, f - 30], [50, f - 20], [49, f + 2]], 420, 420, 0, f - 34, 56, 40); stones([[M + w + 12, f + 2], [M + w + 10, f - 20], [M + w + 40, f - 27], [M + w + 54, f - 16], [M + w + 54, f + 2]], 520, 470, M + w + 6, f - 30, 56, 40);
+  }
+  if (!tfOff(x)) ctx.drawImage(tfWallPic, Math.round(x - 70), GR * T - h - 24);
+}
 function tfDrawBack(camX) {
+  if (region.room && region.room.id === "road") tfBrokenWall(camX); else roomImg("w8/jerusalem/jvalley/fortress_wall.png");   // (its picture loading before he gets there)
   if (!region.room || region.room.id !== "field") return;
   // Israel's standard, in the middle: where a line breaks if it's pushed this far
   const x = tfMid() - camX, y = FOOT, w = Math.sin(performance.now() / 500) * 6; if (tfOff(x)) return;

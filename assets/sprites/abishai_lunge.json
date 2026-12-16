@@ -1,0 +1,24 @@
+{
+  "frames": 11,
+  "frame_w": 428,
+  "frame_h": 211,
+  "ms_per_frame": 45,
+  "loop": false,
+  "align": "feet",
+  "anchor_x": 149,
+  "anchor_y": 204,
+  "source": "abishai_thrust_step.mp4",
+  "video_frames": [
+    59,
+    65,
+    71,
+    77,
+    83,
+    88,
+    91,
+    94,
+    97,
+    100,
+    103
+  ]
+}

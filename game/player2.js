@@ -16,6 +16,7 @@ const P2 = {
   FAR: 0.62,          // more than this much of the screen from David, for FAR_T seconds: back beside him
   FAR_T: 1.6,
   HIT_T: 0.55,        // knocked back this long when an animal gets him
+  FLIP_T: 0.5,        // the second jump: one turn over in this long
   INV_T: 1.3,         // ...and safe this long after
   KNOCK: 300,
   RUN_DELAY: 0.55,    // as David: hold a direction this long to run
@@ -49,7 +50,8 @@ const P2_CHARS = {
     idle: "abishai_idle", walkA: "abishai_walk", runA: "abishai_walk", jumpA: "abishai_jump", hit: "abishai_hit",   // (Glen 11-08: jump and hit from his still sheet)
     climbA: "abishai_climb", ropeA: "abishai_rope", wallA: "abishai_wallclimb", swimA: "abishai_swim", treadA: "abishai_tread", ledgeA: "abishai_ledge",   // (Glen 11-08, his videos: back view on ladders; the rope frames picked by hand)
     crawlA: "abishai_sneak", talk: "abishai_talk",
-    act: { sheet: "abishai_thrust", time: 0.6, from: 0.3, to: 0.65, kind: "melee", reach: [40, 135], y: [-80, -24] },
+    act: { sheet: "abishai_jab", time: 0.6, from: 0.3, to: 0.65, kind: "melee", reach: [40, 135], y: [-80, -40] },   // (Glen 12-16, his clips: the jab; the step and thrust; the backflip, his second jump)
+    hardA: "abishai_lunge", pull: 1, flipA: "abishai_flip",
   },
   benaiah: {
     name: "Benaiah", w: 36, h: 118, lowH: 70, walk: 240, run: 380, jump: 900, crawl: 0, strong: true,
@@ -226,11 +228,14 @@ function updateP2(dt) {
     if (C.skidA && p2.onGround && !dir && Math.abs(p2.vx) > C.run * 0.9 && p2.skidT <= 0) p2.skidT = SPR[C.skidA].frames * 0.07;
     if (p2.skidT > 0) p2.skidT -= dt;
     // jump (A): a tap is a short hop; Asahel's running jump carries farther
-    if (pressed2("a") && p2.onGround && !p2.low) {
+    if (p2.onGround) p2.flipT = p2.flipped = 0; else if (p2.flipT > 0) p2.flipT = Math.max(0, p2.flipT - dt);
+    if (pressed2("a") && !p2.onGround && !p2.flipped && !(p2.leapT > 0) && REGION_ON && REGION.heroLeap && REGION.heroLeap()) {   // (Part Three) the second jump, learned together
+      p2.flipped = 1; p2.flipT = P2.FLIP_T; p2.vy = -TUNE.FLIP_SPEED; p2.act = null; sfx("jump", p2.x, 0.35, 1.4);
+    } else if (pressed2("a") && p2.onGround && !p2.low) {
       p2.vy = -C.jump; p2.onGround = false; sfx("jump", p2.x, 0.35, 1.15);
       if (C.longJump && Math.abs(p2.vx) > C.run * 0.8) p2.vx *= C.longJump;
     }
-    if (!held2("a") && p2.vy < -C.jump * 0.45 && !(p2.leapT > 0)) p2.vy = -C.jump * 0.45;   // (the leap out of the water is always a full one, as David's)
+    if (!held2("a") && p2.vy < -C.jump * 0.45 && !(p2.leapT > 0) && !p2.flipped) p2.vy = -C.jump * 0.45;   // (the leap out of the water is always a full one, as David's)
     p2Moves(C, dt);
   }
   p2.vy = Math.min(TUNE.MAX_FALL, p2.vy + TUNE.GRAVITY * dt);
@@ -496,7 +501,9 @@ function drawP2(camX) {
   if (!p2.on || WORLD !== 9 || p2.hide) return;
   const [nm, i] = p2Sheet(); if (!SPR[nm]) return;
   const blink = p2.inv > 0 && Math.floor(performance.now() / 80) % 2;
-  if (!p2DrawMove(P2C(), p2.x - camX, blink ? 0.45 : 1)) drawSprite(nm, i, p2.x - camX, p2.y, p2.facing, 1, blink ? 0.45 : 1);
+  if (p2.flipT > 0 && !p2.onGround && !p2.act) {   // (a man with no flip clip yet, Joab: his picture in the air, turned over)
+    const y0 = p2.y - P2C().h * 0.5; ctx.save(); ctx.translate(Math.round(p2.x - camX), Math.round(y0)); ctx.rotate(-p2.facing * (1 - p2.flipT / P2.FLIP_T) * Math.PI * 2); drawSprite(nm, i, 0, P2C().h * 0.5, p2.facing, 1, blink ? 0.45 : 1); ctx.restore();
+  } else if (!p2DrawMove(P2C(), p2.x - camX, blink ? 0.45 : 1)) drawSprite(nm, i, p2.x - camX, p2.y, p2.facing, 1, blink ? 0.45 : 1);
   // a little "2" over his head, so a young player can find himself
   const C = P2C(), hx = p2.x - camX, hy = p2.y - (p2.low ? C.lowH : C.h) - 30;
   ctx.save(); ctx.fillStyle = "rgba(255,215,90,0.92)"; ctx.beginPath(); ctx.moveTo(hx - 9, hy); ctx.lineTo(hx + 9, hy); ctx.lineTo(hx, hy + 10); ctx.closePath(); ctx.fill();

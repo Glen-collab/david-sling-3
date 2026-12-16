@@ -2,7 +2,7 @@
 
 **Glen's idea, 2026-12-16:** we've never played as Abishai and the others before, and they only have a single jump. So let them level up: a double jump, then something more to earn in later stages, like a sword or a shield. Keep it in mind in every world's plan.
 
-The idea is approved. **Everything below is Claude's draft**, and none of it is built yet.
+The idea is approved. **Everything below is Claude's draft.** Built so far (2026-12-16): the double jump in Two Fronts (steps 1 and 2 of "First step"), on Glen's backflip clip. Shields and the rest aren't built.
 
 ## The rules
 1. **David starts skilled; his men start simple.** One jump, one weapon.
@@ -57,7 +57,7 @@ New weapons replace what B does, so there's no weapon menu.
 3. **The end:** the brothers are each given a shield, used from World 6 on. After the battle is won, replaying it lets you use them.
 4. **Test again:** the bots must still win and lose as they should on Easy, Medium and Hard, and both Truths must still be reachable.
 
-**Clips needed from Glen:** Abishai's flip in the air; Abishai holding up a shield; the same two for Joab. The first build can spin Abishai's jump picture as a stand-in.
+**Clips needed from Glen:** Abishai holding up a shield; Joab's flip, and Joab holding up a shield. (Abishai's flip came 2026-12-16. Joab's picture is turned over in the air until his comes.)
 
 ## What the Bible says, and what's ours
 To check against the WEB before any words go in the game:

@@ -8,12 +8,12 @@ Last updated 2026-12-16. If you're a Claude Code session or ChatGPT, read this f
 - **King David (Glen, 2026-12-16, "probably" the look):** crown, red cape, purple robe, lion-armed throne. Originals in `Desktop\david-sling-3-art\king_david`: throne talk/rise/walk (used in the hall, cut by `tools/cut_throne.py`), walk to the throne and sit, and standing and commanding (not used yet: that clip has a short tunic, the others a long robe).
 - **Waiting on Glen:** playing Two Fronts; the words (every line that isn't Scripture is a draft); the art list in TWO_FRONTS_PLAN.md; the two questions at the end of GROWTH_PLAN.md; the game's own subtitle.
 
-- **The men level up (Glen's idea, 2026-12-16):** planned in GROWTH_PLAN.md, not built. Read it before planning any world.
+- **The men level up (Glen's idea, 2026-12-16):** planned in GROWTH_PLAN.md. Built so far: the double jump, learned at the broken wall on the road. Read it before planning any world.
 
 ## Next steps, in order
 1. Glen plays Two Fronts and says what to change.
 2. Run Part Two on the Raspberry Pi and note how smoothly it plays. No record of that test was found, and this game uses the same engine.
-3. The double jump in Two Fronts (GROWTH_PLAN.md, "First step"), once Glen says yes to the plan.
+3. The shields at the end of Two Fronts (GROWTH_PLAN.md, "First step"), once Glen says yes to the plan.
 4. Real art in place of the other stand-ins.
 5. Only then plan the next world in detail.
 
@@ -26,6 +26,7 @@ Last updated 2026-12-16. If you're a Claude Code session or ChatGPT, read this f
 - Tests need the server running (`python tools/serve.py 8768`):
   - `sh tools/tests/run.sh`: bots play the battle. `good`, `human` and `two` must win; `gate` (never helps Joab) and `idle` must lose. `&diff=easy` or `&diff=hard` in the address plays the other settings.
   - `tools/tests/looks.js`, `title.js`, `crawl.js`: pictures to look at, through `tools/shot.mjs`.
+  - `tools/tests/leap.js`: learning the double jump, the wall, and leaping over the captain.
   - `tools/live.mjs`: the real page with real key presses.
 
 ## Who does what

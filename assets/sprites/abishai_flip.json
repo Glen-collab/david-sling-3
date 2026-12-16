@@ -1,0 +1,30 @@
+{
+  "frames": 17,
+  "frame_w": 187,
+  "frame_h": 225,
+  "ms_per_frame": 35,
+  "loop": false,
+  "align": "center",
+  "anchor_x": 89,
+  "anchor_y": 208,
+  "source": "abishai_backflip.mp4",
+  "video_frames": [
+    84,
+    87,
+    90,
+    93,
+    96,
+    99,
+    102,
+    105,
+    108,
+    111,
+    114,
+    117,
+    120,
+    123,
+    126,
+    129,
+    132
+  ]
+}

@@ -12,6 +12,18 @@ window.SPRITE_DATA = {
   "ay": 242,
   "align": "feet"
  },
+ "abishai_flip": {
+  "src": "../assets/sprites/abishai_flip.png",
+  "frames": 17,
+  "w": 187,
+  "h": 225,
+  "ms": 35,
+  "loop": false,
+  "pingpong": false,
+  "ax": 89,
+  "ay": 208,
+  "align": "center"
+ },
  "abishai_hit": {
   "src": "../assets/sprites/abishai_hit.png",
   "frames": 1,
@@ -34,6 +46,18 @@ window.SPRITE_DATA = {
   "pingpong": false,
   "ax": 80,
   "ay": 285,
+  "align": "feet"
+ },
+ "abishai_jab": {
+  "src": "../assets/sprites/abishai_jab.png",
+  "frames": 10,
+  "w": 409,
+  "h": 203,
+  "ms": 60,
+  "loop": false,
+  "pingpong": false,
+  "ax": 149,
+  "ay": 196,
   "align": "feet"
  },
  "abishai_jump": {
@@ -70,6 +94,18 @@ window.SPRITE_DATA = {
   "pingpong": false,
   "ax": 144,
   "ay": 222,
+  "align": "feet"
+ },
+ "abishai_lunge": {
+  "src": "../assets/sprites/abishai_lunge.png",
+  "frames": 11,
+  "w": 428,
+  "h": 211,
+  "ms": 45,
+  "loop": false,
+  "pingpong": false,
+  "ax": 149,
+  "ay": 204,
   "align": "feet"
  },
  "abishai_rope": {

@@ -2505,10 +2505,10 @@ function updateDavid(dt) {
     if (d.jumpBuf > 0 && d.coyote > 0 && headroom(d, STAND_H)) {
       d.vy = -TUNE.JUMP_SPEED * (ARMORED() ? W7.ARMOR_HOP : 1); d.onGround = false; d.coyote = 0; d.jumpBuf = 0; d.flipUsed = false;
       setState(d.carrying ? "carry" : "jump"); sfx("jump", undefined, 0.5, ARMORED() ? 0.6 : 1);
-    } else if (!hero && (CAN_DOUBLE_JUMP || hasSkill("leap")) && !ARMORED() && pressed("a") && !d.onGround && !d.flipUsed && d.coyote <= 0) {
+    } else if ((hero ? heroLeaps() : CAN_DOUBLE_JUMP || hasSkill("leap")) && !ARMORED() && pressed("a") && !d.onGround && !d.flipUsed && d.coyote <= 0) {
       d.flipUsed = true; sfx("jump", undefined, 0.5, 1.3);   // the second jump: same sound, higher
       if (d.carrying) { d.vy = -TUNE.FLIP_SPEED * TUNE.CARRY_JUMP2; d.carryHop = 0.25; }   // a second hop, lamb and all
-      else { d.vy = -TUNE.FLIP_SPEED; setState("flip"); }
+      else { d.vy = -TUNE.FLIP_SPEED; setState("flip"); if (hero) { heroS.act = null; heroS.hold = 0; } }
     }
     if (released("a") && d.vy < 0 && d.state !== "flip") d.vy *= TUNE.JUMP_CUT;
   }
@@ -2680,7 +2680,7 @@ function updateDavid(dt) {
   }
   if (!d.onGround) {
     if (d.carrying) setState("carry");
-    else if (d.state !== "flip" || animDone("david_flip", d.t, 60)) setState("jump");
+    else if (d.state !== "flip" || (hero ? heroFlipDone(d) : animDone("david_flip", d.t, 60))) setState("jump");
     return;
   }
   if (wasAir && d.onGround) {
