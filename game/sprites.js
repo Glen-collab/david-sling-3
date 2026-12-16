@@ -876,6 +876,18 @@ window.SPRITE_DATA = {
   "ay": 231,
   "align": "feet"
  },
+ "king_hurt": {
+  "src": "../assets/sprites/king_hurt.png",
+  "frames": 10,
+  "w": 231,
+  "h": 242,
+  "ms": 80,
+  "loop": false,
+  "pingpong": false,
+  "ax": 105,
+  "ay": 234,
+  "align": "feet"
+ },
  "king_idle": {
   "src": "../assets/sprites/king_idle.png",
   "frames": 8,
@@ -900,6 +912,18 @@ window.SPRITE_DATA = {
   "ay": 250,
   "align": "feet"
  },
+ "king_kneel": {
+  "src": "../assets/sprites/king_kneel.png",
+  "frames": 10,
+  "w": 193,
+  "h": 226,
+  "ms": 110,
+  "loop": false,
+  "pingpong": false,
+  "ax": 121,
+  "ay": 214,
+  "align": "feet"
+ },
  "king_point": {
   "src": "../assets/sprites/king_point.png",
   "frames": 10,
@@ -910,6 +934,18 @@ window.SPRITE_DATA = {
   "pingpong": false,
   "ax": 39,
   "ay": 239,
+  "align": "feet"
+ },
+ "king_pray": {
+  "src": "../assets/sprites/king_pray.png",
+  "frames": 16,
+  "w": 142,
+  "h": 182,
+  "ms": 260,
+  "loop": true,
+  "pingpong": false,
+  "ax": 67,
+  "ay": 169,
   "align": "feet"
  },
  "king_run": {

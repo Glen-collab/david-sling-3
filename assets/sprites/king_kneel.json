@@ -1,0 +1,23 @@
+{
+  "frames": 10,
+  "frame_w": 193,
+  "frame_h": 226,
+  "ms_per_frame": 110,
+  "loop": false,
+  "align": "feet",
+  "anchor_x": 121,
+  "anchor_y": 214,
+  "source": "king_hurt_pray.mp4",
+  "video_frames": [
+    91,
+    95,
+    99,
+    103,
+    107,
+    111,
+    116,
+    121,
+    126,
+    133
+  ]
+}
