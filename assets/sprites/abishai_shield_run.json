@@ -1,0 +1,22 @@
+{
+  "frames": 9,
+  "frame_w": 191,
+  "frame_h": 267,
+  "ms_per_frame": 62,
+  "loop": true,
+  "align": "feet",
+  "anchor_x": 113,
+  "anchor_y": 260,
+  "source": "abishai_shield_run_block.mp4",
+  "video_frames": [
+    39,
+    41,
+    43,
+    45,
+    47,
+    49,
+    51,
+    53,
+    55
+  ]
+}

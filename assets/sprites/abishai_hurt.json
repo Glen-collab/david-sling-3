@@ -1,0 +1,24 @@
+{
+  "frames": 11,
+  "frame_w": 361,
+  "frame_h": 239,
+  "ms_per_frame": 80,
+  "loop": false,
+  "align": "feet",
+  "anchor_x": 119,
+  "anchor_y": 232,
+  "source": "abishai_hurt_recover.mp4",
+  "video_frames": [
+    34,
+    35,
+    40,
+    42,
+    44,
+    47,
+    50,
+    53,
+    56,
+    60,
+    66
+  ]
+}

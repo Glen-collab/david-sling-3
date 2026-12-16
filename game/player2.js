@@ -47,15 +47,16 @@ const P2_CHARS = {
   },
   abishai: {
     name: "Abishai", w: 30, h: 108, lowH: 64, walk: 260, run: 400, jump: 950, crawl: 130,
-    idle: "abishai_idle", walkA: "abishai_walk", runA: "abishai_walk", jumpA: "abishai_jump", hit: "abishai_hit",   // (Glen 11-08: jump and hit from his still sheet)
+    idle: "abishai_idle", walkA: "abishai_walk", runA: "abishai_walk", jumpA: "abishai_jump", hit: "abishai_hurt",   // (Glen 11-08: jump and hit from his still sheet)
     climbA: "abishai_climb", ropeA: "abishai_rope", wallA: "abishai_wallclimb", swimA: "abishai_swim", treadA: "abishai_tread", ledgeA: "abishai_ledge",   // (Glen 11-08, his videos: back view on ladders; the rope frames picked by hand)
     crawlA: "abishai_sneak", talk: "abishai_talk",
     act: { sheet: "abishai_jab", time: 0.6, from: 0.3, to: 0.65, kind: "melee", reach: [40, 135], y: [-80, -40] },   // (Glen 12-16, his clips: the jab; the step and thrust; the backflip, his second jump)
-    hardA: "abishai_lunge", pull: 1, flipA: "abishai_flip",
+    hardA: "abishai_lunge", pull: 1, flipA: "abishai_flip", throwA: { sheet: "abishai_throw", time: 0.6, at: 0.7 },
+    shield: { up: "abishai_shield_up", walk: "abishai_shield_walk", run: "abishai_shield_run", hit: "abishai_shield_hit" },   // (Glen 12-16: his shield, and his hurt clip)
   },
   benaiah: {
     name: "Benaiah", w: 36, h: 118, lowH: 70, walk: 240, run: 380, jump: 900, crawl: 0, strong: true,
-    idle: "benaiah_idle", walkA: "benaiah_walk", runA: "benaiah_run", jumpA: null, airFrame: ["benaiah_run", 2], hit: "benaiah_hit",
+    idle: "benaiah_idle", walkA: "benaiah_walk", runA: "benaiah_run", jumpA: "benaiah_jump", flipA: "benaiah_flip", hit: "benaiah_hurt",   // (Part Three: Glen's clips, 12-16)
     crouch: ["benaiah_lift", 5], talk: "benaiah_talk", pushA: "benaiah_push",
     climbA: "benaiah_climb", ropeA: "benaiah_rope", wallA: "benaiah_wallclimb", swimA: "benaiah_swim", treadA: "benaiah_tread", ledgeA: "benaiah_ledge",   // (Glen 11-08, his videos: back view on ladders, the video's ladder erased; the rope frames picked by hand)
     act: { sheet: "benaiah_swing", time: 0.85, from: 0.3, to: 0.62, kind: "melee", reach: [30, 120], y: [-95, -24] },
@@ -520,6 +521,8 @@ function drawP2Shots(camX) {
       const img = ITEM.jonathan_arrow, w = 92, h = img.naturalHeight * w / img.naturalWidth;
       if (s.vx < 0) { ctx.scale(-1, 1); ctx.rotate(Math.atan2(s.vy, -s.vx) + 0.244); } else ctx.rotate(ang + 0.244);
       ctx.drawImage(img, -w * 0.8, -h / 2, w, h);
+    } else if (ITEM.spear && ITEM.spear.naturalWidth) {   // (Part Three) Glen's spear, 12-16: tip to the right in his picture
+      ctx.rotate(ang); if (s.vx < 0) ctx.scale(1, -1); const w = 128, h = ITEM.spear.naturalHeight * w / ITEM.spear.naturalWidth; ctx.drawImage(ITEM.spear, 24 - w, -h / 2, w, h);
     } else {   // the javelin: a light shaft and an iron head
       ctx.rotate(ang);
       ctx.strokeStyle = "#3a2410"; ctx.lineWidth = 7; ctx.beginPath(); ctx.moveTo(-96, 0); ctx.lineTo(20, 0); ctx.stroke();   // outline, so it reads small

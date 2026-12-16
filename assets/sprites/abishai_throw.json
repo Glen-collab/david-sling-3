@@ -1,0 +1,23 @@
+{
+  "frames": 10,
+  "frame_w": 397,
+  "frame_h": 247,
+  "ms_per_frame": 60,
+  "loop": false,
+  "align": "feet",
+  "anchor_x": 168,
+  "anchor_y": 241,
+  "source": "abishai_spear_throw.mp4",
+  "video_frames": [
+    109,
+    117,
+    122,
+    126,
+    133,
+    136,
+    137,
+    142,
+    143,
+    145
+  ]
+}

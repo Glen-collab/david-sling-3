@@ -43,9 +43,11 @@ const TF = {
   ],
   WALL: 1040,                        // ...and the part of it used: from this far along it, a corner tower at its end
   LEAP: { AT: 70, H: 6, LOST: 1.1 },   // the wall across the road: its column, how many tiles high; a man leapt over loses sight of him for this many s
+  HIGH: { AT: 25, Y: 262 },          // the ledge with the jars, over the road: its column, and its top in px
   GATE: [1700, 2000, 300],           // the fortress wall picture: its doorway, px from the picture's left, and its top
   K: { joab: 1, isr: 1.1, king: 1.15 },
 };
+const TF_HERO = new URLSearchParams(location.search).get("hero") === "benaiah" ? "benaiah" : "abishai";   // (testing: ?hero=benaiah tries him here before his own world's built; the words stay Abishai's)
 // each side's sheets. wind / thrust: [sheet, first frame, last frame]
 const TF_ART = {
   sy: { idle: "raider_idle", walk: "raider_walk", run: "raider_run", wind: ["raider_attack", 5, 6], thrust: ["raider_attack", 0, 3], hit: "raider_hit", flee: "raider_flee", k: 1 },
@@ -94,8 +96,9 @@ const TWOFRONTS = {
     "Self-control": [["tf_helped", "He left his own fight to answer Joab's horn"]],
     "A steadfast heart": [["tf_truth_courage", "A Truth over the middle of the battle"], ["tf_end", "He held the gate until they ran"]],
   },
-  hero: () => "abishai",
+  hero: () => TF_HERO,
   heroLeap: () => tfHas("tf_leap") || tfHas("tf_road"),   // the double jump, learned at the broken wall (tf_road: a game saved before there was one)
+  heroShield: () => tfHas("tf_p3") || tfHas("tf_end"),   // his shield: the one their captain leaves at the gate, when part 3 is won
   split: () => !!region.room && region.room.id === "field",
   p2Apart: () => !!region.room && region.room.id === "field",
   build: R => tfBuild(R), enter: r => tfEnter(r), update: (dt, r) => tfUpdate(dt, r),
@@ -133,6 +136,8 @@ function tfBuild(R) {
   campfire(c + 5, GR - 1);
   oliveRow(c + 10, 16, 5);
   rBreak("jar", "road", c + 19, 16); rBreak("pots", "road", c + 20, 16); rBreak("basket", "road", c + 22, 16);
+  // jars up out of his reach: what a thrown spear's for (Glen 12-16: "throw up at high objects")
+  rLedge("road", c + TF.HIGH.AT, TF.HIGH.Y, 3); for (let i = 0; i < 3; i++) rBreak(i === 1 ? "basket" : "jar", "road", c + TF.HIGH.AT + i, TF.HIGH.Y / T - 1);
   // up to the left, over the jars: easy to run straight past
   rLedge("road", c + 52, 500, 4); rLedge("road", c + 46, 400, 4); rLedge("road", c + 40, 305, 4); rLedge("road", c + 31, 250, 5);
   oliveRow(c + 47, Math.floor(400 / T) - 1, 2);
@@ -225,7 +230,17 @@ function tfPartWon() {
   const P = TF.PARTS[tf.part]; regionAdd("taken", P.id);
   if (P.last) { tfBreak(); return; }
   if (typeof chime === "function") chime(5);
+  if (P.id === "tf_p3") { tfShield(); return; }
   tfPart(tf.part + 1);
+}
+function tfShield() {   // ours, not the Bible's: how Abishai comes by his shield. He has it for the last part, the hardest
+  tf.on = false;
+  rPlay([
+    { wait: 0.5 },
+    tfSay("Abishai", "Their captain ran and left his shield behind. It's a good one."),
+    { fn() { toast(`Abishai has a shield! Hold ${SETTINGS.controller === "keyboard" ? "G" : "Y"} to raise it. It stops a blow from the front.`); } }, { wait: 2.6 },
+    { fn() { tfPart(tfNext()); } },
+  ]);
 }
 function tfLost(f) {   // a line driven back to the standard: this part again, nothing else lost
   if (tf.over) return; tf.over = 1;
@@ -261,10 +276,13 @@ function tfBreak() {   // 10:13-14: the Syrians run, and the Ammonites see it
 function tfUpdate(dt, r) {
   const d = david, free = tfFree(), J = tf.joab;
   heroSpeeds();
-  if (!free) { heroS.act = null; heroS.hold = 0; }   // (a scene: he lowers his spear)
+  if (!free) { heroS.act = null; heroS.hold = 0; heroS.up = false; }   // (a scene: he lowers his spear)
   if (tf.shut > 0) tf.shut -= dt;
+  if (r.id === "road") { const x0 = tfX("road", TF.HIGH.AT) - 14, x1 = x0 + 3 * T + 28;   // (what falls out of the high jars comes down to him, off the near side of the ledge)
+    for (const o of [...region.drops, ...olives]) if (!o.taken && o.falling && o.x > x0 && o.x < x1 && o.y < TF.HIGH.Y + 6) { o.vx = 0; o.x -= 330 * dt; o.y = Math.min(o.y, TF.HIGH.Y - 12); } }
   if (tf.ring) { tf.ring.t += dt; if (tf.ring.t > 1.2) tf.ring = null; }
   if (r.id === "court" && !tfHas("tf_court") && free && d.onGround && d.x > tfX("court", 12)) tfCourt();
+  if (r.id === "road" && free && d.x > tfX("road", TF.HIGH.AT - 9) && d.x < tfX("road", TF.HIGH.AT + 4)) tfTell("throw", "Jars, up high. Hold Up and press B: Abishai throws his spear.");
   if (r.id === "road" && !TWOFRONTS.heroLeap() && free && d.onGround && Math.abs(d.x - tfX("road", TF.LEAP.AT)) < 170) tfLeap();
   if (r.id === "road" && !tfHas("tf_road") && free && d.onGround && d.x > tfX("road", 108)) tfRoadEnd();
   if (r.id === "field") {
@@ -397,13 +415,15 @@ function tfFoeUpdate(e, dt, live) {
 function tfStrike(e) {   // his spear, at one of the brothers
   for (const o of [david, ...(tfTwo() ? [p2] : [])]) {
     const dx = (o.x - e.x) * e.dir; if (dx < -10 || dx > TF.REACH + 14 || Math.abs(o.y - e.y) > 70) continue;
-    if (o === david) { if (david.inv <= 0) { const back = RTUNE.HIT.default; RTUNE.HIT.default = tfDiff().hit / DIFF.hit; hurtDavid(e.x); RTUNE.HIT.default = back; } }
+    if (o === david) { const b = david.inv <= 0 && heroBlock(david, e.x, e.cap);
+      if (b) { if (b === "parry") { e.st = "stagger"; e.t = 0; e.kv = -e.dir * 160; tfTell("parry", "Just in time! He's off balance. Strike now!"); } continue; }
+      if (david.inv <= 0) { const back = RTUNE.HIT.default; RTUNE.HIT.default = tfDiff().hit / DIFF.hit; hurtDavid(e.x); RTUNE.HIT.default = back; } }
     else if (p2.inv <= 0) { p2.hitT = P2.HIT_T; p2.inv = P2.INV_T; p2.act = null; p2.vx = e.dir * P2.KNOCK; p2.vy = -420; p2.onGround = false; sfx("stone_hit", p2.x, 0.4, 0.7);
       if (tf.on) tf.line[e.f] = Math.max(1, tf.line[e.f] - 4); }   // (Joab has no hearts to lose: his line gives a little)
   }
 }
 function tfStoneHits(s) {   // a thrust (or Joab's blade, Player 2) lands
-  if (!s.sword) return false;
+  if (!s.sword && s.p2 !== "javelin") return false;   // (Abishai's spear, thrown)
   const from = s.by === "p1" ? david : p2;
   for (const e of tf.foes) {
     if (!tfUp(e) || e.inv > 0 || !region.room || e.room !== region.room.id) continue;

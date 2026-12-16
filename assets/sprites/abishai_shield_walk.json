@@ -1,0 +1,26 @@
+{
+  "frames": 13,
+  "frame_w": 255,
+  "frame_h": 235,
+  "ms_per_frame": 70,
+  "loop": true,
+  "align": "feet",
+  "anchor_x": 127,
+  "anchor_y": 227,
+  "source": "abishai_shield_walk.mp4",
+  "video_frames": [
+    117,
+    119,
+    121,
+    123,
+    125,
+    127,
+    129,
+    131,
+    133,
+    135,
+    137,
+    139,
+    141
+  ]
+}

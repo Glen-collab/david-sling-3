@@ -1,0 +1,25 @@
+{
+  "frames": 12,
+  "frame_w": 175,
+  "frame_h": 273,
+  "ms_per_frame": 75,
+  "loop": false,
+  "align": "feet",
+  "anchor_x": 67,
+  "anchor_y": 266,
+  "source": "benaiah_hurt.mov",
+  "video_frames": [
+    11,
+    13,
+    16,
+    19,
+    22,
+    25,
+    28,
+    31,
+    34,
+    38,
+    42,
+    48
+  ]
+}

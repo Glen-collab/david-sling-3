@@ -8,12 +8,12 @@ Last updated 2026-12-16. If you're a Claude Code session or ChatGPT, read this f
 - **King David (Glen, 2026-12-16, "probably" the look):** crown, red cape, purple robe, lion-armed throne. Originals in `Desktop\david-sling-3-art\king_david`: throne talk/rise/walk (used in the hall, cut by `tools/cut_throne.py`), walk to the throne and sit, and standing and commanding (not used yet: that clip has a short tunic, the others a long robe).
 - **Waiting on Glen:** playing Two Fronts; the words (every line that isn't Scripture is a draft); the art list in TWO_FRONTS_PLAN.md; the two questions at the end of GROWTH_PLAN.md; the game's own subtitle.
 
-- **The men level up (Glen's idea, 2026-12-16):** planned in GROWTH_PLAN.md. Built so far: the double jump, learned at the broken wall on the road. Read it before planning any world.
+- **The men level up (Glen's idea, 2026-12-16):** planned in GROWTH_PLAN.md. Built so far, for Abishai: the double jump, learned at the broken wall on the road; his spear throw (Up + B; jars on a high ledge teach it); his shield (hold Y / G), from the captain who runs at the end of part 3. Benaiah's jump, backflip and hurt clips are cut and wired for World 1; `?hero=benaiah#9-21` tries him in Two Fronts. Read it before planning any world.
 
 ## Next steps, in order
 1. Glen plays Two Fronts and says what to change.
 2. Run Part Two on the Raspberry Pi and note how smoothly it plays. No record of that test was found, and this game uses the same engine.
-3. The shields at the end of Two Fronts (GROWTH_PLAN.md, "First step"), once Glen says yes to the plan.
+3. Joab's shield and flip, when his clips come.
 4. Real art in place of the other stand-ins.
 5. Only then plan the next world in detail.
 
@@ -22,11 +22,13 @@ Last updated 2026-12-16. If you're a Claude Code session or ChatGPT, read this f
 - `game/twofronts.js`: the whole stage. The `TF` block at the top holds the numbers to adjust.
 - `game/hero.js`: playing one of David's men as Player 1. `game/split.js`: the split screen when two players are apart.
 - `game/region.js` and the rest: Part Two's engine. Some old Part One layouts are still in there, unused; prune them later. They ask for sounds and films this game doesn't have, so the browser lists missing files. That's harmless.
+- Cutting Glen's clips: `tools/cutlib.py` (green or white backgrounds, anchors, sheets), used by `cut_abishai_shield.py` and `cut_benaiah.py`; match sizes by head in `world2.js` TUNE.SPRITE_SIZE. His spear and staff pictures: `cut_props.py`.
 - After adding art: `python tools/make_manifest.py`.
 - Tests need the server running (`python tools/serve.py 8768`):
   - `sh tools/tests/run.sh`: bots play the battle. `good`, `human` and `two` must win; `gate` (never helps Joab) and `idle` must lose. `&diff=easy` or `&diff=hard` in the address plays the other settings.
   - `tools/tests/looks.js`, `title.js`, `crawl.js`: pictures to look at, through `tools/shot.mjs`.
   - `tools/tests/leap.js`: learning the double jump, the wall, and leaping over the captain.
+  - `tools/tests/shield.js`, `throw.js`, `benaiah.js`: the shield, the thrown spear, and Benaiah (`?hero=benaiah`).
   - `tools/live.mjs`: the real page with real key presses.
 
 ## Who does what

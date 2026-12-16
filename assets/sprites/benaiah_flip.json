@@ -1,0 +1,25 @@
+{
+  "frames": 12,
+  "frame_w": 275,
+  "frame_h": 292,
+  "ms_per_frame": 45,
+  "loop": false,
+  "align": "center",
+  "anchor_x": 135,
+  "anchor_y": 257,
+  "source": "benaiah_jump_flip.mp4",
+  "video_frames": [
+    87,
+    89,
+    91,
+    93,
+    95,
+    97,
+    99,
+    101,
+    103,
+    105,
+    107,
+    109
+  ]
+}

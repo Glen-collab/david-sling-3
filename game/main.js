@@ -2642,6 +2642,7 @@ function updateDavid(dt) {
     let target = dir * (d.holdDirT > TUNE.RUN_DELAY ? TUNE.RUN_SPEED : TUNE.WALK_SPEED);
     if (lowPose) target = dir * TUNE.CRAWL_SPEED;
     if (hero && d.onGround && heroStill()) target = heroLunge(d);   // (mid-thrust: planted, or the hard thrust's step)
+    else if (hero && d.onGround) target = heroSpeed(d, dir, target);   // (behind his shield: slower)
     if (d.carrying) target *= 0.8;
     if (ARMORED()) target = dir * TUNE.WALK_SPEED * armorSpeed();   // clank, clank: no running in a coat of armor
     const mud = d.onGround && typeof onMud === "function" && onMud(d.x, d.y) ? TUNE.MUD_GRIP : 1;   // 3-4's mud slicks (world3.js)

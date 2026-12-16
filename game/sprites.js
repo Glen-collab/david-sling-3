@@ -36,6 +36,18 @@ window.SPRITE_DATA = {
   "ay": 212,
   "align": "feet"
  },
+ "abishai_hurt": {
+  "src": "../assets/sprites/abishai_hurt.png",
+  "frames": 11,
+  "w": 361,
+  "h": 239,
+  "ms": 80,
+  "loop": false,
+  "pingpong": false,
+  "ax": 119,
+  "ay": 232,
+  "align": "feet"
+ },
  "abishai_idle": {
   "src": "../assets/sprites/abishai_idle.png",
   "frames": 12,
@@ -120,6 +132,54 @@ window.SPRITE_DATA = {
   "ay": 245,
   "align": "feet"
  },
+ "abishai_shield_hit": {
+  "src": "../assets/sprites/abishai_shield_hit.png",
+  "frames": 8,
+  "w": 214,
+  "h": 239,
+  "ms": 55,
+  "loop": false,
+  "pingpong": false,
+  "ax": 127,
+  "ay": 231,
+  "align": "feet"
+ },
+ "abishai_shield_run": {
+  "src": "../assets/sprites/abishai_shield_run.png",
+  "frames": 9,
+  "w": 191,
+  "h": 267,
+  "ms": 62,
+  "loop": true,
+  "pingpong": false,
+  "ax": 113,
+  "ay": 260,
+  "align": "feet"
+ },
+ "abishai_shield_up": {
+  "src": "../assets/sprites/abishai_shield_up.png",
+  "frames": 5,
+  "w": 189,
+  "h": 267,
+  "ms": 40,
+  "loop": false,
+  "pingpong": false,
+  "ax": 75,
+  "ay": 260,
+  "align": "feet"
+ },
+ "abishai_shield_walk": {
+  "src": "../assets/sprites/abishai_shield_walk.png",
+  "frames": 13,
+  "w": 255,
+  "h": 235,
+  "ms": 70,
+  "loop": true,
+  "pingpong": false,
+  "ax": 127,
+  "ay": 227,
+  "align": "feet"
+ },
  "abishai_sneak": {
   "src": "../assets/sprites/abishai_sneak.png",
   "frames": 12,
@@ -154,6 +214,18 @@ window.SPRITE_DATA = {
   "pingpong": false,
   "ax": 83,
   "ay": 285,
+  "align": "feet"
+ },
+ "abishai_throw": {
+  "src": "../assets/sprites/abishai_throw.png",
+  "frames": 10,
+  "w": 397,
+  "h": 247,
+  "ms": 60,
+  "loop": false,
+  "pingpong": false,
+  "ax": 168,
+  "ay": 241,
   "align": "feet"
  },
  "abishai_thrust": {
@@ -203,6 +275,126 @@ window.SPRITE_DATA = {
   "ax": 63,
   "ay": 123,
   "align": "center"
+ },
+ "benaiah_flip": {
+  "src": "../assets/sprites/benaiah_flip.png",
+  "frames": 12,
+  "w": 275,
+  "h": 292,
+  "ms": 45,
+  "loop": false,
+  "pingpong": false,
+  "ax": 135,
+  "ay": 257,
+  "align": "center"
+ },
+ "benaiah_hurt": {
+  "src": "../assets/sprites/benaiah_hurt.png",
+  "frames": 12,
+  "w": 175,
+  "h": 273,
+  "ms": 75,
+  "loop": false,
+  "pingpong": false,
+  "ax": 67,
+  "ay": 266,
+  "align": "feet"
+ },
+ "benaiah_idle": {
+  "src": "../assets/sprites/benaiah_idle.png",
+  "frames": 12,
+  "w": 166,
+  "h": 284,
+  "ms": 198,
+  "loop": true,
+  "pingpong": false,
+  "ax": 81,
+  "ay": 282,
+  "align": "feet"
+ },
+ "benaiah_jump": {
+  "src": "../assets/sprites/benaiah_jump.png",
+  "frames": 7,
+  "w": 159,
+  "h": 304,
+  "ms": 90,
+  "loop": false,
+  "pingpong": false,
+  "ax": 74,
+  "ay": 261,
+  "align": "feet"
+ },
+ "benaiah_lift": {
+  "src": "../assets/sprites/benaiah_lift.png",
+  "frames": 18,
+  "w": 399,
+  "h": 309,
+  "ms": 336,
+  "loop": false,
+  "pingpong": false,
+  "ax": 145,
+  "ay": 306,
+  "align": "feet"
+ },
+ "benaiah_run": {
+  "src": "../assets/sprites/benaiah_run.png",
+  "frames": 12,
+  "w": 340,
+  "h": 298,
+  "ms": 52,
+  "loop": true,
+  "pingpong": false,
+  "ax": 212,
+  "ay": 296,
+  "align": "feet"
+ },
+ "benaiah_smash": {
+  "src": "../assets/sprites/benaiah_smash.png",
+  "frames": 18,
+  "w": 418,
+  "h": 357,
+  "ms": 336,
+  "loop": false,
+  "pingpong": false,
+  "ax": 202,
+  "ay": 354,
+  "align": "feet"
+ },
+ "benaiah_swing": {
+  "src": "../assets/sprites/benaiah_swing.png",
+  "frames": 20,
+  "w": 598,
+  "h": 347,
+  "ms": 302,
+  "loop": false,
+  "pingpong": false,
+  "ax": 324,
+  "ay": 344,
+  "align": "feet"
+ },
+ "benaiah_talk": {
+  "src": "../assets/sprites/benaiah_talk.png",
+  "frames": 14,
+  "w": 200,
+  "h": 284,
+  "ms": 146,
+  "loop": true,
+  "pingpong": false,
+  "ax": 87,
+  "ay": 282,
+  "align": "feet"
+ },
+ "benaiah_walk": {
+  "src": "../assets/sprites/benaiah_walk.png",
+  "frames": 12,
+  "w": 213,
+  "h": 292,
+  "ms": 125,
+  "loop": true,
+  "pingpong": false,
+  "ax": 108,
+  "ay": 291,
+  "align": "feet"
  },
  "david_crawl": {
   "src": "../assets/sprites/david_crawl.png",
@@ -577,4 +769,4 @@ window.SPRITE_DATA = {
   "align": "feet"
  }
 };
-window.ITEM_LIST = ["camp_jar_small", "campfire", "cave_rock_tile", "cave_rock_top", "cheese", "clay_lamp", "dates", "david_portrait", "davids_journal", "figs", "grain_sacks", "grain_sacks_breaking", "grain_sacks_broken", "grapes", "olive_golden", "olive_green", "olive_purple", "olives", "pomegranate", "raisins", "roasted_grain", "stone_remembrance", "storage_jar", "storage_jar_breaking", "storage_jar_broken", "water_pitcher", "water_pitcher_breaking", "water_pitcher_broken"];
+window.ITEM_LIST = ["benaiah_staff", "camp_jar_small", "campfire", "cave_rock_tile", "cave_rock_top", "cheese", "clay_lamp", "dates", "david_portrait", "davids_journal", "figs", "grain_sacks", "grain_sacks_breaking", "grain_sacks_broken", "grapes", "olive_golden", "olive_green", "olive_purple", "olives", "pomegranate", "raisins", "roasted_grain", "spear", "stone_remembrance", "storage_jar", "storage_jar_breaking", "storage_jar_broken", "water_pitcher", "water_pitcher_breaking", "water_pitcher_broken"];
