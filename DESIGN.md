@@ -51,6 +51,9 @@ So **David's parts** are choices, mercy, escape, grief and worship. **His men's 
 ## Jerusalem, the hub (draft)
 You come back to the same city in every world, and it changes: hopeful, guilty, abandoned, restored. New rooms open with the story, so it's worth exploring again each time. It also means one set of city art serves the whole game.
 
+## The men grow (approved idea, draft details)
+Glen, 2026-12-16: the men start with one jump and level up as the game goes on: a double jump, then gear like a shield or a sword. Every world's plan says what is learned or earned there. The whole plan is in GROWTH_PLAN.md.
+
 ## What opens doors (draft)
 David already has his skills, so learning new ones can't drive the game. Instead, **each man opens what only he can:** Benaiah breaks and pushes, Abishai sneaks, the priests' sons slip through small places. Once a man has joined, he can be chosen in Jerusalem to reach what was missed.
 

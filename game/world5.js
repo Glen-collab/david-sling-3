@@ -96,7 +96,7 @@ if (WORLD === 5) {
 // Philistine raiders: down the road at David for the provisions. Hit him and he drops it.
 // ---------------------------------------------------------------------------
 CRITTER_ART.raider = { box: k => ({ x0: k.x - 34, x1: k.x + 34, y0: k.y - 290 * SCALE * W5.RAIDER_SIZE, y1: k.y }) };
-for (const n of ["raider_run", "raider_grab", "raider_flee", "raider_hit"]) TUNE.SPRITE_SIZE[n] = W5.RAIDER_SIZE;
+TUNE.SPRITE_SIZE.raider_grab = W5.RAIDER_SIZE;   // (his other sheets: world2.js)
 function updateRaider(k, dx, sameLevel, dt) {
   if (k.state === "idle") {   // waiting out of sight up the road
     k.alpha = 0;

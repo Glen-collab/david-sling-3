@@ -131,8 +131,9 @@ TUNE.SPRITE_SIZE.donkey_trot = 0.8;   // her loaded donkey on its own (in her cl
 Object.assign(TUNE.SPRITE_SIZE, { nabal_idle: 0.92, nabal_stand: 0.92, nabal_talk: 0.92, nabal_shock: 0.92, nabal_feast: 0.9, nabal_feast_front: 0.9 });   // Part Two: Nabal (1 Samuel 25), by head size; the feasts are sitting
 Object.assign(TUNE.SPRITE_SIZE, Object.fromEntries(["idle", "walk", "talk", "give_bread", "give_sword"].map(n => ["ahimelech_" + n, 0.95])));   // Part Two: Ahimelech the priest at Nob (1 Samuel 21)
 Object.assign(TUNE.SPRITE_SIZE, { achish_idle: 1.05, achish_exasperated: 1.11, achish_point: 1.0, achish_throne: 1.0 });   // Part Two: King Achish of Gath; each sheet evened to the same body height (the staff swings change the sheet sizes)
-Object.assign(TUNE.SPRITE_SIZE, Object.fromEntries(["idle", "walk", "run", "attack", "hit", "down", "party"].map(n => ["raider_" + n, 1.0])));
-Object.assign(TUNE.SPRITE_SIZE, { raider_flee_start: 0.95, raider_flee: 0.95 });   // Glen's flee clip: evened to the raider's running height
+// (Glen 12-16: "when these guys thrust they get way bigger") the raider's clips were cut at different scales, and his run, hit and flee
+// drawn 1.2x besides: each evened by the size of his head, so he is one man standing, charging, thrusting and running off
+Object.assign(TUNE.SPRITE_SIZE, { raider_idle: 1.1, raider_walk: 0.84, raider_run: 0.88, raider_attack: 0.88, raider_hit: 1.06, raider_flee: 0.95 });
 Object.assign(TUNE.SPRITE_SIZE, { raider_camel_start: 1.35, raider_camel: 1.35 });   // camel and rider; the rider's head matched to the raider on foot
 Object.assign(TUNE.SPRITE_SIZE, { egyptian_weak: 0.95, egyptian_revive: 0.95, egyptian_walk: 0.95, egyptian_run: 0.95, egyptian_talk: 0.95, egyptian_point: 0.95, egyptian_talk_close: 0.95, egyptian_sit: 0.55, egyptian_eat: 0.6, egyptian_drink: 0.6 });   // Meta clips zoom: the sitting sheets matched by head to the revive clip (sitting and standing at one scale)
 Object.assign(TUNE.SPRITE_SIZE, Object.fromEntries(["idle", "walk", "walk_calm", "talk", "run", "sprint", "long_jump", "throw", "hit", "slide", "skid", "run_throw", "throw2", "climb", "rope", "wallclimb", "swim", "tread", "ledge"].map(n => ["asahel_" + n, 1.15])));   // Part Two: Asahel, Abishai's slim younger brother
