@@ -1,0 +1,27 @@
+{
+  "frames": 14,
+  "frame_w": 205,
+  "frame_h": 244,
+  "ms_per_frame": 72,
+  "loop": true,
+  "align": "feet",
+  "anchor_x": 119,
+  "anchor_y": 237,
+  "source": "joab_shield_walk_guard.mp4",
+  "video_frames": [
+    39,
+    41,
+    43,
+    45,
+    48,
+    50,
+    52,
+    54,
+    56,
+    58,
+    60,
+    63,
+    65,
+    67
+  ]
+}

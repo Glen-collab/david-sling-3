@@ -696,6 +696,18 @@ window.SPRITE_DATA = {
   "ay": 258,
   "align": "feet"
  },
+ "joab_shield_walk": {
+  "src": "../assets/sprites/joab_shield_walk.png",
+  "frames": 14,
+  "w": 205,
+  "h": 244,
+  "ms": 72,
+  "loop": true,
+  "pingpong": false,
+  "ax": 119,
+  "ay": 237,
+  "align": "feet"
+ },
  "joab_slash": {
   "src": "../assets/sprites/joab_slash.png",
   "frames": 8,

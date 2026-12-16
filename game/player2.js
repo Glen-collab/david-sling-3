@@ -79,7 +79,7 @@ const P2_CHARS = {
 P2_CHARS.joab = {
   name: "Joab", w: 34, h: 112, lowH: 0, walk: 265, run: 420, jump: 940, crawl: 0,
   idle: "joab_idle", walkA: "joab_walk", runA: "joab_run", jumpA: "joab_jump", flipA: "joab_flip", hit: "joab_hurt", talk: "joab_talk", wallA: "joab_wallclimb", ledgeA: "joab_ledge",
-  shield: { up: "joab_shield_up", walk: "joab_shield_run", WALK_K: 0.55, run: "joab_shield_run", hit: "joab_shield_hit" },   // (walk: STAND-IN, his run, slower)
+  shield: { up: "joab_shield_up", walk: "joab_shield_walk", run: "joab_shield_run", hit: "joab_shield_hit" },
   sword: { idle: "joab_sword_idle", walk: "joab_sword_walk", run: "joab_sword_run", air: ["joab_sword_run", 3], put: "joab_sheathe", DRAW: 0.35, PUT: 0.8, WAIT: 1.2 },
   act: { sheet: "joab_slash", time: 0.45, from: 0.3, to: 0.75, kind: "melee", reach: [36, 114], y: [-112, -66] },
 };

@@ -1,7 +1,8 @@
 """Joab with his sword out (standing, walking, running, the slash), putting it away, hurt, and his run with it on his belt, from
 Glen's five clips of 2026-12-16 (david-sling-3-art/joab), all on green. The slash leaves out the frames where the blade runs off
 the top of the picture. usage: python tools/cut_joab.py <frames folders of joab_sword_slash, joab_sword_walk_run,
-joab_sheathe_walk, joab_run, joab_hurt, joab_climb_wall, joab_backflip, joab_walk, joab_shield_run_block>   then: python tools/make_manifest.py"""
+joab_sheathe_walk, joab_run, joab_hurt, joab_climb_wall, joab_backflip, joab_walk, joab_shield_run_block,
+joab_shield_walk_guard>   then: python tools/make_manifest.py"""
 import sys
 from cutlib import key, sheet
 
@@ -30,14 +31,15 @@ for n, im in zip(idx, fr):
     m = np.asarray(im)[..., 3] > 128; y = np.where(m.any(1))[0].max(); f = np.where(m[y - 30:y + 1].any(0))[0]; at.append(((f.min() + f.max()) / 2 - 118, y))   # (on top: his feet IN (47) from the corner)
 sheet("joab_ledge", fr, at, 75, False, 0.4, src, idx)
 
-# his jump and backflip, the walk with empty hands, and the shield (Glen, 2026-12-16, three more). STAND-IN: walking behind the
-# shield is its run, slower, till there's a clip of that
-JF, WA, SB = sys.argv[7:10]
+# his jump and backflip, the walk with empty hands, and the shield (Glen, 2026-12-16, three more).
+# (he walks bent low behind it; an upright walk with it, joab_shield_walk_upright.mp4, is kept for quiet scenes, not cut yet)
+JF, WA, SB, SG = sys.argv[7:11]
 for name, d, idx, how, ms, loop, src, half in (
     ("joab_jump", JF, [57, 61, 64, 66, 67, 123, 120, 118], "mass", 60, False, "joab_backflip.mp4", 0),
     ("joab_flip", JF, list(range(70, 112, 3)), "spin", 36, False, "joab_backflip.mp4", 112),
     ("joab_walk", WA, [86 + round(i * 46 / 14) for i in range(14)], "mean", 72, True, "joab_walk.mp4", 0),
     ("joab_shield_run", SB, list(range(54, 92, 2)), "mean", 36, True, "joab_shield_run_block.mp4", 0),
+    ("joab_shield_walk", SG, [39 + round(i * 30 / 14) for i in range(14)], "mean", 72, True, "joab_shield_walk_guard.mp4", 0),
     ("joab_shield_up", SB, [124, 126, 128, 130, 133], "mean", 40, False, "joab_shield_run_block.mp4", 0),
     ("joab_shield_hit", SB, [128, 130, 133, 137], "mean", 70, False, "joab_shield_run_block.mp4", 0),
 ):

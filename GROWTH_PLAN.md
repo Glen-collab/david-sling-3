@@ -59,7 +59,7 @@ New weapons replace what B does, so there's no weapon menu.
 3. **Built: Abishai's shield.** Their captain runs at the end of part 3 and leaves his behind, so Abishai has it for part 4, the hardest. (Moved up from the end of the battle: new things get used right away.) Joab (Player 2) takes one up in the same scene.
 4. **Test again:** the bots must still win and lose as they should on Easy, Medium and Hard, and both Truths must still be reachable.
 
-**Clips from Glen:** all in for now (2026-12-16). Nice to have: Joab walking slowly behind his shield (his shield run, slowed, stands in).
+**Clips from Glen:** all in for now (2026-12-16).
 
 ## What the Bible says, and what's ours
 To check against the WEB before any words go in the game:

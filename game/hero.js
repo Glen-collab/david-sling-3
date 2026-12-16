@@ -36,7 +36,7 @@ function shieldRing(d, parry) {   // a blow rings on a shield (Player 2's too)
 function shieldSheet(C, sp, t, upT, blockT) {   // [sheet, frame] behind it: either player
   const S_ = C.shield; if (blockT > 0) return [S_.hit, Math.min(SPR[S_.hit].frames - 1, Math.floor((1 - blockT / HERO.SHIELD.BLOCK) * SPR[S_.hit].frames))];
   if (sp > (HERO.SHIELD.WALK + HERO.SHIELD.RUN) / 2) return [S_.run, frameOf(S_.run, t)];
-  if (sp > 15) return [S_.walk, frameOf(S_.walk, t * (S_.WALK_K || 1))];
+  if (sp > 15) return [S_.walk, frameOf(S_.walk, t)];
   return [S_.up, Math.min(SPR[S_.up].frames - 1, Math.floor(upT * 1000 / SPR[S_.up].ms))];
 }
 const heroStill = () => !!heroS.act;
