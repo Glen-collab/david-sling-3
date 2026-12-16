@@ -972,6 +972,10 @@ function updateRegion(dt) {
 }
 // ---- climbing (Glen 11-03): the rope down the well and back up (david_climb, his back to us), and the watchtower's
 //      face (david_wallclimb_side). region.climb while he's on one: { kind: "rope" | "wellhop" | "well" | "wall" | "ledge", ... }
+// (Part Three) Player 1 is one of the men: his own climb and pull-over, if he has them; climbs: he needs no lesson for it
+function heroWall() { const w = heroWho(), C = w && P2_CHARS[w], M = w && P2M[w]; return C && M && M.LEDGE && SPR[C.wallA] && SPR[C.ledgeA] ? { C, M } : null; }
+const heroClimbs = () => !!heroWho() && !!P2_CHARS[heroWho()].climbs;
+const faceOpen = w => heroClimbs() || (!w.p2 && hasSkill(w.need));   // (w.p2: only Joab as Player 2, or a man who climbs anything)
 function regionClimbStart(d) {   // Up on the ground: by the well, the rope in the cisterns, or a rock face
   const r = roomAt(d.x);
   for (const o of region.doors) {
@@ -984,11 +988,11 @@ function regionClimbStart(d) {   // Up on the ground: by the well, the rope in t
     if (o.kind === "rope") { region.climb = { kind: "rope", x: o.x, dist: 0, o }; d.x = o.x; d.vx = d.vy = 0; return true; }
   }
   for (const w of region.walls) {
-    if (w.room !== r.id || w.p2 || (w.from !== undefined && d.y > w.from + 8)) continue;   // (from: no lower than this does a climb start: the watercourse)
+    if (w.room !== r.id || (w.p2 && !heroClimbs()) || (w.from !== undefined && d.y > w.from + 8)) continue;   // (from: no lower than this does a climb start: the watercourse)
     const face = Math.abs(d.x - w.x0) < RTUNE.FACE_REACH && d.x < w.x0 + 4 ? { x: w.x0, f: 1 }
                : Math.abs(d.x - w.x1) < RTUNE.FACE_REACH && d.x > w.x1 - 4 ? { x: w.x1, f: -1 } : null;
     if (!face) continue;
-    if (!hasSkill(w.need)) { const s = region.seals.find(q => q.id === w.seal); if (s) sealSay(s); return true; }
+    if (!faceOpen(w)) { const s = region.seals.find(q => q.id === w.seal); if (s) sealSay(s); return true; }
     region.climb = { kind: "wall", wall: w, fx: face.x, f: face.f, dist: 0 }; d.facing = face.f; d.vx = d.vy = 0; d.x = face.x - face.f * RTUNE.FACE_OFF;
     return true;
   }
@@ -999,7 +1003,7 @@ function regionClimbGrab(d) {
   if ((region.grabT || 0) > performance.now() / 1000) return false;   // (just pushed off: not straight back on)
   const r = roomAt(d.x); if (!r) return false;
   for (const w of region.walls) {
-    if (w.room !== r.id || w.p2 || !hasSkill(w.need) || d.y <= w.top + 10 || d.y >= GR * T - 4 || (w.from !== undefined && d.y > w.from + 8)) continue;
+    if (w.room !== r.id || (w.p2 && !held("up")) || !faceOpen(w) || d.y <= w.top + 10 || d.y >= GR * T - 4 || (w.from !== undefined && d.y > w.from + 8)) continue;
     const reach = RTUNE.FACE_REACH + 14;
     const face = Math.abs(d.x - w.x0) < reach && d.x < w.x0 + 10 ? { x: w.x0, f: 1 }
                : Math.abs(d.x - w.x1) < reach && d.x > w.x1 - 10 ? { x: w.x1, f: -1 } : null;
@@ -1013,12 +1017,12 @@ function regionClimbGrab(d) {
 function regionClimbDown(d) {   // on top of a rock face, by its edge: over the edge and onto the face, going down
   const r = roomAt(d.x);
   for (const w of region.walls) {
-    if (w.room !== r.id || w.p2 || Math.abs(d.y - w.top) > 6 || !hasSkill(w.need)) continue;
+    if (w.room !== r.id || !faceOpen(w) || Math.abs(d.y - w.top) > 6) continue;
     const face = d.x >= w.x0 - 4 && d.x - w.x0 < RTUNE.FACE_REACH ? { x: w.x0, f: 1 }
                : d.x <= w.x1 + 4 && w.x1 - d.x < RTUNE.FACE_REACH ? { x: w.x1, f: -1 } : null;
     if (!face) continue;
     d.facing = face.f; d.vx = d.vy = 0; d.onGround = false;
-    if (SPR[RTUNE.WALL2.TOP]) { region.climb = { kind: "walltop", wall: w, fx: face.x, f: face.f, dir: -1, t: 0 }; return true; }   // (his pull-over backwards)
+    if (SPR[RTUNE.WALL2.TOP] || heroWall()) { region.climb = { kind: "walltop", wall: w, fx: face.x, f: face.f, dir: -1, t: 0 }; return true; }   // (his pull-over backwards)
     region.climb = { kind: "wall", wall: w, fx: face.x, f: face.f, dist: 0 };
     d.x = face.x - face.f * RTUNE.FACE_OFF; d.y = w.top + RTUNE.TOP_OUT + 6;
     return true;
@@ -1060,6 +1064,14 @@ function regionClimbHold(d, dt) {   // main.js updateDavid: true while he's clim
     if ((!sh || c.t >= sh.frames * sh.ms / 1000) && !c.done) { c.done = true; c.then(); }   // (it holds the last frame after)
     return true;
   }
+  const HW = heroWall();
+  if (c.kind === "walltop" && HW) {   // (Part Three) one of the men, on his own clips (player2.js p2Over)
+    const L = HW.M.LEDGE, k = p2Sc(HW.C.ledgeA), w = c.wall; c.t += dt;
+    if (c.t < p2LedgeTime(HW.C)) { const o = p2Over(HW.C, { ...c, w, over: c.dir }, HW.M); d.x = o.x; d.y = o.y; return true; }
+    if (c.dir > 0) { d.x = c.fx + c.f * L.IN * k; d.y = w.top; d.onGround = true; region.climb = null; }
+    else { region.climb = { kind: "wall", wall: w, fx: c.fx, f: c.f, dist: 0 }; d.x = c.fx - c.f * RTUNE.FACE_OFF; d.y = w.top + L.LIFT * k + 4; }
+    return true;
+  }
   if (c.kind === "walltop") {   // up over the top (dir 1) or back down over the edge onto the face (dir -1)
     const W2 = RTUNE.WALL2, sh = SPR[W2.TOP], k2 = SCALE * (TUNE.SPRITE_SIZE[W2.TOP] || 1), w = c.wall;
     c.t += dt; const u = Math.min(1, c.t / (sh.frames * sh.ms / 1000)), p = c.dir > 0 ? u : 1 - u;
@@ -1086,6 +1098,7 @@ function regionClimbHold(d, dt) {   // main.js updateDavid: true while he's clim
     d.x = c.fx - c.f * RTUNE.FACE_OFF; d.y += v * RTUNE.WALL_SPEED * dt; c.dist += Math.abs(v) * RTUNE.WALL_SPEED * dt;
     if (d.y >= GR * T) { d.y = GR * T; d.onGround = true; region.climb = null; d.x = c.fx - c.f * (BODY_W / 2 + 3); return true; }   // (off the face: clear of the rock, or it lifts him onto its top)
     const W2 = RTUNE.WALL2, k2 = SCALE * (TUNE.SPRITE_SIZE[W2.TOP] || 1);
+    if (HW && d.y <= w.top + HW.M.LEDGE.LIFT * p2Sc(HW.C.ledgeA)) { region.climb = { kind: "walltop", wall: w, fx: c.fx, f: c.f, dir: 1, t: 0 }; return true; }
     if (SPR[W2.TOP] && d.y <= w.top + W2.TOP_FEET * k2) { region.climb = { kind: "walltop", wall: w, fx: c.fx, f: c.f, dir: 1, t: 0 }; return true; }   // (his pull up over it)
     if (d.y <= w.top + RTUNE.TOP_OUT) { d.y = w.top; d.x = c.fx + c.f * 30; d.onGround = true; region.climb = null; return true; }   // over the top
     if (pressed("a")) { const P = RTUNE.PUSH_OFF; region.climb = null; region.grabT = performance.now() / 1000 + P.REGRAB; d.vx = -c.f * TUNE.WALK_SPEED * P.VX; d.vy = -TUNE.JUMP_SPEED * P.VY; d.facing = -c.f; setState("jump"); }   // push off (Glen 12-01: further and higher, to make the ledge)
@@ -1125,6 +1138,9 @@ function drawRegionClimb(d, x, y) {   // main.js drawDavid: true if it drew him
     const k = Math.min(sh.frames - 1, Math.floor(c.t * 1000 / sh.ms)), i = c.dir > 0 ? k : sh.frames - 1 - k;
     drawSprite(RTUNE.LEDGE_SHEET, i, x, y, 1); return true;
   }
+  const HW = heroWall();
+  if (HW && c.kind === "walltop") { const o = p2Over(HW.C, { ...c, w: c.wall, over: c.dir }, HW.M), E = HW.M.LEDGE.EDGE; drawSprite(HW.C.ledgeA, o.fi, x + ((E ? c.fx : o.x) - d.x), y + ((E ? c.wall.top : o.y) - d.y), c.f); return true; }
+  if (HW && c.kind === "wall") { const n = HW.C.wallA, k = p2Sc(n); drawSprite(n, Math.floor(c.dist / RTUNE.WALL_STRIDE) % SPR[n].frames, x + (c.fx - d.x) - c.f * HW.M.WALL.HANDS * k, y - HW.M.WALL.FEET * k, c.f); return true; }
   if (c.kind === "walltop") {   // anchored on the top corner of the face
     const W2 = RTUNE.WALL2, sh = SPR[W2.TOP], k = Math.min(sh.frames - 1, Math.floor(c.t * 1000 / sh.ms)), i = c.dir > 0 ? k : sh.frames - 1 - k;
     drawSprite(W2.TOP, i, x + (c.fx - d.x), y + (c.wall.top - d.y), c.f); return true;

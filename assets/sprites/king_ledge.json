@@ -1,0 +1,31 @@
+{
+  "frames": 18,
+  "frame_w": 203,
+  "frame_h": 458,
+  "ms_per_frame": 62,
+  "loop": false,
+  "align": "feet",
+  "anchor_x": 105,
+  "anchor_y": 219,
+  "source": "king_climb_wall.mp4",
+  "video_frames": [
+    151,
+    157,
+    163,
+    168,
+    172,
+    175,
+    178,
+    181,
+    184,
+    187,
+    190,
+    193,
+    198,
+    204,
+    210,
+    214,
+    219,
+    226
+  ]
+}

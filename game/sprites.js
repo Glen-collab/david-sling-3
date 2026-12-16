@@ -948,6 +948,18 @@ window.SPRITE_DATA = {
   "ay": 214,
   "align": "feet"
  },
+ "king_ledge": {
+  "src": "../assets/sprites/king_ledge.png",
+  "frames": 18,
+  "w": 203,
+  "h": 458,
+  "ms": 62,
+  "loop": false,
+  "pingpong": false,
+  "ax": 105,
+  "ay": 219,
+  "align": "feet"
+ },
  "king_point": {
   "src": "../assets/sprites/king_point.png",
   "frames": 10,
@@ -1078,6 +1090,18 @@ window.SPRITE_DATA = {
   "pingpong": false,
   "ax": 80,
   "ay": 235,
+  "align": "feet"
+ },
+ "king_wallclimb": {
+  "src": "../assets/sprites/king_wallclimb.png",
+  "frames": 11,
+  "w": 97,
+  "h": 267,
+  "ms": 100,
+  "loop": true,
+  "pingpong": false,
+  "ax": 29,
+  "ay": 239,
   "align": "feet"
  },
  "king_whirl": {

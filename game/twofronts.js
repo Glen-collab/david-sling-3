@@ -432,10 +432,11 @@ function tfStrike(e) {   // his spear, at one of the brothers
 }
 function tfStoneHits(s) {   // a thrust (or Joab's blade, Player 2) lands
   if (!s.sword && s.p2 !== "javelin" && !s.king) return false;   // (Abishai's spear, thrown; a stone from the king's sling)
-  const from = s.by === "p1" ? david : p2;
+  const from = s.by === "p1" ? david : p2, p0 = s.king ? s.px : s.x; s.px = s.x;   // (a slung stone is fast: its whole way since the last look, from his body on)
   for (const e of tf.foes) {
     if (!tfUp(e) || e.inv > 0 || !region.room || e.room !== region.room.id) continue;
-    if (Math.abs(s.x - e.x) > 44 || s.y < e.y - 125 || s.y > e.y) continue;
+    const past = (p0 - e.x) * Math.sign(s.x - p0);   // (how far it was past him already)
+    if (e.x < Math.min(p0, s.x) - 44 || e.x > Math.max(p0, s.x) + 44 || past > (s.king ? 12 : 44) || s.y < e.y - 125 || s.y > e.y) continue;
     tfHurt(e, s.charged ? 2 : 1, from.x, !!s.charged); return true;
   }
   return false;

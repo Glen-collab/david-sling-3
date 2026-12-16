@@ -11,6 +11,7 @@ let clock = 0;
 const step = (ks, n = 1) => { for (const k in keys) keys[k] = false; for (const k of ks) keys[k] = true; for (let i = 0; i < n; i++) { frame(last + 33.4); clock += 1 / 30; } };
 // walk into a fight, strike at what's near, hard thrusts at a guard
 const SLOW = BOT === "human" || BOT === "two" || BOT === "proud", HELPS = BOT !== "gate", CALLS = BOT === "good" || BOT === "human";   // (human: a thrust every 0.8 s, and late to the "!"; proud: the same, and never calls)
+const KING = P2_CHARS[TF_HERO].sling, SLING = KING && new URLSearchParams(location.search).has("sling"), HIT = KING && !SLING ? "KeyV" : "KeyX", HOLD = SLING ? 20 : 17;   // (?hero=king: his sword; &sling: his sling, whirled to full power at a captain)
 let bT = 0, hurt = 0, lastH = 40;
 function fight(f, d, side) {
   let e = null; for (const q of tf.foes) if (q.room === region.room.id && q.f === f && tfUp(q) && (!e || Math.abs(q.x - d.x) < Math.abs(e.x - d.x))) e = q;
@@ -19,13 +20,13 @@ function fight(f, d, side) {
   const want = e && Math.abs(e.x - tfLineX(f)) < 420 ? e.x - side * 115 : tfLineX(f) - side * 20, dx = want - d.x, ks = [];
   if (Math.abs(dx) > 26) ks.push(dx > 0 ? "ArrowRight" : "ArrowLeft");
   else if (e) { const dir = Math.sign(e.x - d.x); if (d.facing !== dir) ks.push(dir > 0 ? "ArrowRight" : "ArrowLeft");
-    else { bT++; if (e.cap) { if (bT % (SLOW ? 36 : 22) < 17) ks.push("KeyX"); } else if (SLOW ? bT % 24 < 3 : bT % 8 < 3) ks.push("KeyX"); } }
+    else { bT++; if (e.cap) { if (bT % (SLOW ? 36 : 22) < HOLD) ks.push(HIT); } else if (SLOW ? bT % 24 < 3 : bT % 8 < 3) ks.push(HIT); } }
   return ks;
 }
 const good = () => { const P = TF.PARTS[tf.part], sy = tf.foes.some(e => e.f === "sy" && tfUp(e)), am = tf.foes.some(e => e.f === "am" && tfUp(e));
   if (P && P.last) return fight("sy", david, -1);
   if (HELPS && sy && tf.line.sy < (tfAt(david, "sy") ? 70 : 42) && tf.line.am > 25) return fight("sy", david, -1);
-  const ks = fight("am", david, 1); if (CALLS && tf.line.am < 48 && tf.callT <= 0) ks.push("KeyV"); return ks; };
+  const ks = fight("am", david, 1); if (CALLS && tf.line.am < 48 && tf.callT <= 0) { if (P2_CHARS[TF_HERO].sling) return ["ArrowUp", "KeyV"]; ks.push("KeyV"); } return ks; };
 // Player 2, Joab: the same man on the number pad, at the field; over to the gate when Abishai's line is the lower
 const NP = { ArrowLeft: "Numpad4", ArrowRight: "Numpad6", KeyX: "NumpadDecimal" };
 const joabBot = () => { const keep = bT; bT = joabBot.t = (joabBot.t || 0) + 1; const go = tf.line.am < 40 && tf.line.sy > 45, f = go ? "am" : "sy"; const k = fight(f, p2, tfSide(f)).map(q => NP[q]); bT = keep; return k; };

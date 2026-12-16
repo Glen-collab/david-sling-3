@@ -83,11 +83,11 @@ P2_CHARS.joab = {
   sword: { idle: "joab_sword_idle", walk: "joab_sword_walk", run: "joab_sword_run", air: ["joab_sword_run", 3], put: "joab_sheathe", DRAW: 0.35, PUT: 0.8, WAIT: 1.2 },
   act: { sheet: "joab_slash", time: 0.45, from: 0.3, to: 0.75, kind: "melee", reach: [36, 114], y: [-112, -66] },
 };
-// King David himself (Glen's clips, 12-16: no crown on missions; king_crown_* are for Jerusalem). Tried out with ?hero=king; his
-//  climb waits for a clip. His buttons are Parts One and Two's: B the sling (held: whirl it, full power), X the sword, L the harp (hero.js). king_draw, king_guard and king_point are cut and not used yet
+// King David himself (Glen's clips, 12-16: no crown on missions; king_crown_* are for Jerusalem). Tried out with ?hero=king; he
+//  climbs any wall (climbs), as young David could. His buttons are Parts One and Two's: B the sling (held: whirl it, full power), X the sword, L the harp (hero.js). king_draw, king_guard and king_point are cut and not used yet
 P2_CHARS.king = {
   name: "David", w: 34, h: 110, lowH: 72, walk: 265, run: 420, jump: 960, crawl: 0,
-  idle: "king_idle", walkA: "king_walk", runA: "king_run", jumpA: "king_jump", flipA: "king_flip", crouch: ["king_crouch", 3], talk: "king_point", pull: 1, hit: "king_hurt", kneelA: "king_kneel", harpOut: "king_harp_out", harpA: "king_harp",
+  idle: "king_idle", walkA: "king_walk", runA: "king_run", jumpA: "king_jump", flipA: "king_flip", crouch: ["king_crouch", 3], talk: "king_point", pull: 1, hit: "king_hurt", kneelA: "king_kneel", harpOut: "king_harp_out", harpA: "king_harp", wallA: "king_wallclimb", ledgeA: "king_ledge", climbs: true,
   // at: when the stone leaves, as a share of the sheet; move: he keeps running through it
   sling: { whirl: "king_whirl", run: "king_run_whirl", throwA: { sheet: "king_sling", time: 0.36, at: 0.66, stone: true }, runThrow: { sheet: "king_run_sling", time: 0.35, at: 0.57, stone: true, move: true } },
   prayA: "king_pray",
@@ -122,6 +122,7 @@ const P2M = {
   benaiah: { WALL: { HANDS: 65, FEET: 106 }, TREAD: { WL: 107, FEET: 244 }, SWIM: { UP: 100 }, LEDGE: { HANDS: 45, LIFT: 195, FROM: 1, ON: 5, IN: 60 } },
   asahel: { WALL: { HANDS: 45, FEET: 103 }, TREAD: { WL: 107, FEET: 244 }, SWIM: { UP: 100 }, LEDGE: { HANDS: 15, LIFT: 115, ON: 8, IN: 60 } },
   joab: { WALL: { HANDS: 56, FEET: 0 }, TREAD: null, SWIM: { UP: 0 }, LEDGE: { EDGE: true, HANDS: 56, LIFT: 266, ON: 7, IN: 47 } },   // (Part Three, Glen 12-16) EDGE: his pull-up's sheet is anchored on the wall's top corner
+  king: { WALL: { HANDS: 56, FEET: 0 }, TREAD: null, SWIM: { UP: 0 }, LEDGE: { EDGE: true, HANDS: 56, LIFT: 229, ON: 11, IN: 30 } },
   any: { WALL: { HANDS: 0, FEET: 0 }, TREAD: null, SWIM: { UP: 0 }, LEDGE: null },
 };
 const p2M = () => P2M[p2.who] || P2M.any;
@@ -340,8 +341,8 @@ function p2WallFace(w, x, reach, slack) {
   return Math.abs(x - w.x0) < reach && x < w.x0 + slack ? { x: w.x0, f: 1 } : Math.abs(x - w.x1) < reach && x > w.x1 - slack ? { x: w.x1, f: -1 } : null;
 }
 function p2LedgeTime(C) { return SPR[C.ledgeA].frames * SPR[C.ledgeA].ms / 1000; }
-function p2Over(C) {   // the pull-over's frame, and where it's drawn: frame 0 his hands on the edge; on top by frame ON, then in
-  const c = p2.wall, L = p2M().LEDGE, n = SPR[C.ledgeA].frames, k = p2Sc(C.ledgeA);
+function p2Over(C, c = p2.wall, M = p2M()) {   // the pull-over's frame, and where it's drawn: frame 0 his hands on the edge; on top by frame ON, then in
+  const L = M.LEDGE, n = SPR[C.ledgeA].frames, k = p2Sc(C.ledgeA);
   const u = Math.min(1, c.t / p2LedgeTime(C)), fi = Math.min(n - 1, Math.floor((c.over > 0 ? u : 1 - u) * n)), F = L.FROM || 0, on = Math.max(0, Math.min(1, (fi - F) / (L.ON - F)));
   const x = c.fx + c.f * (-L.HANDS + (L.HANDS + L.IN) * (fi <= L.ON ? on * 0.9 : 0.9 + 0.1 * (fi - L.ON) / Math.max(1, n - 1 - L.ON))) * k;
   return { fi, x, y: c.w.top + L.LIFT * k * (1 - on) };

@@ -1,8 +1,8 @@
-"""King David on his feet, from Glen's nine clips of 2026-12-16 (david-sling-3-art/king_david), on green: no crown, for missions
+"""King David on his feet, from Glen's ten clips of 2026-12-16 (david-sling-3-art/king_david), on green: no crown, for missions
 ("why would he have it on for most missions"), and the walk and run with it (king_crown_*), for Jerusalem. His jump clip turns
 over twice; one turn is used. The slash leaves out the frames where the clip's gold sparks touch the blade.
 usage: python tools/cut_king.py <frames folders of king_jump_flip, king_sword, king_walk_run, king_crown_walk_run, king_hurt_pray,
-king_sling_whirl, king_sling_throw, king_sling_run_throw, king_harp>   then: python tools/make_manifest.py"""
+king_sling_whirl, king_sling_throw, king_sling_run_throw, king_harp, king_climb_wall>   then: python tools/make_manifest.py"""
 import sys
 from cutlib import key, sheet
 
@@ -37,3 +37,19 @@ for name, d, idx, how, ms, lp, half in (
     ("king_crown_run", CR, loop(200, 25, 25), "mean", 46, True, 0),
 ):
     sheet(name, [key(d, n, shade=True, keep=0.01 if d in (WH, ST, SR) else 0.3) for n in idx], how, ms, lp, 0.4, SRC[d], idx, body_foot=True, half=half)
+
+# up a wall and over its top (king_climb_wall.mp4). The clip's own green wall never moves sideways: its face is at EDGE, and its
+# top is read off each frame. Climbing: anchored HANDS (56) short of the face. Pulling over: on the top corner; standing up, he's
+# eased IN (30) from the edge, for his wall's only a post
+import os
+import numpy as np
+from PIL import Image
+CL = sys.argv[10]; EDGE = 675; src = "king_climb_wall.mp4"; K = 0.4
+def top(n):
+    g = np.asarray(Image.open(os.path.join(CL, f"{n:03d}.png")).convert("RGB"))[:, 745, 1]; y = 703
+    while y > 0 and g[y] <= 228: y -= 1
+    return y + 1
+idx = [105 + 3 * i for i in range(11)]
+sheet("king_wallclimb", [key(CL, n, shade=True, keep=0.3) for n in idx], [(EDGE - 56 / K, 600)] * len(idx), 100, True, K, src, idx)
+idx = [151, 157, 163, 168, 172, 175, 178, 181, 184, 187, 190, 193, 198, 204, 210, 214, 219, 226]
+sheet("king_ledge", [key(CL, n, shade=True, keep=0.3) for n in idx], [(EDGE - 50 * max(0, (n - 204) / 22), top(n)) for n in idx], 62, False, K, src, idx)

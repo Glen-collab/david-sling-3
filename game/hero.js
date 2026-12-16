@@ -62,7 +62,7 @@ function heroSling(d, dt, C) {
 function heroStone(d, a) {   // it leaves his hand
   const up = held("up"), side = held("left") || held("right"), down = held("down") && !d.onGround, over = up && !side;
   const ang = up ? (over ? -Math.PI / 2 + 0.04 : -Math.PI / 4) : down ? Math.PI / 4 : -0.12, sp = a.full ? TUNE.STONE_SPEED_CHARGED : TUNE.STONE_SPEED;
-  const st = { x: d.x + d.facing * (over ? 6 : 34), y: d.y - (over ? 118 : 92), vx: Math.cos(ang) * sp * d.facing + d.vx * (over ? 0 : 0.3), vy: Math.sin(ang) * sp, charged: a.full, life: 2.5, king: true, by: "p1" };
+  const st = { x: d.x + d.facing * (over ? 6 : 34), y: d.y - (over ? 118 : 92), vx: Math.cos(ang) * sp * d.facing + d.vx * (over ? 0 : 0.3), vy: Math.sin(ang) * sp, charged: a.full, life: 2.5, king: true, px: d.x, by: "p1" };
   const tg = up && ((REGION.slingAim && REGION.slingAim(st.x, st.y)) || sxSlingAim(st.x, st.y));   // (fruit or a knot overhead: straight at it)
   if (tg) { const dx = tg[0] - st.x, dy = tg[1] - st.y, l = Math.hypot(dx, dy) || 1; st.vx = dx / l * sp; st.vy = dy / l * sp; st.grav = 0.1; }
   stones.push(st); sfx("sling_throw", undefined, a.full ? 0.95 : 0.8, 0.95 + Math.random() * 0.1);
@@ -130,6 +130,7 @@ function heroSheet(d) {   // [sheet, frame]
 }
 function heroDraw(d, x, y) {   // a stage's drawDavid hook
   if (!heroOn()) return false;
+  if (region.climb && drawRegionClimb(d, x, y)) return true;   // (on a wall: region.js)
   const [nm, i] = heroSheet(d); if (!SPR[nm]) return false;
   const pull = heroS.sl ? heroS.sl.t : heroS.hold;
   if (pull > 0.12) {   // drawing back: a light gathers, gold once the hard thrust is ready
