@@ -4,6 +4,8 @@
 // walking, jumping, ledges and getting hurt; the harp, the sling, the roll and the flip are David's, and stay off.
 //   B: his weapon.  Hold B, then let go: a hard one (it steps in, and it breaks a guard).  Down: crouch.
 //   Down + B: a low thrust.  Up + B: a high one.  R: he throws his spear straight ahead (P2_CHARS throwA); Up + R: high.
+//   King David (P2_CHARS sling): B his sling, as in Parts One and Two (held: he whirls it, and at full power it breaks a guard; Up: high;
+//   Down in the air: low), X his sword, L his harp.
 //   Y, held: his shield, once he's earned it (REGION.heroShield).
 const HERO = {
   CHARGE: 0.35,        // s of holding B before the hard thrust is ready
@@ -16,7 +18,7 @@ const HERO = {
   HURT_T: 0.9,         // s of his hurt clip: knocked back, then getting his feet under him (he can move before it's over)
   PULL: 3,             // the frame of his thrust he holds while he draws it back
 };
-const heroS = { act: null, hold: 0, t: 0, who: null, up: false, upT: 0, blockT: 0, cool: 0, again: false };   // (up: his shield's raised, for upT s; blockT: a blow just landed on it)
+const heroS = { act: null, hold: 0, t: 0, who: null, up: false, upT: 0, blockT: 0, cool: 0, again: false, sl: null, harpT: 0 };   // (sl: whirling his sling, for sl.t s)   // (up: his shield's raised, for upT s; blockT: a blow just landed on it)
 const heroWho = () => REGION_ON && REGION.hero ? REGION.hero() : null;
 const heroOn = () => !!heroWho();
 const heroLeaps = () => !!(REGION.heroLeap && REGION.heroLeap());   // the double jump, once he's learned it (GROWTH_PLAN.md)
@@ -39,11 +41,37 @@ function shieldSheet(C, sp, t, upT, blockT) {   // [sheet, frame] behind it: eit
   if (sp > 15) return [S_.walk, frameOf(S_.walk, t)];
   return [S_.up, Math.min(SPR[S_.up].frames - 1, Math.floor(upT * 1000 / SPR[S_.up].ms))];
 }
-const heroStill = () => !!heroS.act;
+const heroStill = () => (!!heroS.act && !heroS.act.m.move) || david.harp;
+const heroDrop = () => { heroS.act = null; heroS.hold = 0; heroS.sl = null; heroS.up = false; };   // a scene, or a blow: he lowers whatever he's doing
 const heroLunge = d => heroS.act && heroS.act.hard && heroS.act.t < heroS.act.m.time * 0.6 ? d.facing * HERO.HARD.step : 0;
 function heroSpeeds() {   // his own pace
   const w = heroWho(); if (w === heroS.who) return; heroS.who = w; const C = P2_CHARS[w]; if (!C) return;
   TUNE.WALK_SPEED = C.walk; TUNE.RUN_SPEED = C.run; TUNE.JUMP_SPEED = C.jump; if (C.crawl) TUNE.CRAWL_SPEED = C.crawl;
+}
+// King David's sling: main.js's throw (its speeds, its aim), on the hero's sheets
+function heroSling(d, dt, C) {
+  const H_ = heroS, S_ = C.sling, high = d.h !== LOW_H;
+  if (d.inv > 0 && TUNE.HURT_INVINCIBLE * DIFF.inv - d.inv < 0.1) H_.sl = null;   // (just hurt: it drops)
+  if (!H_.sl && !H_.act && high && (pressed("b") || H_.again)) { H_.sl = { t: 0 }; H_.again = false; }
+  else if (H_.act && H_.act.m.stone && pressed("b")) H_.again = true;
+  if (!H_.sl) return;
+  H_.sl.t += dt; if (held("b")) return;
+  const run = !d.onGround || Math.abs(d.vx) > TUNE.RUN_THROW_SPEED;
+  H_.act = { m: run ? S_.runThrow : S_.throwA, t: 0, full: H_.sl.t >= TUNE.CHARGE_TIME }; H_.sl = null;
+}
+function heroStone(d, a) {   // it leaves his hand
+  const up = held("up"), side = held("left") || held("right"), down = held("down") && !d.onGround, over = up && !side;
+  const ang = up ? (over ? -Math.PI / 2 + 0.04 : -Math.PI / 4) : down ? Math.PI / 4 : -0.12, sp = a.full ? TUNE.STONE_SPEED_CHARGED : TUNE.STONE_SPEED;
+  const st = { x: d.x + d.facing * (over ? 6 : 34), y: d.y - (over ? 118 : 92), vx: Math.cos(ang) * sp * d.facing + d.vx * (over ? 0 : 0.3), vy: Math.sin(ang) * sp, charged: a.full, life: 2.5, king: true, by: "p1" };
+  const tg = up && ((REGION.slingAim && REGION.slingAim(st.x, st.y)) || sxSlingAim(st.x, st.y));   // (fruit or a knot overhead: straight at it)
+  if (tg) { const dx = tg[0] - st.x, dy = tg[1] - st.y, l = Math.hypot(dx, dy) || 1; st.vx = dx / l * sp; st.vy = dy / l * sp; st.grav = 0.1; }
+  stones.push(st); sfx("sling_throw", undefined, a.full ? 0.95 : 0.8, 0.95 + Math.random() * 0.1);
+}
+function heroHarp(d, dt, C) {   // L: he sits and plays (main.js's harp music follows d.harp and its state); any other button, and he's up. True while he plays
+  const go = ["left", "right", "up", "down", "a", "b", "x", "l"].some(pressed);
+  if (d.harp && (go || d.state !== "harp" || !d.onGround || d.deadT > 0)) { d.harp = d.harpAuto = false; if (d.state === "harp") setState("idle"); return false; }
+  if (!d.harp && pressed("l") && d.onGround && d.h !== LOW_H && !heroS.act && !heroS.sl && Math.abs(d.vx) < 30) { d.harp = d.harpAuto = true; heroS.harpT = 0; setState("harp"); }   // (harpAuto: main.js leaves putting it away to this)
+  if (d.harp) heroS.harpT += dt; return d.harp;
 }
 function heroStart(d, m, hard) {
   heroS.act = { m: hard ? { ...HERO.HARD, sheet: P2_CHARS[heroWho()].hardA || m.sheet, frames: P2_CHARS[heroWho()].hardA ? null : m.frames } : m, t: 0, hard }; heroS.hold = 0; heroS.again = false;
@@ -54,17 +82,22 @@ function heroMoves(d, dt) {   // main.js updateDavid, in place of the sling
   H_.cool -= dt;
   const up = heroShield() && held("y") && !H_.act && !held("b") && d.onGround && d.h !== LOW_H && d.deadT <= 0;   // (B lowers it: he can't thrust from behind it)
   if (up) { H_.upT = H_.up ? H_.upT + dt : 0; if (!H_.up) sfx("sling_throw", d.x, 0.25, 0.7); } H_.up = up;
+  if (C.harpA && heroHarp(d, dt, C)) return;
+  if (C.sling) heroSling(d, dt, C);
+  const B = C.sling ? "x" : "b";   // (his blade's button)
+  if (H_.sl) { H_.hold = 0; return; }
   if (!H_.act && d.h !== LOW_H) {
     if (C.throwA && pressed("r")) {
       if (H_.cool <= 0) { const T_ = HERO.THROW; H_.act = { m: C.throwA, t: 0, high: held("up") }; H_.hold = 0; H_.cool = C.throwA.time + T_.COOL; }
-    } else if (pressed("b") || H_.again) heroStart(d, held("up") && C.actUp ? C.actUp : C.act, false);
-    else if (held("b")) H_.hold += dt;
+    } else if (pressed(B) || (H_.again && !C.sling)) heroStart(d, held("up") && C.actUp ? C.actUp : C.act, false);
+    else if (held(B)) H_.hold += dt;
     else { if (H_.hold >= HERO.CHARGE) heroStart(d, C.act, true); H_.hold = 0; }
-  } else if (d.h === LOW_H) { H_.hold = 0; if (!H_.act && C.lowAct && (pressed("b") || H_.again)) heroStart(d, C.lowAct, false); }
-  else if (H_.act && pressed("b")) H_.again = true;   // (pressed before the last one's back: the next goes straight after it)
+  } else if (d.h === LOW_H) { H_.hold = 0; if (!H_.act && C.lowAct && (pressed(B) || H_.again)) heroStart(d, C.lowAct, false); }
+  else if (H_.act && !C.sling && pressed(B)) H_.again = true;   // (pressed before the last one's back: the next goes straight after it)
   const a = H_.act; if (!a) return;
   a.t += dt; const m = a.m, u = a.t / m.time;
-  if (m === C.throwA) {
+  if (m.stone) { if (!a.done && u >= m.at) { a.done = true; heroStone(d, a); } }
+  else if (m === C.throwA) {
     if (!a.done && u >= m.at) { const T_ = HERO.THROW; a.done = true; sfx("sling_throw", d.x, 0.6, 0.7);
       const ang = a.high ? T_.HIGH : T_.FLAT;
       stones.push({ x: d.x + d.facing * 34, y: d.y - (a.high ? 102 : 88), vx: Math.cos(ang) * T_.SPEED * d.facing, vy: -Math.sin(ang) * T_.SPEED, life: 2, p2: "javelin", by: "p1", grav: a.high ? T_.GRAV : T_.FLAT_GRAV }); }
@@ -76,6 +109,8 @@ function heroMoves(d, dt) {   // main.js updateDavid, in place of the sling
 }
 function heroSheet(d) {   // [sheet, frame]
   const C = P2_CHARS[heroWho()], H_ = heroS, sp = Math.abs(d.vx);
+  if (d.harp && C.harpA) { const n = SPR[C.harpOut].frames, i = Math.floor(H_.harpT * 1000 / SPR[C.harpOut].ms); return i < n ? [C.harpOut, i] : [C.harpA, frameOf(C.harpA, H_.harpT)]; }
+  if (H_.sl) { const S_ = C.sling, t = H_.sl.t; return !d.onGround ? [S_.run, frameOf(S_.run, t)] : sp > 15 ? [S_.run, frameOf(S_.run, t * Math.max(0.6, Math.min(1, sp / C.run)))] : [S_.whirl, frameOf(S_.whirl, t)]; }
   if (H_.act && H_.act.m.seq) { const m = H_.act.m; return [m.sheet, m.seq[Math.min(m.seq.length - 1, Math.floor(H_.act.t / m.time * m.seq.length))]]; }
   if (H_.act) { const m = H_.act.m, [f0, f1] = m.frames || [0, SPR[m.sheet].frames - 1]; return [m.sheet, Math.min(f1, f0 + Math.floor(H_.act.t / m.time * (f1 - f0 + 1)))]; }
   if (C.hit) {   // knocked back; a man with a longer clip gets his feet under him again, unless he's already off and running
@@ -96,8 +131,9 @@ function heroSheet(d) {   // [sheet, frame]
 function heroDraw(d, x, y) {   // a stage's drawDavid hook
   if (!heroOn()) return false;
   const [nm, i] = heroSheet(d); if (!SPR[nm]) return false;
-  if (heroS.hold > 0.12) {   // drawing back: a light gathers, gold once the hard thrust is ready
-    const k = Math.min(1, heroS.hold / HERO.CHARGE), ready = k >= 1, gx = x + d.facing * 40, gy = y - 78, r = 20 + 34 * k;
+  const pull = heroS.sl ? heroS.sl.t : heroS.hold;
+  if (pull > 0.12) {   // drawing back: a light gathers, gold once the hard thrust is ready
+    const k = Math.min(1, pull / (heroS.sl ? TUNE.CHARGE_TIME : HERO.CHARGE)), ready = k >= 1, gx = x + d.facing * (heroS.sl ? 12 : 40), gy = y - (heroS.sl ? 134 : 78), r = 20 + 34 * k;
     const g = ctx.createRadialGradient(gx, gy, 2, gx, gy, r); g.addColorStop(0, ready ? "rgba(255,215,90,0.85)" : "rgba(255,255,255,0.45)"); g.addColorStop(1, "rgba(255,200,80,0)");
     ctx.fillStyle = g; ctx.fillRect(gx - r, gy - r, r * 2, r * 2);
   }
@@ -106,9 +142,9 @@ function heroDraw(d, x, y) {   // a stage's drawDavid hook
 const heroHelp = () => [...(heroLeaps() ? ["Z / Space again in the air: a second jump, over a wall or over a man's head"] : []),   // main.js drawHelpText (H)
   "Arrows: move (hold to run)   Z / Space = A: jump   Down: crouch   Down + A on a ledge: drop down",
   ...(P2_CHARS[heroWho()].throwA ? ["B = R: throw the spear straight ahead. Up held too: high"] : []),
-  `X = B: ${P2_CHARS[heroWho()].name}'s weapon. Hold it, then let go: a hard thrust that breaks a guard. Down or Up held: low or high`,
+  ...(P2_CHARS[heroWho()].sling ? ["X = B: the sling. Hold it to whirl, then let go: full power. Up: high   V or F = X: the sword   Q = L: the harp"] : [`X = B: ${P2_CHARS[heroWho()].name}'s weapon. Hold it, then let go: a hard thrust that breaks a guard. Down or Up held: low or high`]),
   ...(heroShield() ? ["G = Y, held: raise the shield. It stops a blow from the front. Raise it just in time and he's thrown off balance"] : []),
-  "V or F = X: call your brother   Up by someone: talk   Shift = Select: the map, the card and the Journal",
+  `${P2_CHARS[heroWho()].sling ? "Up + V" : "V or F = X"}: call your brother   Up by someone: talk   Shift = Select: the map, the card and the Journal`,
   "Player 2 (Joab): a second controller, or the number pad (8 4 5 6 move, 0 = A, . = B, 1 = Y, 3 = X)",
   "M: set up a controller   H: hide this",
 ];

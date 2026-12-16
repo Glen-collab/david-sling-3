@@ -1,0 +1,20 @@
+{
+  "frames": 7,
+  "frame_w": 380,
+  "frame_h": 249,
+  "ms_per_frame": 50,
+  "loop": false,
+  "align": "feet",
+  "anchor_x": 131,
+  "anchor_y": 242,
+  "source": "king_sling_run_throw.mp4",
+  "video_frames": [
+    231,
+    233,
+    234,
+    235,
+    239,
+    240,
+    241
+  ]
+}

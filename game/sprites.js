@@ -876,6 +876,30 @@ window.SPRITE_DATA = {
   "ay": 231,
   "align": "feet"
  },
+ "king_harp": {
+  "src": "../assets/sprites/king_harp.png",
+  "frames": 10,
+  "w": 229,
+  "h": 228,
+  "ms": 84,
+  "loop": true,
+  "pingpong": false,
+  "ax": 104,
+  "ay": 219,
+  "align": "feet"
+ },
+ "king_harp_out": {
+  "src": "../assets/sprites/king_harp_out.png",
+  "frames": 16,
+  "w": 290,
+  "h": 230,
+  "ms": 75,
+  "loop": false,
+  "pingpong": false,
+  "ax": 151,
+  "ay": 221,
+  "align": "feet"
+ },
  "king_hurt": {
   "src": "../assets/sprites/king_hurt.png",
   "frames": 10,
@@ -960,6 +984,30 @@ window.SPRITE_DATA = {
   "ay": 232,
   "align": "feet"
  },
+ "king_run_sling": {
+  "src": "../assets/sprites/king_run_sling.png",
+  "frames": 7,
+  "w": 380,
+  "h": 249,
+  "ms": 50,
+  "loop": false,
+  "pingpong": false,
+  "ax": 131,
+  "ay": 242,
+  "align": "feet"
+ },
+ "king_run_whirl": {
+  "src": "../assets/sprites/king_run_whirl.png",
+  "frames": 24,
+  "w": 293,
+  "h": 270,
+  "ms": 42,
+  "loop": true,
+  "pingpong": false,
+  "ax": 118,
+  "ay": 263,
+  "align": "feet"
+ },
  "king_slash": {
   "src": "../assets/sprites/king_slash.png",
   "frames": 9,
@@ -970,6 +1018,18 @@ window.SPRITE_DATA = {
   "pingpong": false,
   "ax": 98,
   "ay": 263,
+  "align": "feet"
+ },
+ "king_sling": {
+  "src": "../assets/sprites/king_sling.png",
+  "frames": 9,
+  "w": 391,
+  "h": 259,
+  "ms": 40,
+  "loop": false,
+  "pingpong": false,
+  "ax": 154,
+  "ay": 252,
   "align": "feet"
  },
  "king_throne_rest": {
@@ -1018,6 +1078,18 @@ window.SPRITE_DATA = {
   "pingpong": false,
   "ax": 80,
   "ay": 235,
+  "align": "feet"
+ },
+ "king_whirl": {
+  "src": "../assets/sprites/king_whirl.png",
+  "frames": 11,
+  "w": 307,
+  "h": 274,
+  "ms": 40,
+  "loop": true,
+  "pingpong": false,
+  "ax": 117,
+  "ay": 267,
   "align": "feet"
  },
  "phcap_lunge": {

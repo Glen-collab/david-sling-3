@@ -279,7 +279,7 @@ function tfBreak() {   // 10:13-14: the Syrians run, and the Ammonites see it
 function tfUpdate(dt, r) {
   const d = david, free = tfFree(), J = tf.joab;
   heroSpeeds();
-  if (!free) { heroS.act = null; heroS.hold = 0; heroS.up = false; }   // (a scene: he lowers his spear)
+  if (!free) heroDrop();   // (a scene: he lowers his spear)
   if (tf.shut > 0) tf.shut -= dt;
   swordOut(J, tf.on || J.act > 0, dt);   // (Joab's sword: out for a fight, then back on his belt)
   if (tfTwo() && p2.who === "joab") swordOut(p2, tf.on || !!p2.act || tf.foes.some(e => e.room === r.id && tfUp(e) && Math.abs(e.x - p2.x) < 520), dt);
@@ -331,7 +331,7 @@ function tfBattle(dt) {
   if (tf.line.sy < TF.HORN && tf.hornT <= 0 && !tfAt(david, "sy")) { tf.hornT = 9; tfHorn(); }
   if (tf.part >= 1 && tfAt(david, "sy") && david.x < tfMid() - 300 && tf.foes.some(e => e.f === "sy" && tfUp(e))) regionAdd("taken", "tf_helped");
   // calling him
-  if (pressed("x") && tf.callT <= 0) { tf.callT = TF.CALL_COOL; tf.ring = { x: david.x, y: david.y - 80, t: 0 }; sfx("taunting_yells", david.x, 0.35, 1.3);
+  if (pressed("x") && (!P2_CHARS[TF_HERO].sling || held("up")) && tf.callT <= 0) { tf.callT = TF.CALL_COOL; tf.ring = { x: david.x, y: david.y - 80, t: 0 }; sfx("taunting_yells", david.x, 0.35, 1.3);
     if (tfTwo()) { toast("Abishai calls for Joab!"); regionAdd("taken", "tf_called"); } else if (tf.joab.st !== "help") { tf.joab.st = "help"; tf.joab.helpT = TF.JOAB.HELP; toast("“I'm coming, brother!”"); } }
   if (tf.line.am < TF.AUTO && !tfTwo() && tf.joab.st !== "help" && tf.line.sy > 35) { tf.joab.st = "help"; tf.joab.helpT = TF.JOAB.HELP; toast("Joab sees your line bending. He's coming!"); }
   if (tfTwo() && pressed2("x") && tf.hornT <= 4) { tf.hornT = 9; tfHorn(); }
@@ -431,7 +431,7 @@ function tfStrike(e) {   // his spear, at one of the brothers
   }
 }
 function tfStoneHits(s) {   // a thrust (or Joab's blade, Player 2) lands
-  if (!s.sword && s.p2 !== "javelin") return false;   // (Abishai's spear, thrown)
+  if (!s.sword && s.p2 !== "javelin" && !s.king) return false;   // (Abishai's spear, thrown; a stone from the king's sling)
   const from = s.by === "p1" ? david : p2;
   for (const e of tf.foes) {
     if (!tfUp(e) || e.inv > 0 || !region.room || e.room !== region.room.id) continue;

@@ -1,0 +1,29 @@
+{
+  "frames": 16,
+  "frame_w": 290,
+  "frame_h": 230,
+  "ms_per_frame": 75,
+  "loop": false,
+  "align": "feet",
+  "anchor_x": 151,
+  "anchor_y": 221,
+  "source": "king_harp.mp4",
+  "video_frames": [
+    19,
+    27,
+    33,
+    43,
+    52,
+    58,
+    63,
+    67,
+    71,
+    75,
+    79,
+    85,
+    91,
+    97,
+    105,
+    115
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "frames": 9,
+  "frame_w": 391,
+  "frame_h": 259,
+  "ms_per_frame": 40,
+  "loop": false,
+  "align": "feet",
+  "anchor_x": 154,
+  "anchor_y": 252,
+  "source": "king_sling_throw.mp4",
+  "video_frames": [
+    160,
+    165,
+    169,
+    172,
+    175,
+    177,
+    180,
+    183,
+    190
+  ]
+}
