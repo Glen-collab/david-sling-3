@@ -5,12 +5,13 @@ Last updated 2026-12-16. If you're a Claude Code session or ChatGPT, read this f
 ## Where things stand
 - **Approved by Glen (2026-12-16):** the eight worlds in DESIGN.md; combining the best of Parts One and Two; playing David's men for much of the fighting, with the men finding Truths and learning too; Two Fronts as the first playable section.
 - **Built (2026-12-16):** the engine (copied from Part Two, its own worlds left out) and all of Two Fronts on stand-in art: the crawl, the king's hall, the road, the four-part battle, the ending, the Journal pages and the card. Run it with `Play David 3.bat`.
+- **King David (Glen, 2026-12-16, "probably" the look):** crown, red cape, purple robe, lion-armed throne. Originals in `Desktop\david-sling-3-art\king_david`: throne talk/rise/walk (used in the hall, cut by `tools/cut_throne.py`), walk to the throne and sit, and standing and commanding (not used yet: that clip has a short tunic, the others a long robe).
 - **Waiting on Glen:** playing Two Fronts; the words (every line that isn't Scripture is a draft); the art list in TWO_FRONTS_PLAN.md; the game's own subtitle.
 
 ## Next steps, in order
 1. Glen plays Two Fronts and says what to change.
 2. Run Part Two on the Raspberry Pi and note how smoothly it plays. No record of that test was found, and this game uses the same engine.
-3. Real art in place of the stand-ins, King David first.
+3. Real art in place of the other stand-ins.
 4. Only then plan the next world in detail.
 
 ## Where things are in the code

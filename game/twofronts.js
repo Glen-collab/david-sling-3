@@ -7,7 +7,7 @@
 //     him, or Player 2). When his horn sounds, run and help. When yours is too strong, call him (X).
 //   The Syrians break first; the Ammonites see it, and run into the city (10:13-14).
 // ART IS ALL STAND-IN: Amalekite raiders = Syrians, the Philistine captain = the Ammonites, Gath's elite = their captain,
-// Saul's soldiers = Israel, Part Two's young David with a drawn-on crown = the king, the fortress wall = the city.
+// Saul's soldiers = Israel, the fortress wall = the city.
 // WORDS: the Scripture is the World English Bible ("the LORD" for Yahweh), read 2026-12-16. Every other line is a draft.
 
 // this battle's own Easy, Medium and Hard. hit: health a spear takes; press: x how hard the enemy leans on both lines;
@@ -43,7 +43,7 @@ const TF = {
   ],
   WALL: 1040,                        // ...and the part of it used: from this far along it, a corner tower at its end
   GATE: [1700, 2000, 300],           // the fortress wall picture: its doorway, px from the picture's left, and its top
-  K: { joab: 1, isr: 1.1 },
+  K: { joab: 1, isr: 1.1, king: 1.15 },
 };
 // each side's sheets. wind / thrust: [sheet, first frame, last frame]
 const TF_ART = {
@@ -121,9 +121,9 @@ function tfBuild(R) {
   const all = () => !tfTwo();
   let c = R("court");
   ground(c, c + 43);
-  tf.king = tfPerson("court", "david_idle", (c + 30) * T, -1, null, 1.12); tf.king.king = true;
-  tf.servant = tfPerson("court", "elder_staff_idle", (c + 35) * T, -1, null, 1);
-  tf.joabHall = tfPerson("court", "joab_idle", (c + 24) * T, 1, () => all(), TF.K.joab);
+  tf.king = tfPerson("court", "king_throne_rest", (c + 31) * T, -1, null, TF.K.king);   // (Glen's King David, 12-16, on his throne)
+  tf.servant = tfPerson("court", "elder_staff_idle", (c + 26.5) * T, 1, null, 1);
+  tf.joabHall = tfPerson("court", "joab_idle", (c + 21) * T, 1, () => all(), TF.K.joab);
 
   // -- the road: ledges up to the Truth, two scouts, a man behind a shield, and Joab at the end of it
   c = R("road");
@@ -167,12 +167,16 @@ function tfEnter(r) {
     checkpoint = { x: tfMid(), y: GR * T };
   }
 }
+const tfKing = s => ({ fn() { tf.king.spr = "king_throne_" + s; tf.king.t = 0; } });   // rest (listening), talk, rise
 function tfCourt() {
   regionAdd("taken", "tf_court_seen");
   rPlay([
     tfSay("A servant", "My king, the men you sent to comfort Hanun are on the road home. He shaved off half of their beards and cut their robes short. They are ashamed to be seen."),
+    tfKing("talk"),
     tfSay("King David", "“Wait at Jericho until your beards have grown, and then return.” (2 Samuel 10:5)"),
+    tfKing("rest"),
     tfSay("A servant", "There is more. Ammon has hired the Syrians to fight beside them. Thousands of them. They are gathering at the city."),
+    tfKing("rise"),
     tfSay("", "When David heard of it, he sent Joab, and all the army of the mighty men. (2 Samuel 10:7)"),
     tfSay("Joab", "Abishai. Bring your spear, brother."),
     { fn() { regionAdd("taken", "tf_court"); toast("You are Abishai, Joab's brother. To the road (right)."); } },
@@ -198,7 +202,7 @@ function tfVow() {   // 10:8-12, before the battle
 }
 const tfNext = () => { const i = TF.PARTS.findIndex(p => !tfHas(p.id)); return i < 0 ? TF.PARTS.length - 1 : i; };
 function tfPart(i) {   // a part of the battle begins (or begins again)
-  const P = TF.PARTS[i]; tf.part = i; tf.on = true; tf.gate = "open"; tf.over = 0; tf.hornT = 0; tf.callT = 0; tf.horned = false;
+  const P = TF.PARTS[i]; tf.part = i; tf.on = true; helpT = 0; tf.gate = "open"; tf.over = 0; tf.hornT = 0; tf.callT = 0; tf.horned = false;
   for (const e of tf.foes) if (e.room === "field" && tfUp(e)) e.st = "flee";
   for (const f of ["am", "sy"]) { tf.line[f] = TF.START; tf.sent[f] = tf.out[f] = 0; tf.wait[f] = 0.6; }
   if (tf.joab.st === "help") tf.joab.st = "front";
@@ -247,7 +251,6 @@ function tfUpdate(dt, r) {
   const d = david, free = tfFree(), J = tf.joab;
   heroSpeeds();
   if (!free) { heroS.act = null; heroS.hold = 0; }   // (a scene: he lowers his spear)
-  for (const p of tf.people) p.t += dt;
   if (tf.shut > 0) tf.shut -= dt;
   if (tf.ring) { tf.ring.t += dt; if (tf.ring.t > 1.2) tf.ring = null; }
   if (r.id === "court" && !tfHas("tf_court") && free && d.onGround && d.x > tfX("court", 12)) tfCourt();
@@ -449,10 +452,6 @@ function tfDrawJoab(camX) {
   drawSprite(s, i, x, FOOT, J.dir);
   if (J.act > 0) tfBlade(x, FOOT, J.dir, 1 - J.act / 0.45);
 }
-function tfCrown(x, y, k) {   // (stand-in) a plain gold circlet, until there's a picture of King David
-  const w = 30 * k, h = 13 * k; ctx.save(); ctx.translate(x, y); ctx.fillStyle = "#e9b93c"; ctx.strokeStyle = "#7a5210"; ctx.lineWidth = 2;
-  ctx.beginPath(); ctx.moveTo(-w / 2, 0); ctx.lineTo(-w / 2, -h); ctx.lineTo(-w / 4, -h * 0.5); ctx.lineTo(0, -h * 1.15); ctx.lineTo(w / 4, -h * 0.5); ctx.lineTo(w / 2, -h); ctx.lineTo(w / 2, 0); ctx.closePath(); ctx.fill(); ctx.stroke(); ctx.restore();
-}
 function tfWall(r, camX) {   // the city: its wall along the right of the field
   const im = roomImg(r.fort); if (!im || !im.naturalWidth) return false;
   const x0 = (r.c0 + r.w) * T - im.naturalWidth - camX, c = TF.WALL, tw = 210;
@@ -480,9 +479,11 @@ function tfDrawBack(camX) {
 }
 function tfDraw(camX) {
   const r = region.room; if (!r) return;
+  const dt = Math.max(0, Math.min(0.1, (last - (tf.drawn || 0)) / 1000)); tf.drawn = last;   // (their own clock: they keep moving while a talk box holds the stage)
   for (const p of tf.people) {
+    p.t += dt;
     if (p.room !== r.id || (p.show && !p.show())) continue; const x = p.x - camX; if (tfOff(x)) continue;
-    drawSprite(p.spr, frameOf(p.spr, p.t), x, p.y, p.dir, p.k); if (p.king) tfCrown(x + p.dir * 4, p.y - 113, 1);
+    drawSprite(p.spr, frameOf(p.spr, p.t), x, p.y, p.dir, p.k);
   }
   if (r.id === "field") {
     for (const m of tf.men) { const x = m.x - camX; if (tfOff(x)) continue; const s = Math.abs(m.v) > 20 ? "saul_soldier_walk" : "saul_soldier_alert", near = tf.on && m.i < 2;

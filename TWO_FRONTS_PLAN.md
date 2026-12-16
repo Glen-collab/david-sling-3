@@ -70,7 +70,6 @@ Stand-ins now in the game, all from Parts One and Two:
 
 | Who or what | Stand-in |
 |---|---|
-| King David | young David with a drawn crown |
 | Syrians, and their captain | Amalekite raiders, a bigger one |
 | Ammonites, and their captain | Philistine captain, Gath elite guard |
 | Israel's men | Saul's soldiers |

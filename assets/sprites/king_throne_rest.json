@@ -1,0 +1,23 @@
+{
+  "frames": 9,
+  "frame_w": 183,
+  "frame_h": 275,
+  "ms_per_frame": 130,
+  "loop": true,
+  "pingpong": true,
+  "align": "feet",
+  "anchor_x": 92,
+  "anchor_y": 270,
+  "source": "king_throne_talk_rise_walk.mp4",
+  "video_frames": [
+    23,
+    25,
+    27,
+    29,
+    31,
+    33,
+    35,
+    37,
+    39
+  ]
+}

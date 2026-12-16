@@ -372,6 +372,42 @@ window.SPRITE_DATA = {
   "ay": 244,
   "align": "feet"
  },
+ "king_throne_rest": {
+  "src": "../assets/sprites/king_throne_rest.webp",
+  "frames": 9,
+  "w": 183,
+  "h": 275,
+  "ms": 130,
+  "loop": true,
+  "pingpong": true,
+  "ax": 92,
+  "ay": 270,
+  "align": "feet"
+ },
+ "king_throne_rise": {
+  "src": "../assets/sprites/king_throne_rise.webp",
+  "frames": 37,
+  "w": 183,
+  "h": 275,
+  "ms": 81,
+  "loop": false,
+  "pingpong": false,
+  "ax": 92,
+  "ay": 270,
+  "align": "feet"
+ },
+ "king_throne_talk": {
+  "src": "../assets/sprites/king_throne_talk.webp",
+  "frames": 62,
+  "w": 183,
+  "h": 275,
+  "ms": 99,
+  "loop": true,
+  "pingpong": false,
+  "ax": 92,
+  "ay": 270,
+  "align": "feet"
+ },
  "phcap_lunge": {
   "src": "../assets/sprites/phcap_lunge.png",
   "frames": 12,
