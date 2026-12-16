@@ -278,6 +278,8 @@ function tfUpdate(dt, r) {
   heroSpeeds();
   if (!free) { heroS.act = null; heroS.hold = 0; heroS.up = false; }   // (a scene: he lowers his spear)
   if (tf.shut > 0) tf.shut -= dt;
+  swordOut(J, tf.on || J.act > 0, dt);   // (Joab's sword: out for a fight, then back on his belt)
+  if (tfTwo() && p2.who === "joab") swordOut(p2, tf.on || !!p2.act || tf.foes.some(e => e.room === r.id && tfUp(e) && Math.abs(e.x - p2.x) < 520), dt);
   if (r.id === "road") { const x0 = tfX("road", TF.HIGH.AT) - 14, x1 = x0 + 3 * T + 28;   // (what falls out of the high jars comes down to him, off the near side of the ledge)
     for (const o of [...region.drops, ...olives]) if (!o.taken && o.falling && o.x > x0 && o.x < x1 && o.y < TF.HIGH.Y + 6) { o.vx = 0; o.x -= 330 * dt; o.y = Math.min(o.y, TF.HIGH.Y - 12); } }
   if (tf.ring) { tf.ring.t += dt; if (tf.ring.t > 1.2) tf.ring = null; }
@@ -472,23 +474,16 @@ function tfDrawFoe(e, camX) {
   }
   if (e.cap && tfUp(e)) { const w = 74, f = Math.max(0, e.hp / (e.small ? 3 : TF.CAP_HP)), y = e.y - 142 * k; ctx.fillStyle = "rgba(0,0,0,0.55)"; ctx.fillRect(x - w / 2 - 2, y - 2, w + 4, 10); ctx.fillStyle = "#d9482e"; ctx.fillRect(x - w / 2, y, w * f, 6); }
 }
-function tfBlade(x, y, dir, u) {   // (stand-in) a blade in Joab's hand, and its sweep: until Glen's clip of him swinging
-  const a = -1.2 + 1.7 * Math.min(1, u * 1.5), hx = x + dir * 46, hy = y - 78;
-  ctx.save(); ctx.translate(hx, hy); ctx.scale(dir, 1);
-  ctx.strokeStyle = "rgba(255,244,214,0.55)"; ctx.lineWidth = 9; ctx.beginPath(); ctx.arc(0, 0, 58, -1.2, a); ctx.stroke();
-  ctx.rotate(a); ctx.fillStyle = "#5a3a1c"; ctx.fillRect(-8, -4, 16, 8); ctx.fillStyle = "#d9dde2"; ctx.strokeStyle = "#4a4f58"; ctx.lineWidth = 1.5;
-  ctx.beginPath(); ctx.moveTo(8, -5); ctx.lineTo(54, -3); ctx.lineTo(64, 0); ctx.lineTo(54, 3); ctx.lineTo(8, 5); ctx.closePath(); ctx.fill(); ctx.stroke(); ctx.restore();
-}
 function tfDrawJoab(camX) {
   const J = tf.joab; if (!J.on) return; const x = J.x - camX; if (tfOff(x)) return;
-  let s = "joab_idle", i;
-  if (J.act > 0) { s = "joab_talk"; i = Math.min(9, 6 + Math.floor((0.45 - J.act) / 0.45 * 4)); }
+  let s = "joab_idle", i; const sw = swordSheet(J, Math.abs(J.vx), J.t);
+  if (J.act > 0) { s = "joab_slash"; i = Math.min(SPR[s].frames - 1, Math.floor((0.45 - J.act) / 0.45 * SPR[s].frames)); }
   else if (J.hornT > 0) { s = "joab_horn"; i = Math.min(SPR.joab_horn.frames - 1, Math.floor((1.6 - J.hornT) / 1.6 * SPR.joab_horn.frames)); }
+  else if (sw) [s, i] = sw;
   else if (Math.abs(J.vx) > 260) { s = "joab_run"; i = frameOf(s, J.t); }
   else if (Math.abs(J.vx) > 10) { s = "joab_walk"; i = frameOf(s, J.t); }
   else i = frameOf(s, J.t);
   drawSprite(s, i, x, FOOT, J.dir);
-  if (J.act > 0) tfBlade(x, FOOT, J.dir, 1 - J.act / 0.45);
 }
 function tfWall(r, camX) {   // the city: its wall along the right of the field
   const im = roomImg(r.fort); if (!im || !im.naturalWidth) return false;
@@ -544,7 +539,6 @@ function tfDraw(camX) {
   }
   for (const e of tf.foes) if (e.room === r.id) tfDrawFoe(e, camX);
   if (r.id === "field") tfDrawJoab(camX);
-  if (tfTwo() && p2.act && p2.who === "joab") tfBlade(p2.x - camX, p2.y, p2.facing, p2.act.t / p2.act.m.time);
   if (tf.ring) { const R = tf.ring, x = R.x - camX; ctx.save(); ctx.strokeStyle = `rgba(255,224,130,${Math.max(0, 1 - R.t / 1.2)})`; ctx.lineWidth = 5; for (let k = 0; k < 3; k++) { const q = R.t * 260 - k * 34; if (q > 0) { ctx.beginPath(); ctx.arc(x, R.y, q, 0, Math.PI * 2); ctx.stroke(); } } ctx.restore(); }
 }
 function tfHud() {   // the two lines, top middle: the field on the left, the gate on the right, as they lie on the ground

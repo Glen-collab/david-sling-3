@@ -13,7 +13,7 @@ Last updated 2026-12-16. If you're a Claude Code session or ChatGPT, read this f
 ## Next steps, in order
 1. Glen plays Two Fronts and says what to change.
 2. Run Part Two on the Raspberry Pi and note how smoothly it plays. No record of that test was found, and this game uses the same engine.
-3. Joab's shield and flip, when his clips come.
+3. Joab's shield, flip and jump, when his clips come. (His sword, slash, sheathing, run and hurt clips are in, 2026-12-16: drawn for a fight, put away after. `tools/cut_joab.py`, `tools/tests/joab.js`.)
 4. Real art in place of the other stand-ins.
 5. Only then plan the next world in detail.
 

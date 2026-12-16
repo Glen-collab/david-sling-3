@@ -1,0 +1,24 @@
+{
+  "frames": 11,
+  "frame_w": 181,
+  "frame_h": 260,
+  "ms_per_frame": 70,
+  "loop": false,
+  "align": "feet",
+  "anchor_x": 68,
+  "anchor_y": 253,
+  "source": "joab_sheathe_walk.mov",
+  "video_frames": [
+    9,
+    13,
+    16,
+    19,
+    23,
+    27,
+    49,
+    52,
+    55,
+    58,
+    61
+  ]
+}

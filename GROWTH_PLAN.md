@@ -58,7 +58,7 @@ New weapons replace what B does, so there's no weapon menu.
 3. **Built: Abishai's shield.** Their captain runs at the end of part 3 and leaves his behind, so Abishai has it for part 4, the hardest. (Moved up from the end of the battle: new things get used right away.) Joab's waits for his clips.
 4. **Test again:** the bots must still win and lose as they should on Easy, Medium and Hard, and both Truths must still be reachable.
 
-**Clips needed from Glen:** Joab's flip, and Joab walking, running and blocking with a shield. (Abishai's and Benaiah's came 2026-12-16. Joab's picture is turned over in the air until his comes.)
+**Clips needed from Glen:** Joab's flip, and Joab walking, running and blocking with a shield. (Abishai's and Benaiah's, and Joab's sword, came 2026-12-16. Joab's picture is turned over in the air until his comes.)
 
 ## What the Bible says, and what's ours
 To check against the WEB before any words go in the game:

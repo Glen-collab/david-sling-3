@@ -1,0 +1,21 @@
+{
+  "frames": 8,
+  "frame_w": 375,
+  "frame_h": 256,
+  "ms_per_frame": 50,
+  "loop": false,
+  "align": "feet",
+  "anchor_x": 172,
+  "anchor_y": 249,
+  "source": "joab_sword_slash.mov",
+  "video_frames": [
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    30
+  ]
+}

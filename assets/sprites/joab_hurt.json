@@ -1,0 +1,21 @@
+{
+  "frames": 8,
+  "frame_w": 167,
+  "frame_h": 260,
+  "ms_per_frame": 70,
+  "loop": false,
+  "align": "feet",
+  "anchor_x": 89,
+  "anchor_y": 253,
+  "source": "joab_hurt.mov",
+  "video_frames": [
+    1,
+    3,
+    5,
+    7,
+    10,
+    14,
+    20,
+    30
+  ]
+}

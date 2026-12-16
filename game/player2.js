@@ -71,13 +71,24 @@ const P2_CHARS = {
     actRun: { sheet: "asahel_run_throw", time: 0.65, at: 0.55, kind: "javelin", ang: -0.08 },
   },
 };
-// (Part Three) Joab: his horn, idle, run, talk and walk clips only so far. STAND-INS till Glen's clips: his strike is his
-//  pointing arm (joab_talk, frames 6-9) with a blade drawn on it (twofronts.js), and in the air a frame of his run
+// (Part Three) Joab, on Glen's clips (12-06, and 12-16: the sword, the slash, the run, hurt). His sword's on his belt till
+//  there's a fight (sword: those sheets; p2.sw, 0 to 1, is how far it's out: swordOut below). STAND-IN: his jump, a frame of his run
 P2_CHARS.joab = {
   name: "Joab", w: 34, h: 112, lowH: 0, walk: 265, run: 420, jump: 940, crawl: 0,
-  idle: "joab_idle", walkA: "joab_walk", runA: "joab_run", jumpA: null, airFrame: ["joab_run", 2], hit: null, talk: "joab_talk",
-  act: { sheet: "joab_talk", frames: [6, 9], time: 0.45, from: 0.2, to: 0.65, kind: "melee", reach: [30, 112], y: [-96, -30] },
+  idle: "joab_idle", walkA: "joab_walk", runA: "joab_run", jumpA: null, airFrame: ["joab_run", 3], hit: "joab_hurt", talk: "joab_talk",
+  sword: { idle: "joab_sword_idle", walk: "joab_sword_walk", run: "joab_sword_run", air: ["joab_sword_run", 3], put: "joab_sheathe", DRAW: 0.35, PUT: 0.8, WAIT: 1.2 },
+  act: { sheet: "joab_slash", time: 0.45, from: 0.3, to: 0.75, kind: "melee", reach: [36, 114], y: [-112, -66] },
 };
+// o (Player 2, or the Joab the game plays) draws his sword when there's a fight, and puts it away a moment after
+function swordOut(o, fight, dt) {
+  const K = P2_CHARS.joab.sword; o.calm = fight ? 0 : (o.calm || 0) + dt;
+  o.sw = Math.max(0, Math.min(1, (o.sw || 0) + (o.calm < K.WAIT ? (fight ? dt / K.DRAW : 0) : -dt / K.PUT)));
+}
+function swordSheet(o, speed, t) {   // [sheet, frame] with it out, or on its way; null: it's on his belt
+  const K = P2_CHARS.joab.sword, C = P2_CHARS.joab; if (!(o.sw > 0)) return null;
+  if (speed > 15) return o.sw < 0.5 ? null : speed > (C.walk + C.run) / 2 ? [K.run, frameOf(K.run, t)] : [K.walk, frameOf(K.walk, t)];
+  return o.sw < 1 ? [K.put, Math.round((1 - o.sw) * (SPR[K.put].frames - 1))] : [K.idle, frameOf(K.idle, t)];
+}
 P2_CHARS.benaiah.act2 = P2_CHARS.benaiah.actUp;
 P2_CHARS.jonathan.actDown = P2_CHARS.jonathan.act2;
 Object.assign(TUNE.SPRITE_SIZE, Object.fromEntries(Object.keys(SPR).filter(n => n.startsWith("jonathan_")).map(n => [n, 1.08])));      // a little taller than David
@@ -484,7 +495,7 @@ function p2Sheet() {   // [sheet, frame]
   if (p2.slideT > 0) return [C.slideA, p2.slideT > 0.45 ? 1 : p2.slideT > 0.12 ? 3 : 4];
   if (!p2.onGround) {
     if (C.jumpA) { const n = SPR[C.jumpA].frames; return [C.jumpA, Math.max(1, Math.min(n - 2, Math.round((n - 1) / 2 + p2.vy / 1000 * (n / 3))))]; }
-    return C.airFrame;
+    return C.sword && p2.sw > 0.5 ? C.sword.air : C.airFrame;
   }
   if (p2.low) {
     if (C.crawlA) return [C.crawlA, Math.abs(p2.vx) > 10 ? frameOf(C.crawlA, now) : 0];
@@ -492,7 +503,7 @@ function p2Sheet() {   // [sheet, frame]
   }
   if (p2.pushing && C.pushA) return [C.pushA, frameOf(C.pushA, now)];
   if (p2.skidT > 0 && C.skidA) { const n = SPR[C.skidA].frames; return [C.skidA, Math.min(n - 1, Math.floor((1 - p2.skidT / (n * 0.07)) * n))]; }
-  const sp = Math.abs(p2.vx);
+  const sp = Math.abs(p2.vx), sw = C.sword ? swordSheet(p2, sp, now) : null; if (sw) return sw;
   if (sp > (C.sprint ? C.run + 40 : 1e9) && C.sprintA) return [C.sprintA, frameOf(C.sprintA, now)];
   if (sp > (C.walk + C.run) / 2) return [C.runA, frameOf(C.runA, now)];
   if (sp > 15) return [C.walkA, frameOf(C.walkA, now * Math.max(0.6, sp / C.walk))];

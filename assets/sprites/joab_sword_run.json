@@ -1,0 +1,21 @@
+{
+  "frames": 8,
+  "frame_w": 233,
+  "frame_h": 261,
+  "ms_per_frame": 72,
+  "loop": true,
+  "align": "feet",
+  "anchor_x": 103,
+  "anchor_y": 254,
+  "source": "joab_sword_walk_run.mp4",
+  "video_frames": [
+    211,
+    213,
+    215,
+    217,
+    219,
+    222,
+    224,
+    226
+  ]
+}
