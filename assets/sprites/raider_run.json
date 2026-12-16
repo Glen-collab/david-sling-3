@@ -1,0 +1,11 @@
+{
+  "frames": 18,
+  "frame_w": 321,
+  "frame_h": 248,
+  "ms_per_frame": 106,
+  "loop": true,
+  "align": "feet",
+  "anchor_x": 176,
+  "anchor_y": 246,
+  "source": "david2"
+}

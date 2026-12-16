@@ -1,0 +1,25 @@
+{
+  "frames": 12,
+  "frame_w": 244,
+  "frame_h": 245,
+  "ms_per_frame": 115,
+  "loop": true,
+  "align": "feet",
+  "anchor_x": 111,
+  "anchor_y": 242,
+  "source": "captain_walk_run_lunge.mp4 (Glen 12-07)",
+  "video_frames": [
+    63,
+    66,
+    69,
+    71,
+    74,
+    77,
+    79,
+    82,
+    85,
+    88,
+    91,
+    93
+  ]
+}

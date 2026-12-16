@@ -1,0 +1,25 @@
+{
+  "frames": 12,
+  "frame_w": 151,
+  "frame_h": 245,
+  "ms_per_frame": 198,
+  "loop": true,
+  "align": "feet",
+  "anchor_x": 78,
+  "anchor_y": 243,
+  "source": "Glen's Grok clip, 12-06",
+  "video_frames": [
+    33,
+    38,
+    43,
+    47,
+    52,
+    57,
+    61,
+    66,
+    71,
+    76,
+    81,
+    85
+  ]
+}

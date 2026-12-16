@@ -1,0 +1,27 @@
+{
+  "frames": 14,
+  "frame_w": 263,
+  "frame_h": 224,
+  "ms_per_frame": 110,
+  "loop": false,
+  "align": "feet",
+  "anchor_x": 144,
+  "anchor_y": 222,
+  "source": "abishai_ledge_climb.mp4",
+  "video_frames": [
+    46,
+    54,
+    61,
+    69,
+    76,
+    84,
+    92,
+    99,
+    107,
+    115,
+    122,
+    130,
+    137,
+    145
+  ]
+}

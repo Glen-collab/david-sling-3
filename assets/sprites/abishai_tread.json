@@ -1,0 +1,25 @@
+{
+  "frames": 12,
+  "frame_w": 102,
+  "frame_h": 246,
+  "ms_per_frame": 205,
+  "loop": true,
+  "align": "center",
+  "anchor_x": 51,
+  "anchor_y": 124,
+  "source": "abishai_tread.mp4",
+  "video_frames": [
+    39,
+    44,
+    49,
+    54,
+    59,
+    64,
+    69,
+    73,
+    78,
+    83,
+    88,
+    93
+  ]
+}

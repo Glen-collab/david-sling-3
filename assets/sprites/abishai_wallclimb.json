@@ -1,0 +1,25 @@
+{
+  "frames": 12,
+  "frame_w": 125,
+  "frame_h": 244,
+  "ms_per_frame": 205,
+  "loop": true,
+  "align": "center",
+  "anchor_x": 63,
+  "anchor_y": 123,
+  "source": "abishai_wallclimb_side.mp4",
+  "video_frames": [
+    52,
+    57,
+    62,
+    67,
+    72,
+    77,
+    82,
+    86,
+    91,
+    96,
+    101,
+    106
+  ]
+}

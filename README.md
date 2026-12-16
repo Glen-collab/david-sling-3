@@ -2,7 +2,7 @@
 
 The last game of the David trilogy: 2 Samuel 7 to 1 Kings 2. A side-scrolling Bible adventure for one or two players, on a computer or TV, with a keyboard or a controller.
 
-**Status: planning. There is nothing to play yet.**
+**Status: the first section, Two Fronts (2 Samuel 10), can be played, on stand-in art.** On Windows, double-click `Play David 3.bat` (it needs Python and Chrome).
 
 | Game | Story |
 |---|---|

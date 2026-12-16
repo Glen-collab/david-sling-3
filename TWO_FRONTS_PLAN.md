@@ -1,6 +1,6 @@
 # World 3, Two Fronts: the first playable section
 
-**Draft for Glen. Nothing is built.** Scripture: 2 Samuel 10:1-14; 1 Chronicles 19:1-15. Verses below were read in the WEB on 2026-12-16.
+**Approved by Glen 2026-12-16 and built on stand-in art; see "As built" at the end. The words are still drafts.** Scripture: 2 Samuel 10:1-14; 1 Chronicles 19:1-15. Verses below were read in the WEB on 2026-12-16.
 
 ## What it has to prove
 1. Playing David's men is as much fun as playing David.
@@ -64,3 +64,19 @@ Abishai has no separate run; he uses his walk. One run clip would help, since th
 - Glen has played it alone and with a second player and wants more.
 - It has been run on the Raspberry Pi.
 - The crawl, Journal page and lesson have words Glen has approved.
+
+## As built (2026-12-16)
+Stand-ins now in the game, all from Parts One and Two:
+
+| Who or what | Stand-in |
+|---|---|
+| King David | young David with a drawn crown |
+| Syrians, and their captain | Amalekite raiders, a bigger one |
+| Ammonites, and their captain | Philistine captain, Gath elite guard |
+| Israel's men | Saul's soldiers |
+| Joab's sword strike | his talking clip with a drawn blade |
+| The king's servant | an elder with a staff |
+| The city | the fortress wall, with a drawn corner tower and door |
+| Land map, Journal book, title picture | Part Two's |
+
+How the battle came out: Abishai can't win by staying at the gate (Joab's line breaks in part 2), and in part 3 his own line breaks if Joab never comes. If a line breaks, that part starts over. Falling starts the part over too, and costs no life. Easy, Medium and Hard have their own numbers for this battle (`TF_DIFF`).

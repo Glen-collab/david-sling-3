@@ -4,15 +4,25 @@ Last updated 2026-12-16. If you're a Claude Code session or ChatGPT, read this f
 
 ## Where things stand
 - **Approved by Glen (2026-12-16):** the eight worlds in DESIGN.md; combining the best of Parts One and Two; playing David's men for much of the fighting, with the men finding Truths and learning too; Two Fronts as the first playable section.
-- **Built:** nothing. This repo holds the plan only.
-- **Waiting on Glen:** TWO_FRONTS_PLAN.md (the design and its art list).
+- **Built (2026-12-16):** the engine (copied from Part Two, its own worlds left out) and all of Two Fronts on stand-in art: the crawl, the king's hall, the road, the four-part battle, the ending, the Journal pages and the card. Run it with `Play David 3.bat`.
+- **Waiting on Glen:** playing Two Fronts; the words (every line that isn't Scripture is a draft); the art list in TWO_FRONTS_PLAN.md; the game's own subtitle.
 
 ## Next steps, in order
-1. Glen reads TWO_FRONTS_PLAN.md and says yes or what to change.
+1. Glen plays Two Fronts and says what to change.
 2. Run Part Two on the Raspberry Pi and note how smoothly it plays. No record of that test was found, and this game uses the same engine.
-3. Set up the engine here: copy Part Two's, without Part One's stages, unused art or Part Two's own worlds.
-4. Build Two Fronts on stand-in art. Glen plays it.
-5. Only then plan the next world in detail.
+3. Real art in place of the stand-ins, King David first.
+4. Only then plan the next world in detail.
+
+## Where things are in the code
+- `game/stages.js`: the list of stages. Two Fronts is `#9-21`.
+- `game/twofronts.js`: the whole stage. The `TF` block at the top holds the numbers to adjust.
+- `game/hero.js`: playing one of David's men as Player 1. `game/split.js`: the split screen when two players are apart.
+- `game/region.js` and the rest: Part Two's engine. Some old Part One layouts are still in there, unused; prune them later. They ask for sounds and films this game doesn't have, so the browser lists missing files. That's harmless.
+- After adding art: `python tools/make_manifest.py`.
+- Tests need the server running (`python tools/serve.py 8768`):
+  - `sh tools/tests/run.sh`: bots play the battle. `good`, `human` and `two` must win; `gate` (never helps Joab) and `idle` must lose. `&diff=easy` or `&diff=hard` in the address plays the other settings.
+  - `tools/tests/looks.js`, `title.js`, `crawl.js`: pictures to look at, through `tools/shot.mjs`.
+  - `tools/live.mjs`: the real page with real key presses.
 
 ## Who does what
 - **Glen** makes the art, music, songs and voices, locks all words, and has the final say on everything.
