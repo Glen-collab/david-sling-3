@@ -10,7 +10,8 @@ const foe = (dx, o = {}) => { for (const e of tf.foes) e.st = "gone"; step([], 3
 const blow = (e, before) => { e.st = "wind"; e.t = 0; e.atk = p2; const land = TF.WIND * tfDiff().tell + 0.1; let t = 0;
   for (; t < 2 && !(e.lunged && e.st === "lunge"); t += 0.0167) { if (e.st === "stagger") break; step(before && t > land - before ? ["Numpad1"] : []); } return `hit ${p2.hitT > 0}, he is ${e.st}, up ${p2.up}`; };
 const quiet = (ks, n = 1) => { for (let i = 0; i < n; i++) { tf.foes.length = 0; step(ks); } };   // (no foe about: his sword on his belt)
-const flags = ids => { region.script.length = 0; region.wait = 0; dialog.t = 0; region.save.taken.length = 0; for (const id of ids) regionAdd("taken", id); };
+const flags = ids => { tf.on = false; tf.part = -1;   // (a save left by the last test can start this one mid-battle)
+  region.script.length = 0; region.wait = 0; dialog.t = 0; region.save.taken.length = 0; for (const id of ids) regionAdd("taken", id); };
 const scene = two => { flags(["tf_court_seen", "tf_court", "tf_road", "tf_vow", "tf_p1", "tf_p2", "crawl", "tf_leap"]); tf.part = -1; tf.on = false; if (two) p2Join(true); else p2Leave(); regionGo(tfMid(), 1); step([], 120);
   for (const f of ["am", "sy"]) { tf.sent[f] = 99; } for (const e of tf.foes) e.st = "gone"; const said = []; for (let i = 0; i < 1500 && tf.part < 3; i++) { if (dialog.t > 0) { if (said[said.length - 1] !== dialog.who) said.push(dialog.who); step(["KeyZ"]); } step([]); for (const e of tf.foes) if (tf.part < 3) e.st = "gone"; } return said.join(", ") + "; part " + (tf.part + 1) + ", on " + tf.on; };
 testRun([{ keys: [], n: 10 },
