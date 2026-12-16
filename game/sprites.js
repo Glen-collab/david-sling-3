@@ -24,6 +24,18 @@ window.SPRITE_DATA = {
   "ay": 208,
   "align": "center"
  },
+ "abishai_high": {
+  "src": "../assets/sprites/abishai_high.png",
+  "frames": 6,
+  "w": 486,
+  "h": 280,
+  "ms": 40,
+  "loop": false,
+  "pingpong": false,
+  "ax": 241,
+  "ay": 273,
+  "align": "feet"
+ },
  "abishai_hit": {
   "src": "../assets/sprites/abishai_hit.png",
   "frames": 1,
@@ -106,6 +118,18 @@ window.SPRITE_DATA = {
   "pingpong": false,
   "ax": 144,
   "ay": 222,
+  "align": "feet"
+ },
+ "abishai_low": {
+  "src": "../assets/sprites/abishai_low.png",
+  "frames": 7,
+  "w": 497,
+  "h": 223,
+  "ms": 40,
+  "loop": false,
+  "pingpong": false,
+  "ax": 240,
+  "ay": 216,
   "align": "feet"
  },
  "abishai_lunge": {
@@ -576,6 +600,18 @@ window.SPRITE_DATA = {
   "ay": 244,
   "align": "feet"
  },
+ "joab_ledge": {
+  "src": "../assets/sprites/joab_ledge.png",
+  "frames": 12,
+  "w": 280,
+  "h": 528,
+  "ms": 75,
+  "loop": false,
+  "pingpong": false,
+  "ax": 141,
+  "ay": 257,
+  "align": "feet"
+ },
  "joab_run": {
   "src": "../assets/sprites/joab_run.png",
   "frames": 14,
@@ -670,6 +706,18 @@ window.SPRITE_DATA = {
   "pingpong": false,
   "ax": 73,
   "ay": 244,
+  "align": "feet"
+ },
+ "joab_wallclimb": {
+  "src": "../assets/sprites/joab_wallclimb.png",
+  "frames": 9,
+  "w": 148,
+  "h": 277,
+  "ms": 100,
+  "loop": true,
+  "pingpong": false,
+  "ax": 80,
+  "ay": 264,
   "align": "feet"
  },
  "king_throne_rest": {

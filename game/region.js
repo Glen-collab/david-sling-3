@@ -984,7 +984,7 @@ function regionClimbStart(d) {   // Up on the ground: by the well, the rope in t
     if (o.kind === "rope") { region.climb = { kind: "rope", x: o.x, dist: 0, o }; d.x = o.x; d.vx = d.vy = 0; return true; }
   }
   for (const w of region.walls) {
-    if (w.room !== r.id || (w.from !== undefined && d.y > w.from + 8)) continue;   // (from: no lower than this does a climb start: the watercourse)
+    if (w.room !== r.id || w.p2 || (w.from !== undefined && d.y > w.from + 8)) continue;   // (from: no lower than this does a climb start: the watercourse)
     const face = Math.abs(d.x - w.x0) < RTUNE.FACE_REACH && d.x < w.x0 + 4 ? { x: w.x0, f: 1 }
                : Math.abs(d.x - w.x1) < RTUNE.FACE_REACH && d.x > w.x1 - 4 ? { x: w.x1, f: -1 } : null;
     if (!face) continue;
@@ -999,7 +999,7 @@ function regionClimbGrab(d) {
   if ((region.grabT || 0) > performance.now() / 1000) return false;   // (just pushed off: not straight back on)
   const r = roomAt(d.x); if (!r) return false;
   for (const w of region.walls) {
-    if (w.room !== r.id || !hasSkill(w.need) || d.y <= w.top + 10 || d.y >= GR * T - 4 || (w.from !== undefined && d.y > w.from + 8)) continue;
+    if (w.room !== r.id || w.p2 || !hasSkill(w.need) || d.y <= w.top + 10 || d.y >= GR * T - 4 || (w.from !== undefined && d.y > w.from + 8)) continue;
     const reach = RTUNE.FACE_REACH + 14;
     const face = Math.abs(d.x - w.x0) < reach && d.x < w.x0 + 10 ? { x: w.x0, f: 1 }
                : Math.abs(d.x - w.x1) < reach && d.x > w.x1 - 10 ? { x: w.x1, f: -1 } : null;
@@ -1013,7 +1013,7 @@ function regionClimbGrab(d) {
 function regionClimbDown(d) {   // on top of a rock face, by its edge: over the edge and onto the face, going down
   const r = roomAt(d.x);
   for (const w of region.walls) {
-    if (w.room !== r.id || Math.abs(d.y - w.top) > 6 || !hasSkill(w.need)) continue;
+    if (w.room !== r.id || w.p2 || Math.abs(d.y - w.top) > 6 || !hasSkill(w.need)) continue;
     const face = d.x >= w.x0 - 4 && d.x - w.x0 < RTUNE.FACE_REACH ? { x: w.x0, f: 1 }
                : d.x <= w.x1 + 4 && w.x1 - d.x < RTUNE.FACE_REACH ? { x: w.x1, f: -1 } : null;
     if (!face) continue;

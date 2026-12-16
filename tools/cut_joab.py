@@ -1,7 +1,7 @@
 """Joab with his sword out (standing, walking, running, the slash), putting it away, hurt, and his run with it on his belt, from
 Glen's five clips of 2026-12-16 (david-sling-3-art/joab), all on green. The slash leaves out the frames where the blade runs off
 the top of the picture. usage: python tools/cut_joab.py <frames folders of joab_sword_slash, joab_sword_walk_run,
-joab_sheathe_walk, joab_run, joab_hurt>   then: python tools/make_manifest.py"""
+joab_sheathe_walk, joab_run, joab_hurt, joab_climb_wall>   then: python tools/make_manifest.py"""
 import sys
 from cutlib import key, sheet
 
@@ -16,3 +16,16 @@ for name, d, idx, how, ms, loop, src in (
     ("joab_hurt", HU, [1, 3, 5, 7, 10, 14, 20, 30], "mass", 70, False, "joab_hurt.mov"),
 ):
     sheet(name, [key(d, n) for n in idx], how, ms, loop, 0.4, src, idx, body_foot=True)
+
+# up a wall and over its top (joab_climb_wall.mp4). The camera follows him, so each frame's anchored by hand: climbing, a spot
+# HANDS (56) short of the wall; pulling over, the wall's top corner itself. Frames with a hand or a foot off the picture are left out
+CL = sys.argv[6]; src = "joab_climb_wall.mp4"
+idx = [58, 62, 70, 74, 78, 82, 86, 90, 98]
+sheet("joab_wallclimb", [key(CL, n, shade=True) for n in idx], [(640, 650)] * len(idx), 100, True, 0.4, src, idx)
+import numpy as np
+EDGE = {150: (776, 4), 165: (740, 144), 170: (734, 200), 175: (720, 252), 180: (716, 310), 194: (680, 436), 198: (624, 464), 204: (552, 508)}
+idx = [*EDGE, 211, 218, 225, 232]; fr = [key(CL, n, shade=True) for n in idx]; at = []
+for n, im in zip(idx, fr):
+    if n in EDGE: at.append(EDGE[n]); continue
+    m = np.asarray(im)[..., 3] > 128; y = np.where(m.any(1))[0].max(); f = np.where(m[y - 30:y + 1].any(0))[0]; at.append(((f.min() + f.max()) / 2 - 118, y))   # (on top: his feet IN (47) from the corner)
+sheet("joab_ledge", fr, at, 75, False, 0.4, src, idx)

@@ -1,6 +1,7 @@
 // headless test harness (simgame only, never game/): wait for loading, stop the live loop, then step the game by hand.
 // A case calls testRun([...steps]); a step is { keys: ["ArrowRight", ...], n: frames, fn() {...}, snap: true }.
 window.readPad = () => null;
+navigator.getGamepads = () => []; addEventListener("gamepadconnected", e => e.stopImmediatePropagation(), true); if (typeof setup !== "undefined") setup.active = false;   // (a real controller on this PC opened its setup screen and held a test still, 12-16)
 window.TEST_ERRORS = [];
 window.addEventListener("error", e => TEST_ERRORS.push(e.message + " @" + (e.filename || "").split("/").pop().split("?")[0] + ":" + e.lineno));
 window.SNAP_WANT = 0;

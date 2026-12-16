@@ -19,7 +19,7 @@ The idea is approved. **Everything below is Claude's draft.** Built so far (2026
 | Man | Starts with | Learns (move) | Earns (gear) |
 |---|---|---|---|
 | **Abishai** | spear (thrust, hard thrust, throw), one jump, sneak | World 3: **double jump** | World 3, before the last part of the battle: **shield**. World 7: **the giant's sword** |
-| **Joab** | sword, one jump, horn | World 3: double jump, with Abishai | World 3, at the end: **shield** |
+| **Joab** | sword, one jump, horn, climbs walls (Glen's clip, 2026-12-16) | World 3: double jump, with Abishai | World 3, at the end: **shield** |
 | **Benaiah** | club, one jump, pushes heavy things | World 1: **double jump**, a backflip (Glen's clip, 2026-12-16), and perhaps a **ground pound** out of it | World 1: **the Egyptian's spear**, for longer reach |
 | **Uriah** | sword and shield, double jump | nothing new | nothing new: he is already faithful, and that's the point |
 | **Jonathan and Ahimaaz**, the priests' sons | fast, double jump, no weapon | World 6: **long running jump** | none: they carry a message, not a weapon |
@@ -43,7 +43,8 @@ Men who first appear after World 3 already have the double jump, so players neve
 |---|---|
 | A, then A again in the air | double jump (Benaiah: then Down for the ground pound, if we build it) |
 | B, or hold B and let go | his weapon, or the hard strike |
-| Up + B; Up, a direction and B | Abishai throws his spear: high, or far |
+| R (the B key); Up + R | Abishai throws his spear: straight ahead, or high |
+| B; Down + B; Up + B | Abishai's quick thrust: level, low, or high |
 | Hold Y (David's harp button, which his men don't use) | raise the shield |
 | X | call your brother |
 

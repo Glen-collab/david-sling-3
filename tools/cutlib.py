@@ -19,9 +19,10 @@ def key_white(a):
     bg = np.isin(lab, [i + 1 for i in range(k) if size[i] > 400 or (size[i] > 12 and white[i] > 244) or i + 1 in edge])   # (gaps between his arm and his side too; his eyes are duller than the paper: they stay)
     al = np.where(bg, 0.0, 1.0); near = ndimage.binary_dilation(bg, iterations=2) & ~bg; al[near] = np.clip((250 - lo[near]) / 110, 0, 1)
     k = np.maximum(al, 0.15)[..., None]; a[:] = np.where(near[..., None], (a - 255 * (1 - k)) / k, a); return al
-def key(d, n, white=False, keep=0.02):   # keep: a loose piece smaller than this share of the biggest goes (specks; a spear in the air)
+def key(d, n, white=False, keep=0.02, shade=False):   # keep: a loose piece smaller than this share of the biggest goes (specks; a spear in the air)
     a = np.asarray(Image.open(os.path.join(d, f"{n:03d}.png")).convert("RGB")).astype(float).copy()
     al = key_white(a) if white else key_green(a)
+    if shade: r, g, b = a[..., 0], a[..., 1], a[..., 2]; al[(g > 45) & (g > r * 1.3) & (g > b * 1.3)] = 0   # (shadows on the green; only for a man with no green on him)
     lab, k = ndimage.label(al > 0.3); size = ndimage.sum(al > 0.3, lab, range(1, k + 1))
     al[(lab > 0) & ~np.isin(lab, 1 + np.where(size > keep * size.max())[0])] = 0
     im = Image.fromarray(a.clip(0, 255).astype(np.uint8)).convert("RGBA")
@@ -29,9 +30,10 @@ def key(d, n, white=False, keep=0.02):   # keep: a loose piece smaller than this
 
 def sheet(name, frames, how, ms, loop, K, source, video_frames, body_foot=False, half=0):
     """how he's anchored: "mean" (one spot for the whole loop), "feet" (between his feet, each frame), "mass" (his middle, each
-    frame), "spin" (his middle both ways, `half` over his feet: a flip). body_foot: his own lowest point, not his staff's."""
+    frame), a list of (x, y) in the video, one a frame, "spin" (his middle both ways, `half` over his feet: a flip). body_foot: his own lowest point, not his staff's."""
     fr = []
-    for im in frames:
+    for q, im in enumerate(frames):
+        if isinstance(how, list): fr.append([im, *how[q]]); continue
         m = np.asarray(im)[..., 3] > 128; thick = ndimage.binary_opening(m, iterations=max(3, round(2.7 / K)))
         ys, xs = np.where(thick); foot = ys.max() if body_foot else np.where(m.any(1))[0].max(); f = np.where(m[ys.max() - round(14 / K):ys.max() + 1].any(0))[0]
         if how == "spin": foot = (ys.min() + ys.max()) / 2

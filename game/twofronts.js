@@ -62,6 +62,7 @@ const tfSay = (who, text) => ({ say: [who, text] });
 const tfFree = () => !region.script.length && region.wait <= 0 && !region.trans && !(dialog.t > 0);
 const tfX = (id, k) => (roomById(id).c0 + k) * T;
 const tfTell = (k, text) => { if (!tf.told[k]) { tf.told[k] = true; toast(text); } };
+const tfR = () => { const k = controllerKind(); return k === "keyboard" ? "the B key" : PAD_NAMES[k] ? padButtonName(k, "r") || "R" : "R"; };   // the throw's button, in words (keyWords in main.js doesn't know R)
 const tfMid = () => tfX("field", 70);
 const tfSide = f => f === "am" ? 1 : -1;                  // the gate is on the right, the open field on the left
 const tfLineX = f => tfMid() + tfSide(f) * (TF.BASE + tf.line[f] * TF.PX);
@@ -143,6 +144,7 @@ function tfBuild(R) {
   oliveRow(c + 47, Math.floor(400 / T) - 1, 2);
   rRelic("tf_truth_kindness", "truth", c + 32, 250 / T - 1, "“I will show kindness to Hanun the son of Nahash, as his father showed kindness to me.” (2 Samuel 10:2)");
   block(c + TF.LEAP.AT, GR - TF.LEAP.H, 3, TF.LEAP.H, 1); for (let x = 0; x < 3; x++) for (let y = 1; y <= TF.LEAP.H; y++) artSolid.add((c + TF.LEAP.AT + x) + "," + (GR - y));   // (Glen 12-16: the men level up) too high for one jump: here he learns the second
+  region.walls.push({ room: "road", x0: (c + TF.LEAP.AT) * T, x1: (c + TF.LEAP.AT + 3) * T, top: (GR - TF.LEAP.H) * T, p2: true });   // (Joab, Player 2, climbs it: each man has his own way over)
   rLedge("road", c + 84, 500, 5); oliveRow(c + 85, Math.floor(500 / T) - 1, 3);
   campfire(c + 104, GR - 1);
   oliveRow(c + 96, 16, 4);
@@ -238,7 +240,7 @@ function tfShield() {   // ours, not the Bible's: how Abishai comes by his shiel
   rPlay([
     { wait: 0.5 },
     tfSay("Abishai", "Their captain ran and left his shield behind. It's a good one."),
-    { fn() { toast(`Abishai has a shield! Hold ${SETTINGS.controller === "keyboard" ? "G" : "Y"} to raise it. It stops a blow from the front.`); } }, { wait: 2.6 },
+    { fn() { toast(`Abishai has a shield! Hold Y to raise it. It stops a blow from the front.`); } }, { wait: 2.6 },
     { fn() { tfPart(tfNext()); } },
   ]);
 }
@@ -284,7 +286,9 @@ function tfUpdate(dt, r) {
     for (const o of [...region.drops, ...olives]) if (!o.taken && o.falling && o.x > x0 && o.x < x1 && o.y < TF.HIGH.Y + 6) { o.vx = 0; o.x -= 330 * dt; o.y = Math.min(o.y, TF.HIGH.Y - 12); } }
   if (tf.ring) { tf.ring.t += dt; if (tf.ring.t > 1.2) tf.ring = null; }
   if (r.id === "court" && !tfHas("tf_court") && free && d.onGround && d.x > tfX("court", 12)) tfCourt();
-  if (r.id === "road" && free && d.x > tfX("road", TF.HIGH.AT - 9) && d.x < tfX("road", TF.HIGH.AT + 4)) tfTell("throw", "Jars, up high. Hold Up and press B: Abishai throws his spear.");
+  if (r.id === "road" && free && d.x > tfX("road", TF.HIGH.AT - 9) && d.x < tfX("road", TF.HIGH.AT + 4)) tfTell("throw", `Jars, up high. Hold Up and press ${tfR()}: Abishai throws his spear.`);
+  if (r.id === "road" && free && d.x > tfX("road", 43) && d.x < tfX("road", 54)) tfTell("flat", `Just ${tfR()}: throw your spear straight ahead. With ${onKeyboard() ? "X" : "B"}, hold Down for a low thrust, Up for a high one.`);
+  if (r.id === "road" && tfTwo() && p2.who === "joab" && free && Math.abs(p2.x - tfX("road", TF.LEAP.AT)) < 150) tfTell("climb", "Player 2: hold Up at the wall, and Joab climbs it.");
   if (r.id === "road" && !TWOFRONTS.heroLeap() && free && d.onGround && Math.abs(d.x - tfX("road", TF.LEAP.AT)) < 170) tfLeap();
   if (r.id === "road" && !tfHas("tf_road") && free && d.onGround && d.x > tfX("road", 108)) tfRoadEnd();
   if (r.id === "field") {

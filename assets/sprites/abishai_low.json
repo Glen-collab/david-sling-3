@@ -1,0 +1,20 @@
+{
+  "frames": 7,
+  "frame_w": 497,
+  "frame_h": 223,
+  "ms_per_frame": 40,
+  "loop": false,
+  "align": "feet",
+  "anchor_x": 240,
+  "anchor_y": 216,
+  "source": "abishai_low_high_thrust.mp4",
+  "video_frames": [
+    57,
+    53,
+    51,
+    49,
+    47,
+    45,
+    41
+  ]
+}

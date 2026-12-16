@@ -50,7 +50,10 @@ const P2_CHARS = {
     idle: "abishai_idle", walkA: "abishai_walk", runA: "abishai_walk", jumpA: "abishai_jump", hit: "abishai_hurt",   // (Glen 11-08: jump and hit from his still sheet)
     climbA: "abishai_climb", ropeA: "abishai_rope", wallA: "abishai_wallclimb", swimA: "abishai_swim", treadA: "abishai_tread", ledgeA: "abishai_ledge",   // (Glen 11-08, his videos: back view on ladders; the rope frames picked by hand)
     crawlA: "abishai_sneak", talk: "abishai_talk",
-    act: { sheet: "abishai_jab", time: 0.6, from: 0.3, to: 0.65, kind: "melee", reach: [40, 135], y: [-80, -40] },   // (Glen 12-16, his clips: the jab; the step and thrust; the backflip, his second jump)
+    act: { sheet: "abishai_jab", seq: [4, 6, 8, 9, 7, 5], time: 0.24, from: 0.17, to: 0.75, kind: "melee", reach: [60, 140], y: [-80, -50] },   // (Glen 12-16: "speed it up by a lot, quick in and out": 0.6 before)
+    lowAct: { sheet: "abishai_low", seq: [1, 3, 6, 6, 4, 2], time: 0.24, from: 0.17, to: 0.75, kind: "melee", reach: [60, 126], y: [-36, -14] },   // crouched; actUp: Up held (Glen 12-16, one clip: out low, played in reverse; and up)
+    actUp: { sheet: "abishai_high", seq: [1, 3, 5, 5, 3, 1], time: 0.26, from: 0.17, to: 0.78, kind: "melee", reach: [52, 112], y: [-78, -128] }, crouchA: ["abishai_low", 2],
+    // (Glen 12-16, his clips: the jab; the step and thrust; the backflip, his second jump)
     hardA: "abishai_lunge", pull: 1, flipA: "abishai_flip", throwA: { sheet: "abishai_throw", time: 0.6, at: 0.7 },
     shield: { up: "abishai_shield_up", walk: "abishai_shield_walk", run: "abishai_shield_run", hit: "abishai_shield_hit" },   // (Glen 12-16: his shield, and his hurt clip)
   },
@@ -75,7 +78,7 @@ const P2_CHARS = {
 //  there's a fight (sword: those sheets; p2.sw, 0 to 1, is how far it's out: swordOut below). STAND-IN: his jump, a frame of his run
 P2_CHARS.joab = {
   name: "Joab", w: 34, h: 112, lowH: 0, walk: 265, run: 420, jump: 940, crawl: 0,
-  idle: "joab_idle", walkA: "joab_walk", runA: "joab_run", jumpA: null, airFrame: ["joab_run", 3], hit: "joab_hurt", talk: "joab_talk",
+  idle: "joab_idle", walkA: "joab_walk", runA: "joab_run", jumpA: null, airFrame: ["joab_run", 3], hit: "joab_hurt", talk: "joab_talk", wallA: "joab_wallclimb", ledgeA: "joab_ledge",
   sword: { idle: "joab_sword_idle", walk: "joab_sword_walk", run: "joab_sword_run", air: ["joab_sword_run", 3], put: "joab_sheathe", DRAW: 0.35, PUT: 0.8, WAIT: 1.2 },
   act: { sheet: "joab_slash", time: 0.45, from: 0.3, to: 0.75, kind: "melee", reach: [36, 114], y: [-112, -66] },
 };
@@ -107,6 +110,7 @@ const P2M = {
   abishai: { WALL: { HANDS: 54, FEET: 107 }, TREAD: { WL: 99, FEET: 242 }, SWIM: { UP: 100 }, LEDGE: { HANDS: 15, LIFT: 100, ON: 8, IN: 60 } },
   benaiah: { WALL: { HANDS: 65, FEET: 106 }, TREAD: { WL: 107, FEET: 244 }, SWIM: { UP: 100 }, LEDGE: { HANDS: 45, LIFT: 195, FROM: 1, ON: 5, IN: 60 } },
   asahel: { WALL: { HANDS: 45, FEET: 103 }, TREAD: { WL: 107, FEET: 244 }, SWIM: { UP: 100 }, LEDGE: { HANDS: 15, LIFT: 115, ON: 8, IN: 60 } },
+  joab: { WALL: { HANDS: 56, FEET: 0 }, TREAD: null, SWIM: { UP: 0 }, LEDGE: { EDGE: true, HANDS: 56, LIFT: 266, ON: 7, IN: 47 } },   // (Part Three, Glen 12-16) EDGE: his pull-up's sheet is anchored on the wall's top corner
   any: { WALL: { HANDS: 0, FEET: 0 }, TREAD: null, SWIM: { UP: 0 }, LEDGE: null },
 };
 const p2M = () => P2M[p2.who] || P2M.any;
@@ -346,7 +350,7 @@ function p2Wall(C, dir, dt) {
       if (p2.y <= w.top + 10 || p2.y >= GR * T + 2 || (w.from !== undefined && p2.y > w.from + 8)) continue;
       const f = p2.onGround ? (held2("up") ? p2WallFace(w, p2.x, RTUNE.FACE_REACH, 4) : null)
               : p2WallFace(w, p2.x, RTUNE.FACE_REACH + 14, 10);
-      if (!f || !(held2("up") || dir === f.f)) continue;
+      if (!f || !(held2("up") || (dir === f.f && !w.p2))) continue;   // (w.p2: Joab's wall. Only with Up held, or it would catch him out of his double jump)
       if (p2.onGround && p2.y < w.top + 10) continue;
       p2.wall = { w, fx: f.x, f: f.f, dist: 0, over: 0, t: 0 }; p2.facing = f.f;
       break;
@@ -390,7 +394,7 @@ function p2DrawMove(C, x, alpha) {
   }
   const c = p2.wall; if (!c) return false;
   if (c.over) {   // the pull-over: frame 0 his hands on the edge; on top by frame ON, then in from the edge
-    const o = p2Over(C); drawSprite(C.ledgeA, o.fi, x, o.y, c.f, 1, alpha); return true;
+    const o = p2Over(C), E = M.LEDGE.EDGE; drawSprite(C.ledgeA, o.fi, E ? c.fx - p2.x + x : x, E ? c.w.top : o.y, c.f, 1, alpha); return true;
   }
   if (C.wallA && SPR[C.wallA]) { const s = SPR[C.wallA]; drawSprite(C.wallA, Math.floor(c.dist / RTUNE.WALL_STRIDE) % s.frames, x, p2.y - M.WALL.FEET * p2Sc(C.wallA), c.f, 1, alpha); return true; }
   const a = C.climbA && SPR[C.climbA] ? C.climbA : C.walkA; drawSprite(a, Math.floor(c.dist / 14) % SPR[a].frames, x, p2.y, c.f, 1, alpha); return true;
@@ -490,6 +494,7 @@ function p2Sheet() {   // [sheet, frame]
   const C = P2C(), now = p2.t;
   if (p2.ladder) { const a = p2.ladder.rope && C.ropeA && SPR[C.ropeA] ? C.ropeA : C.climbA && SPR[C.climbA] ? C.climbA : C.walkA; return [a, Math.floor((p2.climbD || 0) / (a === C.ropeA ? 10 : a === C.climbA ? 14 : 26)) % SPR[a].frames]; }   // (on a ladder: his climb sheet, or stepping up it on his walk frames)
   if (p2.act && p2.act.m.frames) { const m = p2.act.m, [f0, f1] = m.frames; return [m.sheet, Math.min(f1, f0 + Math.floor(p2.act.t / m.time * (f1 - f0 + 1)))]; }   // (a few frames of a sheet)
+  if (p2.act && p2.act.m.seq) { const m = p2.act.m; return [m.sheet, m.seq[Math.min(m.seq.length - 1, Math.floor(p2.act.t / m.time * m.seq.length))]]; }
   if (p2.act) { const m = p2.act.m, n = SPR[m.sheet].frames; return [m.sheet, Math.min(n - 1, Math.floor(p2.act.t / m.time * n))]; }
   if (p2.hitT > 0 && C.hit) { const n = SPR[C.hit].frames; return [C.hit, Math.min(n - 1, Math.floor((1 - p2.hitT / P2.HIT_T) * n))]; }
   if (p2.slideT > 0) return [C.slideA, p2.slideT > 0.45 ? 1 : p2.slideT > 0.12 ? 3 : 4];

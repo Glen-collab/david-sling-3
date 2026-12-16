@@ -1,0 +1,25 @@
+{
+  "frames": 12,
+  "frame_w": 280,
+  "frame_h": 528,
+  "ms_per_frame": 75,
+  "loop": false,
+  "align": "feet",
+  "anchor_x": 141,
+  "anchor_y": 257,
+  "source": "joab_climb_wall.mp4",
+  "video_frames": [
+    150,
+    165,
+    170,
+    175,
+    180,
+    194,
+    198,
+    204,
+    211,
+    218,
+    225,
+    232
+  ]
+}
