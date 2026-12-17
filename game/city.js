@@ -42,7 +42,11 @@ const JERUSALEM3 = {
   drawDavid: (d, x, y) => cityDavid(d, x, y), lens: camX => cityLens(camX),
 };
 
+// Glen's street things (12-17, tools/cut_street.py): their sizes, put in with the region kit's (region.js KIT)
+const CITY_KIT = { j3_stall_fruit: { w: 192, h: 188 }, j3_stall_pots: { w: 182, h: 184 }, j3_cart: { w: 186, h: 121 }, j3_rug: { w: 146, h: 169 }, j3_line: { w: 180, h: 171 }, j3_jar: { w: 54, h: 73 }, j3_jars: { w: 94, h: 87 },
+  j3_baskets: { w: 69, h: 73 }, j3_crates: { w: 155, h: 107 }, j3_well: { w: 143, h: 164 }, j3_fg_cloth: { w: 205, h: 434 }, j3_fg_jar: { w: 245, h: 324 } };
 function cityBuild(R) {
+  Object.assign(KIT, CITY_KIT); for (const n in CITY_KIT) kitImg(n); for (let i = 1; i < 4; i++) kitImg("j3_cloth_" + i);
   for (const n of ["sky", "town.png", "great_wall.png", "alley_1", "alley_2", "alley_3", "alley_4", "side_1", "side_2", "side_3", "side_4", "side_5"]) roomImg("jerusalem3/" + n);   // (all loaded before he gets to them)
   for (let i = 1; i < 6; i++) { kitImg("house_" + i); kitImg("house_far_" + i); }
   city.people.length = city.houses.length = city.alleys.length = city.things.length = 0;
@@ -53,16 +57,16 @@ function cityBuild(R) {
   let c = row("market", [[5, 0.2], [4, 8], [2, 20.1], [1, 37.1], [3, 45.9], [4, 53], [5, 64.9], [2, 72.5], [3, 89.5], [1, 96.6], [5, 105.4]]);
   alley("market", 31, 37.1, "wall", 34, "Up: turn down the alley.", [2, 3], [1, 1]);   // (its sides: [the corner house, the wall after it])
   alley("market", 83.4, 89.5, "wall", 86, null, [2, 4], [3, 2]);
-  put("market", "w3_stall", 16.6); put("market", "w3_baskets", 8.2, 0.7); put("market", "w3_cart", 41.6); put("market", "w3_jar", 53.6, 0.58); put("market", "w3_stall", 60.9, 1); put("market", "w3_hide_rug", 79.4); put("market", "w3_jar", 102, 0.58); put("market", "w3_jar", 103.8, 0.5);
+  for (const [n, k] of [["baskets", 8.2], ["stall_fruit", 16.6], ["cart", 42.2], ["jar", 53.6], ["stall_pots", 60.7], ["rug", 79.2], ["well", 93.3], ["jars", 102.4]]) put("market", "j3_" + n, k);
   c = row("wall", [[5, 0.5], [4, 20], [3, 38.2], [2, 55], [1, 74], [5, 90.6]]);
   alley("wall", 31.9, 38.3, "market", 34, null, [4, 2], [3, 1]); alley("wall", 82.8, 90.7, "market", 86, null, [1, 3], [5, 4]);
-  put("wall", "w3_clothline", 12.5); put("wall", "w3_crates", 29.5); put("wall", "w3_jar", 50, 0.58); put("wall", "w3_clothline", 67); put("wall", "w3_cart", 101);
-  for (const [room, n, k, par, y] of [["market", "tfg_cloth", 28, 1.3, -130], ["market", "tfg_palm", 57, 1.3, -40], ["market", "tfg_jar", 80, 1.35, FOOT - 12], ["wall", "tfg_palm", 24, 1.3, -40], ["wall", "tfg_cloth", 62, 1.3, -130]]) rDeco(room, n, roomById(room).c0 + k, true, par, y);
+  for (const [n, k] of [["line", 12.3], ["crates", 27.4], ["well", 47.4], ["jars", 51.9], ["line", 68], ["cart", 101.5]]) put("wall", "j3_" + n, k);
+  for (const [room, n, k, par, y] of [["market", "j3_fg_cloth", 28, 1.3, -230], ["market", "tfg_palm", 57, 1.3, -40], ["market", "j3_fg_jar", 80, 1.35, FOOT + 12], ["wall", "tfg_palm", 24, 1.3, -40], ["wall", "j3_fg_cloth", 64, 1.3, -230]]) rDeco(room, n, roomById(room).c0 + k, true, par, y);
   // the people
   const man = (room, spr, k, dir, lines, o = {}) => { const p = { room, spr, x: cityAt(room, k), y: FOOT, dir, t: Math.random() * 3, ...o }; city.people.push(p); if (lines) rTalker(p, lines); return p; };
   man("market", "elder_blue_idle", 15.6, -1, [["The fig seller", "Figs, my king? They were on the tree this morning."], ["The fig seller", "Peace in the streets is good for a man who sells figs."]]);
   man("market", "girl_talk", 27, -1, [["A girl", "My mother says you used to keep sheep. Did any of them bite?"], ["David", "One. I loved that one too."]]);
-  man("market", "donkey_idle", 47, -1, null);
+  man("market", "donkey_idle", 40.4, -1, null);
   man("market", "elder_rust_idle", 67.6, -1, [["An old man", "I remember when they said the blind and the lame could keep you out of this city."], ["An old man", "The LORD was with you, my king. That's why we stand here."]]);
   man("market", "maids", 92, -1, null, { walk: 46, a: cityAt("market", 72), b: cityAt("market", 106) });
   man("wall", "boy_talk", 22, 1, [["A boy", "I can almost throw a stone over the wall. Almost!"], ["David", "Aim past it, not at it."]]);
@@ -98,7 +102,7 @@ function cityFace(im, X, z0, z1, h, dir, dark, camX) {
 function cityAlley(a, camX) {
   const x0 = a.x0 - camX, x1 = a.x1 - camX; if (x1 < -260 || x0 > W + 260) return;
   const fl = roomImg("gibeah/wall2_floor"), N = CITY.SLICES, hy = cityHY();
-  ctx.save(); ctx.beginPath(); ctx.rect(x0 - CITY_HOUSE[a.L[0] - 1].w + 3, -300, x1 - x0 + CITY_HOUSE[a.L[0] - 1].w + CITY_HOUSE[a.R[0] - 1].w - 6, H + 600); ctx.clip();   // (no wider than its two corner houses: past them it would show through the open street)
+  ctx.save(); ctx.beginPath(); ctx.rect(x0 - CITY_HOUSE[a.L[0] - 1].w + 12, -300, x1 - x0 + CITY_HOUSE[a.L[0] - 1].w + CITY_HOUSE[a.R[0] - 1].w - 24, H + 600); ctx.clip();   // (no wider than its two corner houses: past them it would show through the open street)
   // what's at the far end: the other street, small and bright
   const e = CITY.DEEP, s = cityS(e + 120), im = kitImg("house_4"), hw = 428 * s, hh = 362 * s, mx = cityPX((a.x0 + a.x1) / 2, e + 120, camX);
   const past = a.room === "wall" ? 8 : 240;   // (how far past its sides the far end may show, over a low roof: not out on the great wall)
@@ -122,12 +126,12 @@ function cityAlley(a, camX) {
     cityFace(roomImg("jerusalem3/side_" + hs), X, 0, A.len, A.h, dir, dark + 0.05, camX);
   }
   // things along it: jars, baskets, washing on a line from wall to wall
-  for (const [n, z, u, k, up] of [["w3_jar", 600, 0.34, 0.55, 0], ["w3_baskets", 470, 0.68, 0.65, 0], ["w3_jar", 120, 0.17, 0.6, 0]]) { const K = KIT[n], q = kitImg(n), sc = cityS(z) * k; if (!q) continue; const jx = cityPX(a.x0 + (a.x1 - a.x0) * u, z, camX); ctx.fillStyle = "rgba(30,14,6,0.4)"; ctx.beginPath(); ctx.ellipse(jx, cityPY(0, z) - 2 * sc, K.w * sc * 0.5, 8 * sc, 0, 0, 7); ctx.fill(); ctx.drawImage(q, jx - K.w * sc / 2, cityPY(up, z) - K.h * sc, K.w * sc, K.h * sc); }
+  for (const [n, z, u, k, up] of [["j3_jars", 600, 0.36, 0.9, 0], ["j3_baskets", 470, 0.68, 0.95, 0], ["j3_jar", 120, 0.17, 1, 0]]) { const K = KIT[n], q = kitImg(n), sc = cityS(z) * k; if (!q) continue; const jx = cityPX(a.x0 + (a.x1 - a.x0) * u, z, camX); ctx.fillStyle = "rgba(30,14,6,0.4)"; ctx.beginPath(); ctx.ellipse(jx, cityPY(0, z) - 2 * sc, K.w * sc * 0.5, 8 * sc, 0, 0, 7); ctx.fill(); ctx.drawImage(q, jx - K.w * sc / 2, cityPY(up, z) - K.h * sc, K.w * sc, K.h * sc); }
   const top = Math.min(CITY_WALLS[a.L[1]].h, CITY_WALLS[a.R[1]].h) - 14;
-  for (const [z, up, cols] of [[720, top - 8, ["#b5483a", "#e8d9b8", "#3f6a94"]], [450, top, ["#e8d9b8", "#7a4a8c", "#c98b3a"]]]) {
+  for (const [z, up, cols] of [[720, top - 8, [3, 1, 2]], [450, top, [1, 2, 3]]]) {
     const l = cityPX(a.x0 + CITY.THICK, z, camX), r = cityPX(a.x1 - CITY.THICK, z, camX), y = cityPY(up, z), sc = cityS(z), now = last / 1000; ctx.strokeStyle = "#4a3020"; ctx.lineWidth = Math.max(1, 2.5 * sc); ctx.beginPath(); ctx.moveTo(l, y); ctx.quadraticCurveTo((l + r) / 2, y + 26 * sc, r, y); ctx.stroke();
-    cols.forEach((cl, i) => { const u = 0.2 + i * 0.27, cx = l + (r - l) * u, cy = y + 52 * sc * u * (1 - u), w = 44 * sc, h = (54 + i * 9) * sc, sw = Math.sin(now * 1.3 + i + z) * 4 * sc;
-      ctx.fillStyle = cl; ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(cx + w, cy + 2 * sc); ctx.lineTo(cx + w + sw, cy + h); ctx.lineTo(cx + sw, cy + h + 3 * sc); ctx.closePath(); ctx.fill(); ctx.fillStyle = "rgba(30,14,24,0.18)"; ctx.fillRect(cx + w * 0.6, cy + 2, w * 0.12, h * 0.9); });
+    cols.forEach((n, i) => { const im = kitImg("j3_cloth_" + n), u = 0.2 + i * 0.3, cx = l + (r - l) * u, cy = y + 52 * sc * u * (1 - u); if (!im) return;   // (Glen's cloths, stirring a little)
+      const w = 40 * sc, h = w * im.naturalHeight / im.naturalWidth; ctx.save(); ctx.translate(cx, cy); ctx.transform(1, 0, Math.sin(now * 1.3 + i + z) * 0.06, 1, 0, 0); ctx.drawImage(im, -w / 2, -2 * sc, w, h); ctx.restore(); });
   }
   ctx.restore();
 }
