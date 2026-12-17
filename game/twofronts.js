@@ -81,9 +81,9 @@ const TWOFRONTS = {
       get right() { return tfHas("tf_court") ? "road" : null; } },
     { id: "road", name: "The Road to Ammon", w: 128, mx: 1, my: 1, mw: 4, left: "court",
       get right() { return tfHas("tf_road") ? "field" : null; },
-      far: "w8/jerusalem/jvalley/far", near: "w8/hebron/chase/near.png", nearK: 0.6 },
+      far: "twofronts/hills", near: "w8/hebron/chase/near.png", nearK: 0.6 },
     { id: "field", name: "Before the City Gate", w: 120, inL: 70, mx: 5, my: 1, mw: 4, get left() { return tf.on ? null : "road"; },
-      far: "w8/jerusalem/jvalley/far", fort: "w8/jerusalem/jvalley/fortress_wall.png" },
+      far: "twofronts/hills", fort: "w8/jerusalem/jvalley/fortress_wall.png" },
   ],
   spreads: [
     { id: "tf_david", when: "tf_end", title: "Two Fronts",
