@@ -52,7 +52,7 @@ const TF_HERO = (h => ["benaiah", "king"].includes(h) ? h : "abishai")(new URLSe
 const TF_ART = {
   sy: { idle: "raider_idle", walk: "raider_walk", run: "raider_run", wind: ["raider_attack", 5, 6], thrust: ["raider_attack", 0, 3], hit: "raider_hit", flee: "raider_flee", k: 1 },
   am: { idle: "ammonite_idle", walk: "ammonite_walk", run: "ammonite_run", wind: ["ammonite_thrust", 0, 2], thrust: ["ammonite_thrust", 3, 9], hit: null, flee: "ammonite_run", k: 1 },   // (Glen's, 12-17)
-  amcap: { idle: "gath_elite_block_hold", walk: "gath_elite_walk", run: "gath_elite_run", wind: ["gath_elite_guard", 0, 2], thrust: ["gath_elite_lunge", 0, 6], hit: null, flee: "gath_elite_run", k: 1.2 },
+  amcap: { idle: "amcaptain_idle", walk: "amcaptain_walk", run: "amcaptain_run", wind: ["amcaptain_thrust", 0, 2], thrust: ["amcaptain_thrust", 3, 9], hit: null, flee: "amcaptain_run", k: 1.12 },   // (Glen's, 12-17)
 };
 const tf = { people: [], foes: [], men: [], line: { am: 0, sy: 0 }, sent: { am: 0, sy: 0 }, out: { am: 0, sy: 0 }, wait: { am: 0, sy: 0 }, part: -1, on: false,
   joab: { on: false, x: 0, dir: 1, t: 0, st: "stand", act: 0, cool: 0, helpT: 0, vx: 0 }, hornT: 0, callT: 0, over: 0, gate: "open", told: {}, shut: 0, ring: null };
@@ -102,7 +102,7 @@ const TWOFRONTS = {
   heroShield: () => tfHas("tf_p3") || tfHas("tf_end"),   // his shield: the one their captain leaves at the gate, when part 3 is won
   split: () => !!region.room && region.room.id === "field",
   p2Apart: () => !!region.room && region.room.id === "field",
-  build: R => tfBuild(R), enter: r => tfEnter(r), update: (dt, r) => tfUpdate(dt, r),
+  build: R => { for (const r of TWOFRONTS.rooms) for (const n of [r.strip, r.floor, r.far, r.near, r.fort]) roomImg(n); roomImg("twofronts/city_door_l.png"); roomImg("twofronts/city_door_r.png"); return tfBuild(R); }, enter: r => tfEnter(r), update: (dt, r) => tfUpdate(dt, r),
   drawDavid: (d, x, y) => heroDraw(d, x, y), drawBack: camX => tfDrawBack(camX), draw: camX => tfDraw(camX), drawHud: () => tfHud(),
   floor: (r, camX) => r.fort ? tfWall(r, camX) : false,
   stoneHits: s => tfStoneHits(s),

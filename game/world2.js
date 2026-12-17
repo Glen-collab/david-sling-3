@@ -133,7 +133,7 @@ Object.assign(TUNE.SPRITE_SIZE, Object.fromEntries(["idle", "walk", "talk", "giv
 Object.assign(TUNE.SPRITE_SIZE, { achish_idle: 1.05, achish_exasperated: 1.11, achish_point: 1.0, achish_throne: 1.0 });   // Part Two: King Achish of Gath; each sheet evened to the same body height (the staff swings change the sheet sizes)
 // (Glen 12-16: "when these guys thrust they get way bigger") the raider's clips were cut at different scales, and his run, hit and flee
 // drawn 1.2x besides: each evened by the size of his head, so he is one man standing, charging, thrusting and running off
-Object.assign(TUNE.SPRITE_SIZE, { ammonite_idle: 1.07, ammonite_walk: 1.07, ammonite_run: 1.07, ammonite_thrust: 1.07 });   // (Two Fronts' Ammonites, as tall as Abishai)
+Object.assign(TUNE.SPRITE_SIZE, { ammonite_idle: 1.07, ammonite_walk: 1.07, ammonite_run: 1.07, ammonite_thrust: 1.07, amcaptain_idle: 1.07, amcaptain_walk: 1.07, amcaptain_run: 1.07, amcaptain_thrust: 1.07 });   // (Two Fronts' Ammonites, as tall as Abishai)
 Object.assign(TUNE.SPRITE_SIZE, { raider_idle: 1.1, raider_walk: 0.79, raider_run: 0.82, raider_attack: 0.82, raider_hit: 1.06, raider_flee: 0.95 });
 Object.assign(TUNE.SPRITE_SIZE, { raider_camel_start: 1.35, raider_camel: 1.35 });   // camel and rider; the rider's head matched to the raider on foot
 Object.assign(TUNE.SPRITE_SIZE, { egyptian_weak: 0.95, egyptian_revive: 0.95, egyptian_walk: 0.95, egyptian_run: 0.95, egyptian_talk: 0.95, egyptian_point: 0.95, egyptian_talk_close: 0.95, egyptian_sit: 0.55, egyptian_eat: 0.6, egyptian_drink: 0.6 });   // Meta clips zoom: the sitting sheets matched by head to the revive clip (sitting and standing at one scale)

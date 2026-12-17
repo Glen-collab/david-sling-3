@@ -1,0 +1,23 @@
+{
+  "frames": 10,
+  "frame_w": 407,
+  "frame_h": 269,
+  "ms_per_frame": 70,
+  "loop": false,
+  "align": "feet",
+  "anchor_x": 163,
+  "anchor_y": 262,
+  "source": "captain_shield.mp4",
+  "video_frames": [
+    184,
+    186,
+    188,
+    191,
+    192,
+    193,
+    194,
+    197,
+    201,
+    208
+  ]
+}

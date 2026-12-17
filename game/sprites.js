@@ -312,6 +312,54 @@ window.SPRITE_DATA = {
   "ay": 123,
   "align": "center"
  },
+ "amcaptain_idle": {
+  "src": "../assets/sprites/amcaptain_idle.png",
+  "frames": 1,
+  "w": 143,
+  "h": 277,
+  "ms": 100,
+  "loop": true,
+  "pingpong": false,
+  "ax": 68,
+  "ay": 270,
+  "align": "feet"
+ },
+ "amcaptain_run": {
+  "src": "../assets/sprites/amcaptain_run.png",
+  "frames": 14,
+  "w": 284,
+  "h": 270,
+  "ms": 46,
+  "loop": true,
+  "pingpong": false,
+  "ax": 155,
+  "ay": 263,
+  "align": "feet"
+ },
+ "amcaptain_thrust": {
+  "src": "../assets/sprites/amcaptain_thrust.png",
+  "frames": 10,
+  "w": 407,
+  "h": 269,
+  "ms": 70,
+  "loop": false,
+  "pingpong": false,
+  "ax": 163,
+  "ay": 262,
+  "align": "feet"
+ },
+ "amcaptain_walk": {
+  "src": "../assets/sprites/amcaptain_walk.png",
+  "frames": 12,
+  "w": 166,
+  "h": 292,
+  "ms": 120,
+  "loop": true,
+  "pingpong": false,
+  "ax": 71,
+  "ay": 284,
+  "align": "feet"
+ },
  "ammonite_idle": {
   "src": "../assets/sprites/ammonite_idle.png",
   "frames": 1,

@@ -1,5 +1,6 @@
 // a bot plays the battle (?bot=good | human | proud | gate | idle | two): how each part goes, how long, and what the two lines do
 {
+if (region.save.taken.length && !sessionStorage.getItem("fresh")) { localStorage.clear(); sessionStorage.clear(); sessionStorage.setItem("fresh", "1"); region.save.taken.length = 0; location.reload(); throw new Error("loading again with no save"); }   // (a battle won in the last run was still under way in this one)
 localStorage.clear(); sessionStorage.clear();
 { const d = new URLSearchParams(location.search).get("diff");   // &diff=easy | hard (read as the game loads, so: set it, and load again)
   if (d && DIFF !== DIFFICULTY[d]) { localStorage.setItem(slotKey("david3Difficulty"), d); location.reload(); throw new Error("loading again for " + d); }
