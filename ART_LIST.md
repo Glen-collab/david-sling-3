@@ -8,6 +8,7 @@ King David (all of him), Joab (all but standing, talking and the horn), Abishai'
 hurt, Benaiah's flip, jump, hurt and staff.
 
 ## 1. Places (each picture changes the most)
+- [ ] The title painting, 1280x720 (there is none yet: a stand-in shows)
 - [ ] The land map, 1280x720
 - [ ] Jerusalem: sky and far hills 1100x720; nearer hills, clear above, 1559x254; five houses, each alone; the great stone wall, repeating side to side, 1621x720; street paving, repeating, 1614x120
 - [ ] Jerusalem's street things: market stall, cart, baskets, crates, jar, washing line, hide rug, palm, cloth
