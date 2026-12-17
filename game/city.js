@@ -24,6 +24,7 @@ const CITY_HOUSE = [{ w: 317, h: 228 }, { w: 394, h: 275 }, { w: 255, h: 466 }, 
 //  front; then one of his four walls, a thick block standing THICK px out into the alley, so its end shows like a pillar (Glen, 12-17)
 const CITY_SIDE = { 1: { len: 192, h: 226 }, 2: { len: 295, h: 272 }, 3: { len: 200, h: 463 }, 4: { len: 402, h: 250 }, 5: { len: 172, h: 287 } };
 const CITY_WALLS = { 1: { w: 764, h: 296 }, 2: { w: 768, h: 240 }, 3: { w: 766, h: 276 }, 4: { w: 772, h: 300 } };
+const CITY_IN = [[9, 6], [6, 5], [7, 6], [3, 4], [4, 7]];   // how far in from each house picture's left and right edge its wall stands (the eaves hang over), px
 const city = { people: [], houses: [], alleys: [], things: [], arrive: 0, drawn: 0 };
 const cityAt = (id, k) => (roomById(id).c0 + k) * T;
 
@@ -52,7 +53,9 @@ function cityBuild(R) {
   city.people.length = city.houses.length = city.alleys.length = city.things.length = 0;
   // house: which of Glen's five, its left edge in columns; alley: from column a to b
   const row = (room, list) => { const c = R(room); ground(c, c + 111); for (const [n, k] of list) city.houses.push({ room, n: "house_" + n, ...CITY_HOUSE[n - 1], x: (c + k) * T }); return c; };
-  const alley = (room, a, b, to, at, say, L, Rt) => { const c = roomById(room).c0; city.alleys.push({ room, x0: (c + a) * T, x1: (c + b) * T, L, R: Rt }); rPath(room, c + (a + b) / 2 - 0.5, to, at, say, "none"); region.paths[region.paths.length - 1].walk = CITY.WALK_T; };
+  const alley = (room, a, b, to, at, say, L, Rt) => { const c = roomById(room).c0; const n = h => +h.n.slice(-1) - 1, H_ = city.houses.filter(h => h.room === room), lh = H_.find(h => n(h) === L[0] - 1 && Math.abs(h.x + h.w - (c + a) * T) < T), rh = H_.find(h => n(h) === Rt[0] - 1 && Math.abs(h.x - (c + b) * T) < T);
+    city.alleys.push({ room, x0: lh.x + lh.w - CITY_IN[n(lh)][1], x1: rh.x + CITY_IN[n(rh)][0], L, R: Rt });   // (from the houses' own walls, so no sky shows between a house and its side)
+     rPath(room, c + (a + b) / 2 - 0.5, to, at, say, "none"); region.paths[region.paths.length - 1].walk = CITY.WALK_T; };
   const put = (room, n, k, s = 1) => city.things.push({ room, n, x: cityAt(room, k), s });
   let c = row("market", [[5, 0.2], [4, 8], [2, 20.1], [1, 37.1], [3, 45.9], [4, 53], [5, 64.9], [2, 72.5], [3, 89.5], [1, 96.6], [5, 105.4]]);
   alley("market", 31, 37.1, "wall", 34, "Up: turn down the alley.", [2, 3], [1, 1]);   // (its sides: [the corner house, the wall after it])
@@ -145,10 +148,11 @@ function cityPeople(camX) {
   const r = region.room; if (!r) return; const dt = Math.max(0, Math.min(0.1, (last - city.drawn) / 1000)); city.drawn = last;
   for (const p of city.people) {
     p.t += dt; if (p.room !== r.id) continue;
-    if (p.walk) { p.x += p.dir * p.walk * dt; if (p.x < p.a) p.dir = 1; if (p.x > p.b) p.dir = -1; }
+    if (p.walk) {   // (the women's picture faces left, the rest of them right)
+    p.x += p.dir * p.walk * dt; if (p.x < p.a) p.dir = 1; if (p.x > p.b) p.dir = -1; }
     const x = p.x - camX; if (x < -260 || x > W + 260) continue;
     const near = !p.walk && p.spr !== "donkey_idle" && Math.abs(david.x - p.x) < 220 && Math.abs(david.x - p.x) > 20; if (near) p.dir = Math.sign(david.x - p.x);   // (they turn to their king)
-    drawSprite(p.spr, frameOf(p.spr, p.t), x, p.y, p.dir, p.k || 1);
+    drawSprite(p.spr, frameOf(p.spr, p.t), x, p.y, p.spr === "maids" ? -p.dir : p.dir, p.k || 1);
   }
 }
 function cityDavid(d, x, y) {
