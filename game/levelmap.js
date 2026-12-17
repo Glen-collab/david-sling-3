@@ -85,15 +85,16 @@ function lmapCheck(x, y) { for (const [c, w] of [["#f3e6c8", 7], [LMAP.GREEN, 3.
 // then reveal it as we clear some"): one painting of the place under blank parchment. Each stretch he walks lifts the parchment
 // there; finishing the place lifts it all. Up / Down turns to the streets' own map above.
 //   REGION.area: { src, R: how far round him it clears (px), rooms: { id: { trail: [[x, y]...] on the 1280x720 painting, from the
-//   room's left end to its right, label: [x, y] } }, ways: { "room>room": [[x, y]...] } (the alleys' bends between) }. mapDone(): it's finished.
-const AREA = { FADE: 1.1, STAGGER: 0.12 };
+//   room's left end to its right, label: [x, y] } }, ways: { "room>room": [[[x, y]...] for each alley] } (the alleys' bends between) }. mapDone(): it's finished.
+const AREA = { FADE: 1.1, STAGGER: 0.12, K: 0.9, X: 64, Y: 60 };   // (K, X, Y: the painting's size and place on the sheet)
+const areaPut = ([x, y]) => [AREA.X + x * AREA.K, AREA.Y + y * AREA.K];
 const areaS = { key: null, a: {}, all: 0, c: null, sig: "" };
 function areaAt(t, f) {   // a point this far (0 to 1) along a trail
   const L = []; let sum = 0; for (let i = 1; i < t.length; i++) { const l = Math.hypot(t[i][0] - t[i - 1][0], t[i][1] - t[i - 1][1]); L.push(l); sum += l; }
   let d = Math.max(0, Math.min(1, f)) * sum, i = 0; while (i < L.length - 1 && d > L[i]) d -= L[i++]; const k = L[i] ? d / L[i] : 0;
   return [t[i][0] + (t[i + 1][0] - t[i][0]) * k, t[i][1] + (t[i + 1][1] - t[i][1]) * k];
 }
-const areaPos = (r, x) => areaAt(REGION.area.rooms[r.id].trail, (x / T - r.c0) / r.w);
+const areaPos = (r, x) => areaPut(areaAt(REGION.area.rooms[r.id].trail, (x / T - r.c0) / r.w));
 function areaPlate(text, x, y, px, o = {}) {
   ctx.font = typeof caveatReady !== "undefined" && caveatReady ? `${px}px Caveat, Georgia, serif` : `italic ${Math.round(px * 0.75)}px Georgia, serif`; const w = ctx.measureText(text).width + px * 0.9 + (o.star ? px : 0), h = px * 1.25;
   x = Math.max(w / 2 + 12, Math.min(W - w / 2 - 12, x)); ctx.fillStyle = "rgba(240,226,192,0.93)"; ctx.strokeStyle = LMAP.INK; ctx.lineWidth = 2; ctx.beginPath(); ctx.roundRect(x - w / 2, y - h / 2, w, h, 9); ctx.fill(); ctx.stroke();
@@ -113,23 +114,23 @@ function drawAreaMap(dt) {
     S.sig = sig; const g = S.c.getContext("2d"); g.globalCompositeOperation = "source-over"; g.globalAlpha = 1; g.clearRect(0, 0, W, H);
     for (const [[x, y], a] of spots) if (a > 0) { const R = A.R * (0.5 + 0.5 * a), q = g.createRadialGradient(x, y, R * 0.5, x, y, R); q.addColorStop(0, `rgba(0,0,0,${a})`); q.addColorStop(1, "rgba(0,0,0,0)"); g.fillStyle = q; g.fillRect(x - R, y - R, 2 * R, 2 * R); }
     if (S.all) { g.globalAlpha = S.all; g.fillStyle = "#000"; g.fillRect(0, 0, W, H); g.globalAlpha = 1; }
-    g.globalCompositeOperation = "source-in"; if (im && im.naturalWidth) g.drawImage(im, 0, 0, W, H); else g.clearRect(0, 0, W, H);
+    g.globalCompositeOperation = "source-in"; if (im && im.naturalWidth) g.drawImage(im, AREA.X, AREA.Y, W * AREA.K, H * AREA.K); else g.clearRect(0, 0, W, H);
     g.globalCompositeOperation = "destination-in"; g.filter = "blur(9px)"; g.beginPath(); g.roundRect(80, 72, W - 160, H - 146, 40); g.fillStyle = "#000"; g.fill(); g.filter = "none";   // (the sheet's border stays)
   }
   ctx.drawImage(S.c, 0, 0); if (lines) ctx.drawImage(lines, 0, 0, W, H);
   // the dotted trail, as far as he's been; and the alleys between
   const dotAt = (p, col = "#fff3cf", rr = 5) => { ctx.fillStyle = col; ctx.strokeStyle = LMAP.INK; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(p[0], p[1], rr, 0, 7); ctx.fill(); ctx.stroke(); };
-  for (const r of REGION.rooms) { const t = A.rooms[r.id].trail; let len = 0; for (let i = 1; i < t.length; i++) len += Math.hypot(t[i][0] - t[i - 1][0], t[i][1] - t[i - 1][1]); const n = Math.round(len / 24); for (let i = 0; i <= n; i++) if (lmapSeen(r, Math.min(lmapChunks(r) - 1, Math.floor(i / n * r.w / LMAP.CHUNK)))) dotAt(areaAt(t, i / n), "#fff3cf", 4); }
+  for (const r of REGION.rooms) { const t = A.rooms[r.id].trail.map(areaPut); let len = 0; for (let i = 1; i < t.length; i++) len += Math.hypot(t[i][0] - t[i - 1][0], t[i][1] - t[i - 1][1]); const n = Math.round(len / 24); for (let i = 0; i <= n; i++) if (lmapSeen(r, Math.min(lmapChunks(r) - 1, Math.floor(i / n * r.w / LMAP.CHUNK)))) dotAt(areaAt(t, i / n), "#fff3cf", 4); }
   const shown = (r, x) => lmapSeen(r, Math.floor((x / T - r.c0) / LMAP.CHUNK));
   for (const p of region.paths) if (A.ways && A.ways[p.room + ">" + p.to]) { const r = roomById(p.room), r2 = roomById(p.to), x2 = (r2.c0 + p.at) * T, i = region.paths.filter(q => q.room === p.room).indexOf(p), mid = A.ways[p.room + ">" + p.to][i]; if (!mid || !(shown(r, p.x) && shown(r2, x2))) continue;
-    const t = [areaPos(r, p.x), mid, areaPos(r2, x2)]; for (let k = 1; k < 9; k++) dotAt(areaAt(t, k / 9), "#e8c88a", 3); }
+    const t = [areaPos(r, p.x), ...mid.map(areaPut), areaPos(r2, x2)]; for (let k = 1; k < 12; k++) dotAt(areaAt(t, k / 12), "#e8c88a", 3); }
   for (const f of fires) { const r = roomAt(f.x); if (shown(r, f.x)) dotAt(areaPos(r, f.x), LMAP.GREEN, 8); }
   for (const f of region.relics) { const r = roomAt(f.x), p = areaPos(r, f.x); if (regionHas("taken", f.id)) lmapCheck(p[0], p[1] - 22); else if (regionHas("seen", f.id)) dotAt([p[0], p[1] - 22], LMAP.RED, 8); }
   for (const o of lmapPeople()) if (shown(o.p.room ? roomById(o.p.room) : cur, o.p.x) && !(o.p.show && !o.p.show())) { const p = areaPos(roomById(o.p.room), o.p.x); if (lmapMet(o)) lmapCheck(p[0], p[1] - 20); else dotAt([p[0], p[1] - 20], "#7a4a8c", 8); }
-  for (const r of REGION.rooms) if (regionHas("explored", r.id)) { const l = A.rooms[r.id].label; areaPlate(r.name, l[0], l[1], 25); }
+  for (const r of REGION.rooms) if (regionHas("explored", r.id)) { const l = areaPut(A.rooms[r.id].label); areaPlate(r.name, l[0], l[1], 25); }
   if (goal && goal.room) { const [x, y0] = areaPos(roomById(goal.room), goal.x), y = y0 - 44 + Math.sin(now * 4) * 5; ctx.fillStyle = "rgba(255,214,90,0.4)"; ctx.beginPath(); ctx.arc(x, y, 27 + Math.sin(now * 4) * 3, 0, 7); ctx.fill(); lmapStar(x, y, 19); }
   { const [x, y] = areaPos(cur, david.x), R = 22; ctx.save(); ctx.beginPath(); ctx.arc(x, y, R, 0, 7); ctx.fillStyle = "#e9dcc0"; ctx.fill(); ctx.clip(); if (REGION.mapFace) REGION.mapFace(x - R, y - R, R * 2); ctx.restore(); ctx.strokeStyle = Math.floor(now * 3) % 2 ? LMAP.BLUE : "#8fc0f0"; ctx.lineWidth = 4; ctx.beginPath(); ctx.arc(x, y, R, 0, 7); ctx.stroke(); }
-  areaPlate(REGION.name, W / 2 + 60, 50, 42); if (goal) areaPlate(goal.text, W / 2 + 60, 103, 27, { star: true });
+  areaPlate(REGION.name, W / 2 + 60, 50, 42); if (goal) areaPlate(goal.text, W / 2 - 180, H - 102, 27, { star: true });
   const ppl = lmapPeople(), tr = region.relics.filter(f => f.kind === "truth"), bits = [`Walked: ${lmapShare()}%`]; if (ppl.length) bits.push(`People met: ${ppl.filter(lmapMet).length} of ${ppl.length}`); if (tr.length) bits.push(`Truths: ${tr.filter(f => regionHas("taken", f.id)).length} of ${tr.length}`);
   areaPlate(bits.join("        "), W / 2 - 180, H - 62, 25);
   ctx.font = "16px Georgia, serif"; ctx.textAlign = "center"; ctx.fillStyle = "#e9dcc0"; ctx.fillText("Up / Down: street by street      Left / Right: the card and Journal      Select, A or B: back to the game", W / 2, H - 9);

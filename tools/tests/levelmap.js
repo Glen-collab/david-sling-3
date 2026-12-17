@@ -1,6 +1,6 @@
 // the map of a level (Select): the city, just come in; walked a way with two met; everything met. Run on #9-22 and on #9-21
 {
-localStorage.clear(); sessionStorage.clear();
+localStorage.clear(); sessionStorage.clear(); Object.assign(region.save, { explored: [], taken: [], seen: [] }); region.room = null;   // (the last run's save was read already)
 const say = m => TEST_ERRORS.push("INFO " + m), city_ = STAGE3.key === "city";
 const step = (ks, n = 1) => { for (const k in keys) keys[k] = false; for (const k of ks) keys[k] = true; for (let i = 0; i < n; i++) frame(last + 16.7); };
 const map = on => { step(["KeyC"], 2); step([], 8); for (const r of REGION.rooms) for (let i = 0; i < lmapChunks(r); i++) if (lmapSeen(r, i)) areaS.a[r.id + i] = 1; step([], 4); if (REGION.mapDone()) areaS.all = 1; step([], 2); say("map open: " + region.mapOpen + "; walked " + lmapShare() + "%; goal: " + (REGION.mapGoal() || {}).text); };

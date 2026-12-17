@@ -41,10 +41,10 @@ const JERUSALEM3 = {
   build: R => cityBuild(R), update: dt => { city.arrive = Math.max(0, city.arrive - dt); },
   afterMid: (r, camX) => cityRow(r, camX), afterFar: () => {},
   drawBack: camX => cityBack(camX), draw: camX => cityPeople(camX), drawFront: () => {},
-  area: { src: "../maps/area_city.jpg", R: 165, rooms: {   // (a blown-up piece of the land map, till Glen paints the city's own)
-    market: { trail: [[205, 372], [335, 325], [395, 275], [560, 243], [700, 275], [830, 300], [925, 395]], label: [640, 205] },
-    wall: { trail: [[215, 428], [345, 490], [480, 502], [650, 502], [800, 498], [920, 455], [1040, 375]], label: [600, 590] } },
-    ways: { "market>wall": [[365, 400], [790, 400]] } },
+  area: { src: "../maps/area_city.jpg", R: 150, rooms: {   // (Glen's painting of the city, 2026-12-17)
+    market: { trail: [[314, 200], [448, 248], [595, 301], [736, 336], [909, 364], [1075, 385]], label: [960, 298] },
+    wall: { trail: [[307, 408], [435, 443], [576, 481], [736, 522], [896, 566], [973, 579]], label: [470, 548] } },
+    ways: { "market>wall": [[[573, 326], [522, 422]], [[947, 387], [890, 544]]] } },   // (down its stairs)
   mapDone: () => lmapPeople().every(lmapMet), mapGoal: () => cityGoal(), mini: (g, r, k, across) => cityMini(g, r, across), mapFace: (x, y, s) => { if (LAND_FACE.complete && LAND_FACE.naturalWidth) ctx.drawImage(LAND_FACE, x, y, s, s); },
   drawDavid: (d, x, y) => cityDavid(d, x, y), lens: camX => cityLens(camX),
 };
