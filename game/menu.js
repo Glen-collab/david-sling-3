@@ -11,7 +11,7 @@
 // (Glen 11-06) Part Two's own title, so it's never mistaken for the first game: his painting goes in title2.jpg; until
 // then Gibeah's fields stand in. TITLE: the words on it (draft, for Glen)
 const MENU_TITLE_DX = 280;   // px right of the middle: Glen's title painting (12-17) has David on the left
-const MENU_TITLE_BG = "../assets/backgrounds/title3.jpg", MENU_TITLE_STANDIN = "../assets/rooms/w8/jerusalem/zion/far.jpg";   // (title3.jpg: Glen's painting)
+const MENU_TITLE_BG = "../assets/backgrounds/title3.jpg", MENU_TITLE_STANDIN = "../assets/rooms/jerusalem3/sky.jpg";   // (title3.jpg: Glen's painting)
 // (the land map, landmap.js, is where Continue, a new game and a region's gate all go)
 const TITLE = { name: "David", part: "PART THREE", sub: "" };   // (its own name: for Glen)
 const CONTROLLERS = ["keyboard", "nes", "snes", "xbox", "playstation", "8bitdo"];   // (12-07: Xbox, PlayStation, 8BitDo, as in Part One)

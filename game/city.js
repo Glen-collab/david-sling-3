@@ -31,8 +31,8 @@ const JERUSALEM3 = {
   key: "city", name: "Jerusalem", start: "market", strCap: 1, steps: [], entries: [], ownPage: false, cardName: "David",
   verse: ["Our feet are standing", "within your gates, Jerusalem!"], song: { title: "A Song of Ascents", ref: "Psalm 122, by David" },
   rooms: [
-    { id: "market", name: "Market Street", w: 112, mx: 0, my: 2, mw: 3, far: "w8/jerusalem/zion/far", mid: "w8/jerusalem/zion/mid.png", midY: 196, midP: 0.3, floor: "gibeah/wall2_floor" },
-    { id: "wall", name: "The Street Under the Wall", w: 112, mx: 0, my: 1, mw: 3, far: "w8/jerusalem/zion/far", floor: "gibeah/wall2_floor" },
+    { id: "market", name: "Market Street", w: 112, mx: 0, my: 2, mw: 3, far: "jerusalem3/sky", mid: "jerusalem3/town.png", midY: 0, midP: 0.2, floor: "gibeah/wall2_floor" },
+    { id: "wall", name: "The Street Under the Wall", w: 112, mx: 0, my: 1, mw: 3, far: "jerusalem3/sky", floor: "gibeah/wall2_floor" },
   ],
   spreads: [], card: {},
   hero: () => "king_crowned",
@@ -43,7 +43,7 @@ const JERUSALEM3 = {
 };
 
 function cityBuild(R) {
-  for (const n of ["great_wall.png", "alley_1", "alley_2", "alley_3", "alley_4", "side_1", "side_2", "side_3", "side_4", "side_5"]) roomImg("jerusalem3/" + n);   // (all loaded before he gets to them)
+  for (const n of ["sky", "town.png", "great_wall.png", "alley_1", "alley_2", "alley_3", "alley_4", "side_1", "side_2", "side_3", "side_4", "side_5"]) roomImg("jerusalem3/" + n);   // (all loaded before he gets to them)
   for (let i = 1; i < 6; i++) { kitImg("house_" + i); kitImg("house_far_" + i); }
   city.people.length = city.houses.length = city.alleys.length = city.things.length = 0;
   // house: which of Glen's five, its left edge in columns; alley: from column a to b
