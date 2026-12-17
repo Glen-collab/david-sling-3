@@ -3,6 +3,7 @@
 // drawn out to it the first time). Gibeah is where he starts. A: go there; Start: the menu.
 // LAND_PLACES: each region's spot on the 1280x720 map (draft, for Glen to move), its world, and the stage that plays it
 // (null: not built yet). after: the region whose gate opens it. Placing is a draft: Glen picks which painted town is which.
+const LAND_FACE = new Image(); LAND_FACE.src = "../assets/items/king_portrait.jpg";   // (David as king, from Glen's title painting)
 const LAND_IMG = "../assets/maps/land_map.jpg";
 const LAND_PLACES = STAGES3.map(s => s.place).filter(Boolean);   // (Part Three: stages.js)
 // (testing: "?landall" shows every place and road, numbered in story order, to see the whole land at once)
@@ -42,8 +43,9 @@ function landSeenAdd(id) { const s = landSeen(); if (!s.includes(id)) { s.push(i
 
 const LandMap = {
   active: false, t: 0, sel: 0, img: null, reveal: null, msg: null, msgT: 0,
+  load() { if (!this.img) { this.img = new Image(); this.img.src = LAND_IMG + "?v=" + (window.BUILD || 0); } },   // (menu.js asks for it while the title's up)
   open() {
-    if (!this.img) { this.img = new Image(); this.img.src = LAND_IMG + "?v=" + (window.BUILD || 0); }
+    this.load();
     this.active = true; this.t = 0; this.msg = null;
     this.places = landOpen();
     // newly opened: draw the road out to it, once
@@ -126,7 +128,7 @@ const LandMap = {
       ctx.globalAlpha = 1;
     });
     // David, where he is: his portrait in a gold ring above the place, bobbing
-    const h = this.here, face = typeof CARD_FACE !== "undefined" ? CARD_FACE : null;
+    const h = this.here, face = LAND_FACE;
     if (h && face && face.complete && face.naturalWidth) {
       const fx = h.x, fy = h.y - T_.RING - 44 + Math.sin(now * 2.2) * 4, r = 30;
       ctx.save(); ctx.beginPath(); ctx.arc(fx, fy, r, 0, Math.PI * 2); ctx.clip(); ctx.drawImage(face, fx - r, fy - r, r * 2, r * 2); ctx.restore();

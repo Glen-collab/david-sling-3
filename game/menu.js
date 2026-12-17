@@ -104,7 +104,7 @@ const Menu = {
     // (Glen 11-06) Part Two never goes to the first game's journey map: always its own title; Continue goes into Gibeah.
     // Back from Gibeah's gate: the title says so
     // (Glen 11-06) after the title (or out through a region's gate, or "Back to the map"): the land map, landmap.js
-    if (seen || LAND_ALL) LandMap.open(); else this.open("title");
+    LandMap.load(); if (seen || LAND_ALL) LandMap.open(); else this.open("title");
   },
   open(screen, fromStage = false) {
     this.fromStage = fromStage; this.active = true; this.t = 0; this.msg = null;
