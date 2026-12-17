@@ -27,6 +27,7 @@ const TF = {
   // ---- their men ----
   WALK: 150, RUN: 230, FLEE: 360, EVERY: 1.5,
   SEE: 300, REACH: 138,              // a man leaves the line for you this near; his spear reaches this far
+  TIP: { sy: 78, am: 92, amcap: 118 }, STEP: 80,   // how far each one's spear shows in front of him (px, a little into his man); the most he steps in
   WIND: 0.55, LUNGE: 0.42, REST: 0.8, TOKENS: 1,   // raising his spear (your warning), the thrust, the breath after; this many at you at once (a captain: one more)
   HP: 2, CAP_HP: 8, STAGGER: 1.3,
   CHEER: 4,                          // health back for each man you send running (of 40)
@@ -393,8 +394,9 @@ function tfFoeUpdate(e, dt, live) {
   if (e.st === "hit" || e.st === "stagger") { if (e.kv) { e.x += e.kv * dt; e.kv *= 0.9; } if (e.t > (e.st === "hit" ? 0.32 : TF.STAGGER)) { e.st = "come"; e.t = 0; } return; }
   if (!live) return;
   const tg = tfTarget(e), near = tg ? Math.abs(tg.x - e.x) : 1e9;
-  if (e.st === "wind") { if (e.atk === "line") e.dir = -tfSide(e.f); if (e.t >= TF.WIND * tfDiff().tell) { e.st = "lunge"; e.t = 0; e.lunged = false; } return; }
+  if (e.st === "wind") { if (e.atk === "line") e.dir = -tfSide(e.f); if (e.t >= TF.WIND * tfDiff().tell) { e.st = "lunge"; e.t = 0; e.lunged = false; e.lx = e.x; } return; }
   if (e.st === "lunge") {
+    if (e.atk !== "line" && e.t < 0.16) { const o = e.atk, gap = (o.x - e.x) * e.dir - TF.TIP[e.cap && e.f === "am" ? "amcap" : e.f]; if (gap > 0 && gap < TF.STEP) e.x += e.dir * Math.min(gap, TF.STEP / 0.12 * dt); }   // (he steps in till the point of his spear is on him)
     if (!e.lunged && e.t > 0.1) { e.lunged = true; if (e.atk !== "line") tfStrike(e); else if (Math.random() < 0.5) sfx("stone_hit", e.x, 0.18, 1.5); }
     if (e.t >= TF.LUNGE) { e.st = "rest"; e.t = 0; } return;
   }
@@ -421,7 +423,7 @@ function tfFoeUpdate(e, dt, live) {
 }
 function tfStrike(e) {   // his spear, at one of the brothers
   for (const o of [david, ...(tfTwo() ? [p2] : [])]) {
-    const dx = (o.x - e.x) * e.dir; if (dx < -10 || dx > TF.REACH + 14 || Math.abs(o.y - e.y) > 70) continue;
+    const dx = (o.x - (e.lx ?? e.x)) * e.dir; if (dx < -10 || dx > TF.REACH + 14 || Math.abs(o.y - e.y) > 70) continue;
     if (o === david) { const b = david.inv <= 0 && heroBlock(david, e.x, e.cap);
       if (b) { if (b === "parry") { e.st = "stagger"; e.t = 0; e.kv = -e.dir * 160; tfTell("parry", "Just in time! He's off balance. Strike now!"); } continue; }
       if (david.inv <= 0) { const back = RTUNE.HIT.default; RTUNE.HIT.default = tfDiff().hit / DIFF.hit; hurtDavid(e.x); RTUNE.HIT.default = back; } }
@@ -462,7 +464,7 @@ function tfRun(e) {   // routed: he drops back and runs for home. Nobody dies
 const tfOff = (x, m = 260) => x < -m || x > W + m;
 function tfDrawFoe(e, camX) {
   const x = e.x - camX; if (tfOff(x)) return;
-  const A = e.cap && e.f === "am" ? TF_ART.amcap : TF_ART[e.f], k = (e.cap && e.f === "sy" ? 1.25 : 1) * (e.small ? 0.85 : 1) * A.k;
+  const A = e.cap && e.f === "am" ? TF_ART.amcap : TF_ART[e.f], k = (e.cap && e.f === "sy" ? 1.06 : 1) * (e.small ? 0.85 : 1) * A.k;
   const part = ([s, a, b], u) => [s, Math.min(b, a + Math.floor(u * (b - a + 1)))];
   let s = A.idle, i = 0;
   if (e.st === "flee") { s = A.flee; i = frameOf(s, e.at * 1.3); }
