@@ -8,7 +8,7 @@ King David (all of him), Joab (all but standing, talking and the horn), Abishai'
 hurt, Benaiah's flip, jump, hurt and staff.
 
 ## 1. Places (each picture changes the most)
-- [ ] The title painting, 1280x720 (there is none yet: a stand-in shows)
+- [x] The title painting (12-17)
 - [ ] The land map, 1280x720
 - [ ] Jerusalem: sky and far hills 1100x720; nearer hills, clear above, 1559x254; five houses, each alone; the great stone wall, repeating side to side, 1621x720; street paving, repeating, 1614x120
 - [ ] Jerusalem's street things: market stall, cart, baskets, crates, jar, washing line, hide rug, palm, cloth
@@ -30,3 +30,8 @@ hurt, Benaiah's flip, jump, hurt and staff.
 
 ## 5. Small things
 - [ ] Fruit, olives, hearts and the top-of-screen pictures, jars, grain sacks, olive press, campfire, the Journal's page
+
+## The land map's places (for Glen's prompt, 2026-12-17; north at the top)
+Middle: Jerusalem, the threshing floor on the hill just above it, the Mount of Olives just right of it. Right, over the Jordan:
+Lo Debar (top), Mahanaim and the forest of Ephraim (middle), Rabbah (lower). Top: Abel Beth Maacah. Left: the Philistine plain,
+Gath and Gob, and the sea. Bottom: Hebron. Keep the top left corner and the bottom edge plain (the game writes there).

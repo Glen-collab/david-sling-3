@@ -10,7 +10,8 @@
 
 // (Glen 11-06) Part Two's own title, so it's never mistaken for the first game: his painting goes in title2.jpg; until
 // then Gibeah's fields stand in. TITLE: the words on it (draft, for Glen)
-const MENU_TITLE_BG = "../assets/backgrounds/title3.jpg", MENU_TITLE_STANDIN = "../assets/rooms/w8/jerusalem/zion/far.jpg";   // (title3.jpg: Glen's painting, when there is one)
+const MENU_TITLE_DX = 280;   // px right of the middle: Glen's title painting (12-17) has David on the left
+const MENU_TITLE_BG = "../assets/backgrounds/title3.jpg", MENU_TITLE_STANDIN = "../assets/rooms/w8/jerusalem/zion/far.jpg";   // (title3.jpg: Glen's painting)
 // (the land map, landmap.js, is where Continue, a new game and a region's gate all go)
 const TITLE = { name: "David", part: "PART THREE", sub: "" };   // (its own name: for Glen)
 const CONTROLLERS = ["keyboard", "nes", "snes", "xbox", "playstation", "8bitdo"];   // (12-07: Xbox, PlayStation, 8BitDo, as in Part One)
@@ -379,6 +380,7 @@ const Menu = {
     if (this.screen === "controls") { keyWordsOff = true; try { this.drawControls(); } finally { keyWordsOff = false; } ctx.restore(); return; }   // (written for each controller already)
     if (this.screen === "name") { this.drawName(); this.drawHint(); ctx.restore(); return; }
     const title = this.screen === "title" || (this.screen === "confirm");
+    ctx.save(); if (this.screen === "title") ctx.translate(MENU_TITLE_DX, 0);   // (the name and the list stand to the right of David)
     if (title) {
       // gold letters with a dark outline and a soft glow, so they read against the bright sunset sky
       ctx.lineJoin = "round"; ctx.shadowColor = "rgba(60,30,5,0.6)"; ctx.shadowBlur = 18;
@@ -434,6 +436,7 @@ const Menu = {
       }
       ctx.textAlign = "center";
     });
+    ctx.restore();
     // under the list
     ctx.font = "17px sans-serif"; ctx.fillStyle = "#e9dcc4";
     let y = top + (sc && it.length > MENU_ROWS ? MENU_ROWS : it.length) * rowH + 30;
