@@ -107,10 +107,10 @@ const TWOFRONTS = {
   drawDavid: (d, x, y) => heroDraw(d, x, y), drawBack: camX => tfDrawBack(camX), draw: camX => tfDraw(camX), drawHud: () => tfHud(),
   floor: (r, camX) => r.fort ? tfWall(r, camX) : false,
   stoneHits: s => tfStoneHits(s),
-  area: { src: "../maps/area_twofronts.jpg", R: 135, rooms: {   // (a blown-up piece of the land map, till it has its own painting)
-    court: { trail: [[145, 353], [226, 301], [297, 296]], label: [215, 432] },
-    road: { trail: [[378, 322], [487, 369], [626, 379], [744, 401], [816, 464], [897, 515]], label: [587, 443] },
-    field: { trail: [[897, 515], [940, 554], [1006, 543], [1054, 515], [1078, 489]], label: [1044, 615] } } },
+  area: { src: "../maps/area_twofronts.jpg", R: 150, rooms: {   // (Glen's painting, 2026-12-17: the road passes its broken wall just where the level's is)
+    court: { trail: [[122, 349], [173, 320], [234, 304], [246, 339], [250, 378]], label: [173, 430] },
+    road: { trail: [[253, 387], [288, 416], [358, 451], [493, 481], [576, 470], [640, 442], [717, 419], [826, 397], [896, 368], [922, 352]], label: [422, 525] },
+    field: { trail: [[922, 352], [998, 307], [1088, 282], [1126, 261]], label: [1062, 365] } } },
   mapDone: () => tfHas("tf_end"), mapGoal: () => tfGoal(), mapFace: (x, y, s) => { const q = SPR.abishai_idle; if (q) ctx.drawImage(q.img, 42, 74, 78, 78, x, y, s, s); }, mini: (g, r) => { const im = r.fort && roomImg(r.fort); if (im) { const c = TF.WALL; g.drawImage(im, c, 0, im.naturalWidth - c, 640, r.w * T - im.naturalWidth + c, 0, im.naturalWidth - c, 640); } },
   cardFace: (x, y, s) => tfFace(x, y, s),
 };

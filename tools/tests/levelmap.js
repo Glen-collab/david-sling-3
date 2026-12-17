@@ -11,7 +11,7 @@ if (city_) {
   C.push({ fn() { map(); }, snap: true }, { fn() { shut(); step(["ArrowRight"], 560); step([], 20); go("market", 16); step(["ArrowUp"], 2); step([], 10); say("talks: " + dialog.who); for (let i = 0; i < 4; i++) { step(["KeyZ"], 2); step([], 30); } map(); }, snap: true },
     { fn() { shut(); go("wall", 20); step(["ArrowRight"], 500); step([], 10); for (const o of lmapPeople()) regionAdd("seen", "@met:" + region.talkers.indexOf(o)); map(); }, snap: true });
 } else {
-  C.push({ fn() { region.script.length = 0; dialog.t = 0; step([], 10); region.script.length = 0; dialog.t = 0; map(); }, snap: true },
+  C.push({ fn() { go("court", 3); region.save.explored = ["court"]; region.save.seen = []; region.script.length = 0; dialog.t = 0; step([], 10); region.script.length = 0; dialog.t = 0; map(); }, snap: true },
     { fn() { shut(); region.script.length = 0; dialog.t = 0; tf.on = false; regionAdd("taken", "tf_court"); go("road", 4); tf.foes.length = 0; for (let k = 4; k < 66; k += 4) { go("road", k); region.script.length = 0; dialog.t = 0; } regionAdd("taken", "tf_truth_kindness"); map(); }, snap: true },
     { fn() { shut(); for (const id of ["tf_leap", "tf_road", "tf_end", "tf_p1", "tf_p2", "tf_p3", "tf_p4"]) regionAdd("taken", id); tf.gate = "shut"; for (let k = 70; k < 127; k += 5) { go("road", k); region.script.length = 0; dialog.t = 0; } for (let k = 4; k < 110; k += 5) { go("field", k); region.script.length = 0; dialog.t = 0; tf.on = false; tf.part = -1; } map(); }, snap: true });
 }
