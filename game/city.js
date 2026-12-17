@@ -15,11 +15,11 @@ const CITY = {
   WALK_T: 2.1, WALK_Z: 620,   // s he takes walking off down it, and how far down he gets before the dark
   LEAN: 0.5,            // how far the camera leans in after him
   ARRIVE: 0.9, ARRIVE_K: 0.22,   // s it takes to settle back in the next street, from this much nearer
-  HOUSE: 1.22,          // the houses' size (a door a man can walk in by)
+  HOUSE: 1,          // the houses' size (a door a man can walk in by)
   ROW: { P: 0.62, K: 0.74, UP: 26 },   // the roofs behind: their speed, size, and how far up the street's foot stands
   WALL_P: 0.8,          // the great wall's speed, behind the upper street
 };
-const CITY_HOUSE = [{ w: 322, h: 230 }, { w: 348, h: 267 }, { w: 312, h: 354 }, { w: 388, h: 261 }, { w: 291, h: 389 }];
+const CITY_HOUSE = [{ w: 317, h: 228 }, { w: 394, h: 275 }, { w: 255, h: 466 }, { w: 428, h: 362 }, { w: 272, h: 486 }];   // (Glen's five, 12-17: tools/cut_houses.py)
 const city = { people: [], houses: [], alleys: [], things: [], arrive: 0, drawn: 0 };
 const cityAt = (id, k) => (roomById(id).c0 + k) * T;
 
@@ -41,23 +41,23 @@ const JERUSALEM3 = {
 function cityBuild(R) {
   city.people.length = city.houses.length = city.alleys.length = city.things.length = 0;
   // house: which of Glen's five, its left edge in columns; alley: from column a to b
-  const row = (room, list) => { const c = R(room); ground(c, c + 111); for (const [n, k] of list) city.houses.push({ room, n: "w4_mudhouse_" + n, ...CITY_HOUSE[n - 1], x: (c + k) * T }); return c; };
+  const row = (room, list) => { const c = R(room); ground(c, c + 111); for (const [n, k] of list) city.houses.push({ room, n: "house_" + n, ...CITY_HOUSE[n - 1], x: (c + k) * T }); return c; };
   const alley = (room, a, b, to, at, say) => { const c = roomById(room).c0; city.alleys.push({ room, x0: (c + a) * T, x1: (c + b) * T }); rPath(room, c + (a + b) / 2 - 0.5, to, at, say, "none"); region.paths[region.paths.length - 1].walk = CITY.WALK_T; };
   const put = (room, n, k, s = 1) => city.things.push({ room, n, x: cityAt(room, k), s });
-  let c = row("market", [[3, 0], [1, 10.4], [5, 21.2], [2, 37], [4, 48.8], [3, 62], [1, 72.4], [5, 89.4], [2, 99.2]]);
+  let c = row("market", [[5, 0.2], [4, 8], [2, 20.1], [1, 37.1], [3, 45.9], [4, 53], [5, 64.9], [2, 72.5], [3, 89.5], [1, 96.6], [5, 105.4]]);
   alley("market", 31, 37.1, "wall", 34, "Up: turn down the alley.");
   alley("market", 83.2, 89.5, "wall", 86, null);
-  put("market", "w3_stall", 12); put("market", "w3_baskets", 18.5, 0.7); put("market", "w3_cart", 44); put("market", "w3_jar", 61, 0.58); put("market", "w3_stall", 66, 1); put("market", "w3_hide_rug", 78); put("market", "w3_jar", 97, 0.58); put("market", "w3_jar", 98.9, 0.5);
-  c = row("wall", [[5, 0.5], [2, 18], [3, 38.2], [4, 55], [1, 72], [3, 90.6]]);
+  put("market", "w3_stall", 16.6); put("market", "w3_baskets", 8.2, 0.7); put("market", "w3_cart", 41.6); put("market", "w3_jar", 53.6, 0.58); put("market", "w3_stall", 60.9, 1); put("market", "w3_hide_rug", 79.4); put("market", "w3_jar", 102, 0.58); put("market", "w3_jar", 103.8, 0.5);
+  c = row("wall", [[5, 0.5], [4, 20], [3, 38.2], [2, 55], [1, 74], [5, 90.6]]);
   alley("wall", 31.9, 38.3, "market", 34, null); alley("wall", 82.8, 90.7, "market", 86, null);
   put("wall", "w3_clothline", 12.5); put("wall", "w3_crates", 29.5); put("wall", "w3_jar", 50, 0.58); put("wall", "w3_clothline", 67); put("wall", "w3_cart", 101);
   for (const [room, n, k, par, y] of [["market", "tfg_cloth", 28, 1.3, -130], ["market", "tfg_palm", 57, 1.3, -40], ["market", "tfg_jar", 80, 1.35, FOOT - 12], ["wall", "tfg_palm", 24, 1.3, -40], ["wall", "tfg_cloth", 62, 1.3, -130]]) rDeco(room, n, roomById(room).c0 + k, true, par, y);
   // the people
   const man = (room, spr, k, dir, lines, o = {}) => { const p = { room, spr, x: cityAt(room, k), y: FOOT, dir, t: Math.random() * 3, ...o }; city.people.push(p); if (lines) rTalker(p, lines); return p; };
-  man("market", "elder_blue_idle", 16.6, -1, [["The fig seller", "Figs, my king? They were on the tree this morning."], ["The fig seller", "Peace in the streets is good for a man who sells figs."]]);
+  man("market", "elder_blue_idle", 15.6, -1, [["The fig seller", "Figs, my king? They were on the tree this morning."], ["The fig seller", "Peace in the streets is good for a man who sells figs."]]);
   man("market", "girl_talk", 27, -1, [["A girl", "My mother says you used to keep sheep. Did any of them bite?"], ["David", "One. I loved that one too."]]);
-  man("market", "donkey_idle", 48, -1, null);
-  man("market", "elder_rust_idle", 70, -1, [["An old man", "I remember when they said the blind and the lame could keep you out of this city."], ["An old man", "The LORD was with you, my king. That's why we stand here."]]);
+  man("market", "donkey_idle", 47, -1, null);
+  man("market", "elder_rust_idle", 67.6, -1, [["An old man", "I remember when they said the blind and the lame could keep you out of this city."], ["An old man", "The LORD was with you, my king. That's why we stand here."]]);
   man("market", "maids", 92, -1, null, { walk: 46, a: cityAt("market", 72), b: cityAt("market", 106) });
   man("wall", "boy_talk", 22, 1, [["A boy", "I can almost throw a stone over the wall. Almost!"], ["David", "Aim past it, not at it."]]);
   man("wall", "benaiah_idle", 60, -1, [["Benaiah", "All quiet, my king. I've walked the wall twice today."], ["Benaiah", "The alleys all join up. If you lose one street, turn down the next."]], { k: 1 });
@@ -70,19 +70,19 @@ const cityHaze = (x, y, w, h, a) => { ctx.fillStyle = `rgba(255,214,170,${a})`; 
 function cityRow(r, camX) {   // the next street's roofs, over the near ones; or the great wall
   const R_ = CITY.ROW, rel = camX - r.c0 * T;
   if (r.id === "wall") {
-    const im = roomImg("w8/jerusalem/jvalley/tileable_wall.png"); if (!im) return;
+    const im = roomImg("jerusalem3/great_wall.png"); if (!im) return;
     const w = im.naturalWidth, o = -((rel * CITY.WALL_P) % w + w) % w; for (let x = o; x < W; x += w - 1) ctx.drawImage(im, Math.round(x), -4); return;
   }
   const L = [1, 4, 3, 2, 5, 1, 3], gap = 34; let x = -rel * R_.P - 220;
-  for (let i = 0; x < W; i++) { const n = L[i % L.length], s = CITY_HOUSE[n - 1], w = s.w * R_.K, h = s.h * R_.K, im = kitImg("w4_mudhouse_" + n);
+  for (let i = 0; x < W; i++) { const n = L[i % L.length], s = CITY_HOUSE[n - 1], w = s.w * R_.K, h = s.h * R_.K, im = kitImg("house_far_" + n);
     if (im && x + w > 0) ctx.drawImage(im, Math.round(x), Math.round(FOOT - R_.UP - h), w, h); x += w + gap; }
 }
 function cityAlley(a, camX) {
   const x0 = a.x0 - camX, x1 = a.x1 - camX; if (x1 < 0 || x0 > W) return;
-  const tex = roomImg("w8/jerusalem/jvalley/tileable_wall.png"), fl = roomImg("gibeah/wall2_floor"), N = CITY.SLICES, hy = cityHY();
+  const tex = roomImg("jerusalem3/alley_wall.png"), fl = roomImg("gibeah/wall2_floor"), N = CITY.SLICES, hy = cityHY();
   ctx.save();   // (nothing here is trimmed at the sides: the houses stand in front of it, and over a low roof you see what's behind)
   // what's at the far end: the other street, small and bright
-  const e = CITY.DEEP, s = cityS(e + 120), im = kitImg("w4_mudhouse_4"), hw = 388 * 1.2 * s, hh = 261 * 1.2 * s, mx = cityPX((a.x0 + a.x1) / 2, e + 120, camX);
+  const e = CITY.DEEP, s = cityS(e + 120), im = kitImg("house_4"), hw = 428 * s, hh = 362 * s, mx = cityPX((a.x0 + a.x1) / 2, e + 120, camX);
   const past = a.room === "wall" ? 8 : 240;   // (how far past its sides the far end may show, over a low roof: not out on the great wall)
   if (im) { ctx.save(); ctx.beginPath(); ctx.rect(x0 - past, -200, x1 - x0 + 2 * past, H + 400); ctx.clip(); for (const k of [-1, 0, 1]) ctx.drawImage(im, mx - hw / 2 + k * hw * 0.98, cityPY(0, e + 120) - hh, hw, hh); ctx.restore(); }
   // its paving, strip by strip
@@ -95,7 +95,7 @@ function cityAlley(a, camX) {
     if (!tex || (cityPX(X, CITY.DEEP, camX) - cityPX(X, 0, camX)) * dir <= 0) continue;
     const xf = cityPX(X, CITY.DEEP, camX), xn = cityPX(X, 0, camX); ctx.save(); ctx.beginPath(); ctx.moveTo(xn, cityPY(CITY.WALL_H, 0)); ctx.lineTo(xf, cityPY(CITY.WALL_H, CITY.DEEP)); ctx.lineTo(xf, cityPY(0, CITY.DEEP)); ctx.lineTo(xn, cityPY(0, 0)); ctx.closePath(); ctx.clip();   // (straight edges)
     for (let i = N - 1; i >= 0; i--) { const z0 = CITY.DEEP * (i / N) ** 1.6, z1 = CITY.DEEP * ((i + 1) / N) ** 1.6, xa = cityPX(X, z0, camX), xb = cityPX(X, z1, camX), l = Math.min(xa, xb), w = Math.abs(xb - xa) + 1, zm = z0, y = cityPY(CITY.WALL_H, zm), h = cityPY(0, zm) - y + 1;
-      ctx.drawImage(tex, 70 + z0 * 0.8, 175, Math.max(1, (z1 - z0) * 0.8), 420, l, y, w, h); ctx.fillStyle = `rgba(74,46,8,${dark + 0.2 * (1 - i / N)})`; ctx.fillRect(l, y, w, h); if (i > N * 0.5) cityHaze(l, y, w, h, 0.22 * (i / N - 0.5)); }
+      ctx.drawImage(tex, 70 + z0 * 0.8, 175, Math.max(1, (z1 - z0) * 0.8), 420, l, y, w, h); ctx.fillStyle = `rgba(64,34,26,${dark + 0.2 * (1 - i / N)})`; ctx.fillRect(l, y, w, h); if (i > N * 0.5) cityHaze(l, y, w, h, 0.22 * (i / N - 0.5)); }
     ctx.restore();
   }
   // things along it: jars, baskets, washing on a line from wall to wall

@@ -216,7 +216,7 @@ function drawManStill(img, x, y, dir = 1, light = 1, k = 1) {
 }
 function kitImg(n) {
   let im = KIT_IMG[n];
-  if (!im) { im = KIT_IMG[n] = new Image(); im.src = n.startsWith("cm_") ? "../assets/rooms/carmel/kit/" + n + ".png" : n.startsWith("h7_") ? "../assets/rooms/w7/kit/" + n + ".png" : n.startsWith("w3_") ? "../assets/rooms/w3/kit/" + n + ".png" : n.startsWith("w4_") ? "../assets/rooms/w4/kit/" + n + ".png" : "../assets/rooms/gibeah/" + (n.startsWith("tw_") ? "kit_tower/" : n.startsWith("hall_") ? "kit_halls/" : /^fg?_/.test(n) ? "kit_fields/" : /^t(fg)?_/.test(n) ? "kit_town/" : /^[cp]_/.test(n) ? "kit_cave/" : /^hr_/.test(n) ? "kit_harp/" : "kit/") + n + ".png"; }
+  if (!im) { im = KIT_IMG[n] = new Image(); im.src = n.startsWith("house_") ? "../assets/rooms/jerusalem3/kit/" + n + ".png" : n.startsWith("cm_") ? "../assets/rooms/carmel/kit/" + n + ".png" : n.startsWith("h7_") ? "../assets/rooms/w7/kit/" + n + ".png" : n.startsWith("w3_") ? "../assets/rooms/w3/kit/" + n + ".png" : n.startsWith("w4_") ? "../assets/rooms/w4/kit/" + n + ".png" : "../assets/rooms/gibeah/" + (n.startsWith("tw_") ? "kit_tower/" : n.startsWith("hall_") ? "kit_halls/" : /^fg?_/.test(n) ? "kit_fields/" : /^t(fg)?_/.test(n) ? "kit_town/" : /^[cp]_/.test(n) ? "kit_cave/" : /^hr_/.test(n) ? "kit_harp/" : "kit/") + n + ".png"; }
   return im.complete && im.naturalWidth ? im : null;
 }
 function rWalk(room, x, deckY, nMid) {   // a walkway from x (px), its deck's top at deckY; returns where it ends

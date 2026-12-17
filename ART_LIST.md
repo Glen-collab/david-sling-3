@@ -10,7 +10,7 @@ hurt, Benaiah's flip, jump, hurt and staff.
 ## 1. Places (each picture changes the most)
 - [x] The title painting (12-17)
 - [x] The land map (12-17)
-- [ ] Jerusalem: sky and far hills 1100x720; nearer hills, clear above, 1559x254; five houses, each alone; the great stone wall, repeating side to side, 1621x720; street paving, repeating, 1614x120
+- [ ] Jerusalem: sky and far hills 1100x720; nearer hills, clear above, 1559x254; ~~five houses~~ (done 12-17); the great stone wall, repeating side to side, 1621x720; street paving, repeating, 1614x120
 - [ ] Jerusalem's street things: market stall, cart, baskets, crates, jar, washing line, hide rug, palm, cloth
 - [ ] Two Fronts: the King's Hall 2720x720 and its floor 2720x124; the valley's sky and hills 1100x720; the bushes in front 4522x257; Rabbah's wall 2304x720
 - [ ] The ground and rock ledges
