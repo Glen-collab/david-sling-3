@@ -166,7 +166,10 @@ function cityBack(camX) {
   for (const h of city.houses) { if (h.room !== r.id) continue; const im = kitImg(h.n), w = h.w * CITY.HOUSE, x = h.x - camX; if (im && x < W && x + w > 0) ctx.drawImage(im, Math.round(x), Math.round(FOOT + 4 - h.h * CITY.HOUSE), w, h.h * CITY.HOUSE); }
   for (const o of city.things) { if (o.room !== r.id) continue; const K = KIT[o.n], im = kitImg(o.n), x = o.x - camX; if (im && x < W && x + K.w > -50) ctx.drawImage(im, Math.round(x), Math.round(FOOT + 3 - K.h * o.s), K.w * o.s, K.h * o.s); }
 }
-function cityPeople(camX) {
+function cityPeople(camX) {   // (Glen 12-17: while he walks off down an alley, the street's people are drawn after him, so he passes behind them: cityDavid)
+  if (region.pathWalk) { city.peopleCam = camX; return; } cityPeopleNow(camX);
+}
+function cityPeopleNow(camX) {
   const r = region.room; if (!r) return; const dt = Math.max(0, Math.min(0.1, (last - city.drawn) / 1000)); city.drawn = last;
   for (const p of city.people) {
     p.t += dt; if (p.room !== r.id) continue;
@@ -183,6 +186,7 @@ function cityDavid(d, x, y) {
   const camX_ = d.x - x, sx = cityPX(px, z, camX_), sy = cityPY(0, z);   // (d.x - x: the camera)
   if (w.t < PATH.TURN + 0.25) drawSprite("king_crown_turn_away", Math.min(n - 1, Math.floor(w.t / (PATH.TURN + 0.25) * n)), sx, sy, d.facing, cityS(z));
   else drawSprite("king_crown_back_walk", frameOf("king_crown_back_walk", w.t), sx, sy, 1, cityS(z));
+  cityPeopleNow(city.peopleCam ?? camX_);   // (the people in front of him)
   return true;
 }
 function cityLens(camX) {   // main.js drawWorldView: the camera leans in after him, and settles back in the next street
