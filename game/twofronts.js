@@ -77,7 +77,7 @@ const TWOFRONTS = {
   song: { title: "A Song of Ascents", ref: "Psalm 133, by David" },
   verse: ["See how good and how pleasant it is", "for brothers to live together in unity!"],
   rooms: [
-    { id: "court", name: "The King's Hall, Jerusalem", w: 44, mx: 0, my: 1, mw: 1, strip: "gibeah/halls_strip", floor: "gibeah/halls_floor",
+    { id: "court", name: "The King's Hall, Jerusalem", w: 44, mx: 0, my: 1, mw: 1, strip: "jerusalem3/hall", floor: "jerusalem3/hall_floor",
       get right() { return tfHas("tf_court") ? "road" : null; } },
     { id: "road", name: "The Road to Ammon", w: 128, mx: 1, my: 1, mw: 4, left: "court",
       get right() { return tfHas("tf_road") ? "field" : null; },
