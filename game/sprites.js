@@ -1583,6 +1583,66 @@ window.SPRITE_DATA = {
   "ax": 92,
   "ay": 281,
   "align": "feet"
+ },
+ "woman_1": {
+  "src": "../assets/sprites/woman_1.png",
+  "frames": 12,
+  "w": 130,
+  "h": 248,
+  "ms": 111,
+  "loop": true,
+  "pingpong": false,
+  "ax": 65,
+  "ay": 245,
+  "align": "feet"
+ },
+ "woman_2": {
+  "src": "../assets/sprites/woman_2.png",
+  "frames": 12,
+  "w": 130,
+  "h": 248,
+  "ms": 111,
+  "loop": true,
+  "pingpong": false,
+  "ax": 65,
+  "ay": 245,
+  "align": "feet"
+ },
+ "woman_3": {
+  "src": "../assets/sprites/woman_3.png",
+  "frames": 12,
+  "w": 130,
+  "h": 248,
+  "ms": 111,
+  "loop": true,
+  "pingpong": false,
+  "ax": 65,
+  "ay": 245,
+  "align": "feet"
+ },
+ "woman_4": {
+  "src": "../assets/sprites/woman_4.png",
+  "frames": 12,
+  "w": 130,
+  "h": 248,
+  "ms": 111,
+  "loop": true,
+  "pingpong": false,
+  "ax": 65,
+  "ay": 245,
+  "align": "feet"
+ },
+ "woman_5": {
+  "src": "../assets/sprites/woman_5.png",
+  "frames": 12,
+  "w": 130,
+  "h": 248,
+  "ms": 111,
+  "loop": true,
+  "pingpong": false,
+  "ax": 65,
+  "ay": 245,
+  "align": "feet"
  }
 };
 window.ITEM_LIST = ["benaiah_staff", "camp_jar_small", "campfire", "cave_rock_tile", "cave_rock_top", "cheese", "clay_lamp", "dates", "david_portrait", "davids_journal", "figs", "grain_sacks", "grain_sacks_breaking", "grain_sacks_broken", "grapes", "olive_golden", "olive_green", "olive_purple", "olives", "pomegranate", "raisins", "roasted_grain", "spear", "stone_remembrance", "storage_jar", "storage_jar_breaking", "storage_jar_broken", "water_pitcher", "water_pitcher_breaking", "water_pitcher_broken"];

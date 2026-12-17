@@ -77,7 +77,9 @@ function cityBuild(R) {
   man("market", "girl_talk", 27, -1, [["A girl", "My mother says you used to keep sheep. Did any of them bite?"], ["David", "One. I loved that one too."]]);
   man("market", "donkey_idle", 40.4, -1, null);
   man("market", "elder_rust_idle", 67.6, -1, [["An old man", "I remember when they said the blind and the lame could keep you out of this city."], ["An old man", "The LORD was with you, my king. That's why we stand here."]]);
-  man("market", "maids", 92, -1, null, { walk: 46, a: cityAt("market", 72), b: cityAt("market", 106) });
+  // (Glen 12-17: the five women apart, each going about her own day, at her own pace, up and down her own stretch of street)
+  for (const [room, n, k, dir, walk, a, b] of [["market", 1, 50, 1, 40, 44, 62], ["market", 2, 96, -1, 34, 84, 108], ["market", 4, 76, 1, 48, 70, 90],
+    ["wall", 3, 34, -1, 38, 28, 50], ["wall", 5, 80, 1, 44, 70, 96]]) man(room, "woman_" + n, k, dir, null, { walk, a: cityAt(room, a), b: cityAt(room, b) });
   man("wall", "boy_talk", 22, 1, [["A boy", "I can almost throw a stone over the wall. Almost!"], ["David", "Aim past it, not at it."]]);
   man("wall", "benaiah_idle", 60, -1, [["Benaiah", "All quiet, my king. I've walked the wall twice today."], ["Benaiah", "The alleys all join up. If you lose one street, turn down the next."]], { k: 1 });
 }
@@ -177,7 +179,7 @@ function cityPeopleNow(camX) {
     p.x += p.dir * p.walk * dt; if (p.x < p.a) p.dir = 1; if (p.x > p.b) p.dir = -1; }
     const x = p.x - camX; if (x < -260 || x > W + 260) continue;
     const near = !p.walk && p.spr !== "donkey_idle" && Math.abs(david.x - p.x) < 220 && Math.abs(david.x - p.x) > 20; if (near) p.dir = Math.sign(david.x - p.x);   // (they turn to their king)
-    drawSprite(p.spr, frameOf(p.spr, p.t), x, p.y, p.spr === "maids" ? -p.dir : p.dir, p.k || 1);
+    drawSprite(p.spr, frameOf(p.spr, p.t), x, p.y, p.spr === "maids" || p.spr.startsWith("woman_") ? -p.dir : p.dir, p.k || 1);
   }
 }
 function cityDavid(d, x, y) {
