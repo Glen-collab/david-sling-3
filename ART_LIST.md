@@ -13,8 +13,7 @@ hurt, Benaiah's flip, jump, hurt and staff.
 - [ ] Jerusalem: ~~sky and hills, the town~~ (done 12-17); ~~five houses, their sides, four alley walls~~ (done 12-17); ~~the great wall~~ (done 12-17); ~~the paving~~ (done 12-17; `tools/cut_paving.py` lays it flat)
 - [x] Jerusalem's street things (12-17; the palm leaf in front is still old)
 - [x] Two Fronts: the King's Hall and its floor; the sky and hills; the city's wall, its doors, and the broken wall on the road (12-17)
-- [ ] Two Fronts: the bushes in front 4522x257
-- [ ] The ground and rock ledges
+- Kept (Glen, 12-17: "we have enough grounds in the past two games"): the ground, rock ledges, and the road's bushes in front stay as they are
 
 ## 2. Enemies
 - [x] Syrian soldier (12-17): stand, walk, run, thrust; he runs away on his run
