@@ -125,10 +125,10 @@ function cityPeople(camX) {
 }
 function cityDavid(d, x, y) {
   const w = region.pathWalk; if (!w) return heroDraw(d, x, y);
-  const n = SPR.king_turn_away.frames, u = Math.min(1, Math.max(0, (w.t - PATH.TURN) / CITY.WALK_T)), z = CITY.WALK_Z * u, cx = w.p.x, px = w.x + (cx - w.x) * Math.min(1, (w.t / (PATH.TURN + 0.5)));
+  const n = SPR.king_crown_turn_away.frames, u = Math.min(1, Math.max(0, (w.t - PATH.TURN) / CITY.WALK_T)), z = CITY.WALK_Z * u, cx = w.p.x, px = w.x + (cx - w.x) * Math.min(1, (w.t / (PATH.TURN + 0.5)));
   const camX_ = d.x - x, sx = cityPX(px, z, camX_), sy = cityPY(0, z);   // (d.x - x: the camera)
-  if (w.t < PATH.TURN + 0.25) drawSprite("king_turn_away", Math.min(n - 1, Math.floor(w.t / (PATH.TURN + 0.25) * n)), sx, sy, d.facing, cityS(z));
-  else drawSprite("king_back_walk", frameOf("king_back_walk", w.t), sx, sy, 1, cityS(z));
+  if (w.t < PATH.TURN + 0.25) drawSprite("king_crown_turn_away", Math.min(n - 1, Math.floor(w.t / (PATH.TURN + 0.25) * n)), sx, sy, d.facing, cityS(z));
+  else drawSprite("king_crown_back_walk", frameOf("king_crown_back_walk", w.t), sx, sy, 1, cityS(z));
   return true;
 }
 function cityLens(camX) {   // main.js drawWorldView: the camera leans in after him, and settles back in the next street

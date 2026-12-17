@@ -1,0 +1,24 @@
+{
+  "frames": 11,
+  "frame_w": 164,
+  "frame_h": 255,
+  "ms_per_frame": 90,
+  "loop": false,
+  "align": "feet",
+  "anchor_x": 104,
+  "anchor_y": 244,
+  "source": "king_crown_turn_away.mp4",
+  "video_frames": [
+    133,
+    137,
+    141,
+    145,
+    149,
+    153,
+    157,
+    161,
+    165,
+    169,
+    173
+  ]
+}

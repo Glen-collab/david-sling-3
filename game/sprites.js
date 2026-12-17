@@ -856,12 +856,12 @@ window.SPRITE_DATA = {
   "src": "../assets/sprites/king_back_walk.png",
   "frames": 12,
   "w": 155,
-  "h": 251,
+  "h": 248,
   "ms": 87,
   "loop": true,
   "pingpong": false,
   "ax": 85,
-  "ay": 241,
+  "ay": 238,
   "align": "feet"
  },
  "king_crouch": {
@@ -874,6 +874,18 @@ window.SPRITE_DATA = {
   "pingpong": false,
   "ax": 79,
   "ay": 226,
+  "align": "feet"
+ },
+ "king_crown_back_walk": {
+  "src": "../assets/sprites/king_crown_back_walk.png",
+  "frames": 12,
+  "w": 150,
+  "h": 255,
+  "ms": 97,
+  "loop": true,
+  "pingpong": false,
+  "ax": 94,
+  "ay": 244,
   "align": "feet"
  },
  "king_crown_idle": {
@@ -898,6 +910,18 @@ window.SPRITE_DATA = {
   "pingpong": false,
   "ax": 110,
   "ay": 240,
+  "align": "feet"
+ },
+ "king_crown_turn_away": {
+  "src": "../assets/sprites/king_crown_turn_away.png",
+  "frames": 11,
+  "w": 164,
+  "h": 255,
+  "ms": 90,
+  "loop": false,
+  "pingpong": false,
+  "ax": 104,
+  "ay": 244,
   "align": "feet"
  },
  "king_crown_walk": {
@@ -1156,12 +1180,12 @@ window.SPRITE_DATA = {
   "src": "../assets/sprites/king_turn_away.png",
   "frames": 14,
   "w": 182,
-  "h": 251,
+  "h": 248,
   "ms": 90,
   "loop": false,
   "pingpong": false,
   "ax": 116,
-  "ay": 241,
+  "ay": 238,
   "align": "feet"
  },
  "king_walk": {
