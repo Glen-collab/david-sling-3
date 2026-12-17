@@ -7,7 +7,7 @@
 //     him, or Player 2). When his horn sounds, run and help. When yours is too strong, call him (X).
 //   The Syrians break first; the Ammonites see it, and run into the city (10:13-14).
 // ART (Glen's own, 12-17): the Syrians, the Ammonites and their captain; still borrowed from Part Two,
-// Saul's soldiers = Israel, the fortress wall = the city.
+// the people of Jerusalem and the road's brush.
 // WORDS: the Scripture is the World English Bible ("the LORD" for Yahweh), read 2026-12-16. Every other line is a draft.
 
 // this battle's own Easy, Medium and Hard. hit: health a spear takes; press: x how hard the enemy leans on both lines;
@@ -242,7 +242,7 @@ function tfPart(i) {   // a part of the battle begins (or begins again)
 }
 const keyWord = s => s.replace("{x}", SETTINGS.controller === "keyboard" ? "V" : "X");
 function tfPartWon() {
-  const P = TF.PARTS[tf.part]; regionAdd("taken", P.id);
+  const P = TF.PARTS[tf.part]; regionAdd("taken", P.id); tf.cheerT = 2;
   if (P.last) { tfBreak(); return; }
   if (typeof chime === "function") chime(5);
   if (P.id === "tf_p3") { tfShield(); return; }
@@ -361,9 +361,11 @@ const tfAt = (o, f) => Math.abs(o.x - tfLineX(f)) < TF.HEART_R;
 
 // ---- Israel's men: they keep to the line ----
 function tfMen(dt) {
+  tf.cheerT = Math.max(0, (tf.cheerT || 0) - dt);
   for (const m of tf.men) {
     m.t += dt; const want = tfLineX(m.f) - tfSide(m.f) * (40 + m.i * 52), dx = want - m.x, v = Math.sign(dx) * Math.min(190, Math.abs(dx) * 3);
-    m.v = Math.abs(dx) > 6 ? v : 0; m.x += m.v * dt; m.dir = Math.abs(m.v) > 60 ? Math.sign(m.v) : tfSide(m.f);
+    m.v = Math.abs(dx) > 6 && !(tf.cheerT > 0) ? v : 0;   // (cheering: they stay where they stood)
+    m.x += m.v * dt; m.dir = Math.abs(m.v) > 60 ? Math.sign(m.v) : tfSide(m.f);
   }
 }
 // ---- Joab, when the game plays him ----
@@ -552,8 +554,8 @@ function tfDraw(camX) {
     drawSprite(p.spr, frameOf(p.spr, p.t), x, p.y, p.dir, p.k);
   }
   if (r.id === "field") {
-    for (const m of tf.men) { const x = m.x - camX; if (tfOff(x)) continue; const s = Math.abs(m.v) > 20 ? "saul_soldier_walk" : "saul_soldier_alert", near = tf.on && m.i < 2;
-      drawSprite(s, s === "saul_soldier_walk" ? frameOf(s, m.t) : near ? 6 + Math.floor(m.t * 6) % 4 : 0, x, FOOT - 2, m.dir); }
+    for (const m of tf.men) { const x = m.x - camX; if (tfOff(x)) continue; const v = Math.abs(m.v), s = v > 120 ? "israel_run" : v > 20 ? "israel_walk" : tf.cheerT > 0 ? "israel_cheer" : tf.on && m.i < 2 ? "israel_jab" : "israel_idle";   // (Glen's, 12-17: the front two jab; all cheer when a part is won)
+      drawSprite(s, frameOf(s, m.t), x, FOOT - 2, m.dir); }
   }
   for (const e of tf.foes) if (e.room === r.id) tfDrawFoe(e, camX);
   if (r.id === "field") tfDrawJoab(camX);

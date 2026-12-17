@@ -732,6 +732,66 @@ window.SPRITE_DATA = {
   "ay": 167,
   "align": "feet"
  },
+ "israel_cheer": {
+  "src": "../assets/sprites/israel_cheer.png",
+  "frames": 18,
+  "w": 206,
+  "h": 331,
+  "ms": 70,
+  "loop": true,
+  "pingpong": false,
+  "ax": 91,
+  "ay": 324,
+  "align": "feet"
+ },
+ "israel_idle": {
+  "src": "../assets/sprites/israel_idle.png",
+  "frames": 12,
+  "w": 113,
+  "h": 295,
+  "ms": 140,
+  "loop": true,
+  "pingpong": false,
+  "ax": 52,
+  "ay": 287,
+  "align": "feet"
+ },
+ "israel_jab": {
+  "src": "../assets/sprites/israel_jab.png",
+  "frames": 8,
+  "w": 436,
+  "h": 243,
+  "ms": 80,
+  "loop": true,
+  "pingpong": false,
+  "ax": 152,
+  "ay": 236,
+  "align": "feet"
+ },
+ "israel_run": {
+  "src": "../assets/sprites/israel_run.png",
+  "frames": 14,
+  "w": 287,
+  "h": 260,
+  "ms": 46,
+  "loop": true,
+  "pingpong": false,
+  "ax": 145,
+  "ay": 253,
+  "align": "feet"
+ },
+ "israel_walk": {
+  "src": "../assets/sprites/israel_walk.png",
+  "frames": 12,
+  "w": 169,
+  "h": 296,
+  "ms": 100,
+  "loop": true,
+  "pingpong": false,
+  "ax": 88,
+  "ay": 289,
+  "align": "feet"
+ },
  "joab_flip": {
   "src": "../assets/sprites/joab_flip.png",
   "frames": 14,

@@ -18,6 +18,7 @@ hurt, Benaiah's flip, jump, hurt and staff.
 
 ## 2. Enemies
 - [x] Syrian soldier (12-17): stand, walk, run, thrust; he runs away on his run
+- [x] Israel's soldier (12-17): stand, walk, run, jab, cheer
 - [x] Ammonite soldier (12-17): stand, walk, run, thrust; [ ] still to come: getting hit
 - [x] Ammonite captain with a shield (12-17): stand, walk, run, thrust
 

@@ -1,0 +1,27 @@
+{
+  "frames": 14,
+  "frame_w": 287,
+  "frame_h": 260,
+  "ms_per_frame": 46,
+  "loop": true,
+  "align": "feet",
+  "anchor_x": 145,
+  "anchor_y": 253,
+  "source": "israel_a.mp4",
+  "video_frames": [
+    162,
+    164,
+    166,
+    168,
+    170,
+    172,
+    174,
+    176,
+    178,
+    180,
+    182,
+    184,
+    186,
+    188
+  ]
+}
