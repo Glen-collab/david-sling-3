@@ -1475,6 +1475,54 @@ window.SPRITE_DATA = {
   "ax": 59,
   "ay": 256,
   "align": "feet"
+ },
+ "syrian_idle": {
+  "src": "../assets/sprites/syrian_idle.png",
+  "frames": 1,
+  "w": 122,
+  "h": 280,
+  "ms": 100,
+  "loop": true,
+  "pingpong": false,
+  "ax": 59,
+  "ay": 272,
+  "align": "feet"
+ },
+ "syrian_run": {
+  "src": "../assets/sprites/syrian_run.png",
+  "frames": 14,
+  "w": 247,
+  "h": 283,
+  "ms": 46,
+  "loop": true,
+  "pingpong": false,
+  "ax": 133,
+  "ay": 276,
+  "align": "feet"
+ },
+ "syrian_thrust": {
+  "src": "../assets/sprites/syrian_thrust.png",
+  "frames": 10,
+  "w": 476,
+  "h": 271,
+  "ms": 70,
+  "loop": false,
+  "pingpong": false,
+  "ax": 235,
+  "ay": 263,
+  "align": "feet"
+ },
+ "syrian_walk": {
+  "src": "../assets/sprites/syrian_walk.png",
+  "frames": 12,
+  "w": 173,
+  "h": 295,
+  "ms": 110,
+  "loop": true,
+  "pingpong": false,
+  "ax": 92,
+  "ay": 281,
+  "align": "feet"
  }
 };
 window.ITEM_LIST = ["benaiah_staff", "camp_jar_small", "campfire", "cave_rock_tile", "cave_rock_top", "cheese", "clay_lamp", "dates", "david_portrait", "davids_journal", "figs", "grain_sacks", "grain_sacks_breaking", "grain_sacks_broken", "grapes", "olive_golden", "olive_green", "olive_purple", "olives", "pomegranate", "raisins", "roasted_grain", "spear", "stone_remembrance", "storage_jar", "storage_jar_breaking", "storage_jar_broken", "water_pitcher", "water_pitcher_breaking", "water_pitcher_broken"];

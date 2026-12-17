@@ -1,0 +1,27 @@
+{
+  "frames": 14,
+  "frame_w": 247,
+  "frame_h": 283,
+  "ms_per_frame": 46,
+  "loop": true,
+  "align": "feet",
+  "anchor_x": 133,
+  "anchor_y": 276,
+  "source": "syrian.mp4",
+  "video_frames": [
+    163,
+    164,
+    165,
+    166,
+    167,
+    168,
+    169,
+    170,
+    171,
+    172,
+    173,
+    174,
+    175,
+    176
+  ]
+}

@@ -6,7 +6,7 @@
 //     Each front has a line that's pushed back and forth. You hold the gate's side; Joab holds the field's (the game plays
 //     him, or Player 2). When his horn sounds, run and help. When yours is too strong, call him (X).
 //   The Syrians break first; the Ammonites see it, and run into the city (10:13-14).
-// ART IS ALL STAND-IN: Amalekite raiders = Syrians, the Philistine captain = the Ammonites, Gath's elite = their captain,
+// ART (Glen's own, 12-17): the Syrians, the Ammonites and their captain; still borrowed from Part Two,
 // Saul's soldiers = Israel, the fortress wall = the city.
 // WORDS: the Scripture is the World English Bible ("the LORD" for Yahweh), read 2026-12-16. Every other line is a draft.
 
@@ -50,7 +50,7 @@ const TF = {
 const TF_HERO = (h => ["benaiah", "king"].includes(h) ? h : "abishai")(new URLSearchParams(location.search).get("hero"));   // (testing: ?hero=benaiah or ?hero=king tries him here before his own world's built; the words stay Abishai's)
 // each side's sheets. wind / thrust: [sheet, first frame, last frame]
 const TF_ART = {
-  sy: { idle: "raider_idle", walk: "raider_walk", run: "raider_run", wind: ["raider_attack", 5, 6], thrust: ["raider_attack", 0, 3], hit: "raider_hit", flee: "raider_flee", k: 1 },
+  sy: { idle: "syrian_idle", walk: "syrian_walk", run: "syrian_run", wind: ["syrian_thrust", 0, 2], thrust: ["syrian_thrust", 3, 9], hit: null, flee: "syrian_run", k: 1 },   // (Glen's, 12-17)
   am: { idle: "ammonite_idle", walk: "ammonite_walk", run: "ammonite_run", wind: ["ammonite_thrust", 0, 2], thrust: ["ammonite_thrust", 3, 9], hit: null, flee: "ammonite_run", k: 1 },   // (Glen's, 12-17)
   amcap: { idle: "amcaptain_idle", walk: "amcaptain_walk", run: "amcaptain_run", wind: ["amcaptain_thrust", 0, 2], thrust: ["amcaptain_thrust", 3, 9], hit: null, flee: "amcaptain_run", k: 1.12 },   // (Glen's, 12-17)
 };

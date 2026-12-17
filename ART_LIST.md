@@ -17,7 +17,7 @@ hurt, Benaiah's flip, jump, hurt and staff.
 - [ ] The ground and rock ledges
 
 ## 2. Enemies
-- [ ] Syrian soldier (now the raider): stand, walk, run, spear thrust, hit, run away
+- [x] Syrian soldier (12-17): stand, walk, run, thrust; he runs away on his run
 - [x] Ammonite soldier (12-17): stand, walk, run, thrust; [ ] still to come: getting hit
 - [x] Ammonite captain with a shield (12-17): stand, walk, run, thrust
 
