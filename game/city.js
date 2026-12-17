@@ -41,7 +41,11 @@ const JERUSALEM3 = {
   build: R => cityBuild(R), update: dt => { city.arrive = Math.max(0, city.arrive - dt); },
   afterMid: (r, camX) => cityRow(r, camX), afterFar: () => {},
   drawBack: camX => cityBack(camX), draw: camX => cityPeople(camX), drawFront: () => {},
-  mapGoal: () => cityGoal(), mini: (g, r, k, across) => cityMini(g, r, across), mapFace: (x, y, s) => { if (LAND_FACE.complete && LAND_FACE.naturalWidth) ctx.drawImage(LAND_FACE, x, y, s, s); },
+  area: { src: "../maps/area_city.jpg", R: 165, rooms: {   // (a blown-up piece of the land map, till Glen paints the city's own)
+    market: { trail: [[205, 372], [335, 325], [395, 275], [560, 243], [700, 275], [830, 300], [925, 395]], label: [640, 205] },
+    wall: { trail: [[215, 428], [345, 490], [480, 502], [650, 502], [800, 498], [920, 455], [1040, 375]], label: [600, 590] } },
+    ways: { "market>wall": [[365, 400], [790, 400]] } },
+  mapDone: () => lmapPeople().every(lmapMet), mapGoal: () => cityGoal(), mini: (g, r, k, across) => cityMini(g, r, across), mapFace: (x, y, s) => { if (LAND_FACE.complete && LAND_FACE.naturalWidth) ctx.drawImage(LAND_FACE, x, y, s, s); },
   drawDavid: (d, x, y) => cityDavid(d, x, y), lens: camX => cityLens(camX),
 };
 

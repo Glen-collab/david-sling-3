@@ -849,6 +849,7 @@ function regionInit() {
   region.inited = true;
   sxPlace();   // (secrets.js: food, arrows, loose stones, Goliath's sword's, from its table)
   roomImg(MAP_SHEET.img); kitImg("olive_press");   // (the save point's picture: ready before the first one comes on screen)
+  if (REGION.area) for (const n of [REGION.area.src, LMAP.SHEET, LMAP.LINES]) roomImg(n);   // (the map's pictures, ready before he opens it)
   for (const r of REGION.rooms) { for (const k of ["strip", "floor", "art", "block", "far", "mid", "near"]) roomImg(r[k]); (r.tower || []).forEach(roomImg); if (r.tower) { Object.values(TOWER.END).forEach(e => roomImg(e.img)); TOWER_TOP.pieces.forEach(p => roomImg(p.img)); } if (r.tallWall) Object.values(r.tallWall).forEach(roomImg); if (r.tower || r.tallWall) { roomImg("gibeah/sky_clouds"); roomImg("gibeah/sky_strip.jpg"); } }
      // (the tower's kit, ready before he climbs)   // load them all now (no old backdrop flashing first)
   // (Part Three: kit pictures load when a room first asks for one)
@@ -2471,7 +2472,8 @@ function regionMapFrame(dt) {   // true while the map (or the card, or the Journ
     else if (back) { bookClose(); return true; }
   }
   region.mapT += dt;
-  if (region.page === 1) drawCardSpread(); else drawLevelMap();   // (Part Three's own: levelmap.js)
+  if (region.page === 0 && REGION.area && (pressed("up") || pressed("down"))) { lmap.streets = !lmap.streets; if (typeof sfxPageTurn === "function") sfxPageTurn(); }
+  if (region.page === 1) drawCardSpread(); else if (REGION.area && !lmap.streets) drawAreaMap(dt); else drawLevelMap();   // (Part Three's own: levelmap.js)
   return true;
 }
 

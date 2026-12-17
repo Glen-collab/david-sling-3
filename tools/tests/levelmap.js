@@ -3,7 +3,7 @@
 localStorage.clear(); sessionStorage.clear();
 const say = m => TEST_ERRORS.push("INFO " + m), city_ = STAGE3.key === "city";
 const step = (ks, n = 1) => { for (const k in keys) keys[k] = false; for (const k of ks) keys[k] = true; for (let i = 0; i < n; i++) frame(last + 16.7); };
-const map = on => { step(["KeyC"], 2); step([], 40); say("map open: " + region.mapOpen + "; walked " + lmapShare() + "%; goal: " + (REGION.mapGoal() || {}).text); };
+const map = on => { step(["KeyC"], 2); step([], 8); for (const r of REGION.rooms) for (let i = 0; i < lmapChunks(r); i++) if (lmapSeen(r, i)) areaS.a[r.id + i] = 1; step([], 4); if (REGION.mapDone()) areaS.all = 1; step([], 2); say("map open: " + region.mapOpen + "; walked " + lmapShare() + "%; goal: " + (REGION.mapGoal() || {}).text); };
 const go = (id, k) => { regionGo((roomById(id).c0 + k) * T, 1); step([], 70); };
 const shut = () => { step(["KeyC"], 2); step([], 20); say("shut: " + !region.mapOpen); };
 const C = [{ keys: [], n: 60 }];
