@@ -9,7 +9,7 @@
 const CITY = {
   HY: 180,              // px above the ground line: the eye's height, where the alleys' walls run to
   F: 560,               // the lens: smaller, and the alleys run back faster
-  WALL_H: 330,          // the alley walls' height, px
+  THICK: 38, BACK: 250,   // an alley wall's end: how far it stands out, and how far it runs back behind the house, px
   DEEP: 900,            // how far back an alley goes, px
   SLICES: 40,
   WALK_T: 2.1, WALK_Z: 620,   // s he takes walking off down it, and how far down he gets before the dark
@@ -20,6 +20,10 @@ const CITY = {
   WALL_P: 0.8,          // the great wall's speed, behind the upper street
 };
 const CITY_HOUSE = [{ w: 317, h: 228 }, { w: 394, h: 275 }, { w: 255, h: 466 }, { w: 428, h: 362 }, { w: 272, h: 486 }];   // (Glen's five, 12-17: tools/cut_houses.py)
+// Each side of an alley: the corner house's own side (Glen's side views), running back as deep as the house is, as high as its
+//  front; then one of his four walls, a thick block standing THICK px out into the alley, so its end shows like a pillar (Glen, 12-17)
+const CITY_SIDE = { 1: { len: 192, h: 226 }, 2: { len: 295, h: 272 }, 3: { len: 200, h: 463 }, 4: { len: 402, h: 250 }, 5: { len: 172, h: 287 } };
+const CITY_WALLS = { 1: { w: 764, h: 296 }, 2: { w: 768, h: 240 }, 3: { w: 766, h: 276 }, 4: { w: 772, h: 300 } };
 const city = { people: [], houses: [], alleys: [], things: [], arrive: 0, drawn: 0 };
 const cityAt = (id, k) => (roomById(id).c0 + k) * T;
 
@@ -39,17 +43,19 @@ const JERUSALEM3 = {
 };
 
 function cityBuild(R) {
+  for (const n of ["great_wall.png", "alley_1", "alley_2", "alley_3", "alley_4", "side_1", "side_2", "side_3", "side_4", "side_5"]) roomImg("jerusalem3/" + n);   // (all loaded before he gets to them)
+  for (let i = 1; i < 6; i++) { kitImg("house_" + i); kitImg("house_far_" + i); }
   city.people.length = city.houses.length = city.alleys.length = city.things.length = 0;
   // house: which of Glen's five, its left edge in columns; alley: from column a to b
   const row = (room, list) => { const c = R(room); ground(c, c + 111); for (const [n, k] of list) city.houses.push({ room, n: "house_" + n, ...CITY_HOUSE[n - 1], x: (c + k) * T }); return c; };
-  const alley = (room, a, b, to, at, say) => { const c = roomById(room).c0; city.alleys.push({ room, x0: (c + a) * T, x1: (c + b) * T }); rPath(room, c + (a + b) / 2 - 0.5, to, at, say, "none"); region.paths[region.paths.length - 1].walk = CITY.WALK_T; };
+  const alley = (room, a, b, to, at, say, L, Rt) => { const c = roomById(room).c0; city.alleys.push({ room, x0: (c + a) * T, x1: (c + b) * T, L, R: Rt }); rPath(room, c + (a + b) / 2 - 0.5, to, at, say, "none"); region.paths[region.paths.length - 1].walk = CITY.WALK_T; };
   const put = (room, n, k, s = 1) => city.things.push({ room, n, x: cityAt(room, k), s });
   let c = row("market", [[5, 0.2], [4, 8], [2, 20.1], [1, 37.1], [3, 45.9], [4, 53], [5, 64.9], [2, 72.5], [3, 89.5], [1, 96.6], [5, 105.4]]);
-  alley("market", 31, 37.1, "wall", 34, "Up: turn down the alley.");
-  alley("market", 83.2, 89.5, "wall", 86, null);
+  alley("market", 31, 37.1, "wall", 34, "Up: turn down the alley.", [2, 3], [1, 1]);   // (its sides: [the corner house, the wall after it])
+  alley("market", 83.4, 89.5, "wall", 86, null, [2, 4], [3, 2]);
   put("market", "w3_stall", 16.6); put("market", "w3_baskets", 8.2, 0.7); put("market", "w3_cart", 41.6); put("market", "w3_jar", 53.6, 0.58); put("market", "w3_stall", 60.9, 1); put("market", "w3_hide_rug", 79.4); put("market", "w3_jar", 102, 0.58); put("market", "w3_jar", 103.8, 0.5);
   c = row("wall", [[5, 0.5], [4, 20], [3, 38.2], [2, 55], [1, 74], [5, 90.6]]);
-  alley("wall", 31.9, 38.3, "market", 34, null); alley("wall", 82.8, 90.7, "market", 86, null);
+  alley("wall", 31.9, 38.3, "market", 34, null, [4, 2], [3, 1]); alley("wall", 82.8, 90.7, "market", 86, null, [1, 3], [5, 4]);
   put("wall", "w3_clothline", 12.5); put("wall", "w3_crates", 29.5); put("wall", "w3_jar", 50, 0.58); put("wall", "w3_clothline", 67); put("wall", "w3_cart", 101);
   for (const [room, n, k, par, y] of [["market", "tfg_cloth", 28, 1.3, -130], ["market", "tfg_palm", 57, 1.3, -40], ["market", "tfg_jar", 80, 1.35, FOOT - 12], ["wall", "tfg_palm", 24, 1.3, -40], ["wall", "tfg_cloth", 62, 1.3, -130]]) rDeco(room, n, roomById(room).c0 + k, true, par, y);
   // the people
@@ -77,10 +83,22 @@ function cityRow(r, camX) {   // the next street's roofs, over the near ones; or
   for (let i = 0; x < W; i++) { const n = L[i % L.length], s = CITY_HOUSE[n - 1], w = s.w * R_.K, h = s.h * R_.K, im = kitImg("house_far_" + n);
     if (im && x + w > 0) ctx.drawImage(im, Math.round(x), Math.round(FOOT - R_.UP - h), w, h); x += w + gap; }
 }
+// a flat picture running straight back from z0 to z1 along the line x = X, h px high; dir 1: an alley's left side, -1: its right
+function cityFace(im, X, z0, z1, h, dir, dark, camX) {
+  const xn = cityPX(X, z0, camX), xf = cityPX(X, z1, camX); if (!im || (xf - xn) * dir <= 0.5) return;   // (only a side the camera can see)
+  const s0 = cityS(z0), s1 = cityS(z1), n = Math.max(6, Math.min(150, Math.ceil(Math.abs(xf - xn) / 2))), iw = im.naturalWidth, ih = im.naturalHeight, x0 = Math.min(xn, xf), y0 = Math.min(cityPY(h, z0), cityPY(h, z1));
+  ctx.save(); ctx.beginPath(); ctx.moveTo(xn, cityPY(h, z0)); ctx.lineTo(xf, cityPY(h, z1)); ctx.lineTo(xf, cityPY(0, z1)); ctx.lineTo(xn, cityPY(0, z0)); ctx.closePath(); ctx.clip();   // (straight edges)
+  for (let i = 0; i < n; i++) {   // (strips of one width on the screen)
+    const za = CITY.F / (s0 + (s1 - s0) * i / n) - CITY.F, zb = CITY.F / (s0 + (s1 - s0) * (i + 1) / n) - CITY.F, ua = (za - z0) / (z1 - z0) * iw, ub = (zb - z0) / (z1 - z0) * iw, xa = xn + (xf - xn) * i / n, xb = xn + (xf - xn) * (i + 1) / n, zm = (za + zb) / 2, y = cityPY(h, zm);
+    ctx.drawImage(im, dir > 0 ? ua : iw - ub, 0, Math.max(0.5, ub - ua), ih, Math.min(xa, xb), y, Math.abs(xb - xa) + 0.7, cityPY(0, zm) - y + 0.5);
+  }
+  const g = ctx.createLinearGradient(xn, 0, xf, 0), d = z => `rgba(64,34,26,${dark + 0.2 * (1 - z / CITY.DEEP)})`; g.addColorStop(0, d(z0)); g.addColorStop(1, d(z1)); ctx.fillStyle = g; ctx.fillRect(x0, y0, Math.abs(xf - xn), H);
+  ctx.restore();
+}
 function cityAlley(a, camX) {
-  const x0 = a.x0 - camX, x1 = a.x1 - camX; if (x1 < 0 || x0 > W) return;
-  const tex = roomImg("jerusalem3/alley_wall.png"), fl = roomImg("gibeah/wall2_floor"), N = CITY.SLICES, hy = cityHY();
-  ctx.save();   // (nothing here is trimmed at the sides: the houses stand in front of it, and over a low roof you see what's behind)
+  const x0 = a.x0 - camX, x1 = a.x1 - camX; if (x1 < -260 || x0 > W + 260) return;
+  const fl = roomImg("gibeah/wall2_floor"), N = CITY.SLICES, hy = cityHY();
+  ctx.save(); ctx.beginPath(); ctx.rect(x0 - CITY_HOUSE[a.L[0] - 1].w + 3, -300, x1 - x0 + CITY_HOUSE[a.L[0] - 1].w + CITY_HOUSE[a.R[0] - 1].w - 6, H + 600); ctx.clip();   // (no wider than its two corner houses: past them it would show through the open street)
   // what's at the far end: the other street, small and bright
   const e = CITY.DEEP, s = cityS(e + 120), im = kitImg("house_4"), hw = 428 * s, hh = 362 * s, mx = cityPX((a.x0 + a.x1) / 2, e + 120, camX);
   const past = a.room === "wall" ? 8 : 240;   // (how far past its sides the far end may show, over a low roof: not out on the great wall)
@@ -90,18 +108,24 @@ function cityAlley(a, camX) {
   if (fl) for (let i = N - 1; i >= 0; i--) { const z0 = CITY.DEEP * (i / N) ** 1.6, z1 = CITY.DEEP * ((i + 1) / N) ** 1.6, y0 = cityPY(0, z0), y1 = cityPY(0, z1), l = cityPX(a.x0, z0, camX), r = cityPX(a.x1, z0, camX), v = z0 * 0.5 % 96;
     ctx.drawImage(fl, 60, 12 + v, 460, Math.max(2, Math.min(108 - v, (z1 - z0) * 0.5)), l, y1 - 0.5, r - l, y0 - y1 + 1.5); ctx.fillStyle = `rgba(54,32,10,${0.34 - 0.16 * i / N})`; ctx.fillRect(l, y1 - 0.5, r - l, y0 - y1 + 1.5); }
   ctx.restore();
-  // its two walls (only a side the camera can see), far end first
-  for (const [X, dir, dark] of [[a.x0, 1, 0.16], [a.x1, -1, 0.36]]) {
-    if (!tex || (cityPX(X, CITY.DEEP, camX) - cityPX(X, 0, camX)) * dir <= 0) continue;
-    const xf = cityPX(X, CITY.DEEP, camX), xn = cityPX(X, 0, camX); ctx.save(); ctx.beginPath(); ctx.moveTo(xn, cityPY(CITY.WALL_H, 0)); ctx.lineTo(xf, cityPY(CITY.WALL_H, CITY.DEEP)); ctx.lineTo(xf, cityPY(0, CITY.DEEP)); ctx.lineTo(xn, cityPY(0, 0)); ctx.closePath(); ctx.clip();   // (straight edges)
-    for (let i = N - 1; i >= 0; i--) { const z0 = CITY.DEEP * (i / N) ** 1.6, z1 = CITY.DEEP * ((i + 1) / N) ** 1.6, xa = cityPX(X, z0, camX), xb = cityPX(X, z1, camX), l = Math.min(xa, xb), w = Math.abs(xb - xa) + 1, zm = z0, y = cityPY(CITY.WALL_H, zm), h = cityPY(0, zm) - y + 1;
-      ctx.drawImage(tex, 70 + z0 * 0.8, 175, Math.max(1, (z1 - z0) * 0.8), 420, l, y, w, h); ctx.fillStyle = `rgba(64,34,26,${dark + 0.2 * (1 - i / N)})`; ctx.fillRect(l, y, w, h); if (i > N * 0.5) cityHaze(l, y, w, h, 0.22 * (i / N - 0.5)); }
-    ctx.restore();
+  // its two sides, the far block first, then the corner house
+  for (const [X, dir, [hs, wl], dark] of [[a.x0, 1, a.L, 0.1], [a.x1, -1, a.R, 0.3]]) {
+    const A = CITY_SIDE[hs], B = CITY_WALLS[wl], im_ = roomImg("jerusalem3/alley_" + wl), z = A.len, X_ = X + dir * CITY.THICK, sc = cityS(z);
+    cityFace(im_, X_, z, CITY.DEEP, B.h, dir, dark, camX);
+    if (im_) {   // the block's end, square to us: its own stone, from the corner with nothing on it
+      const l = cityPX(X - dir * CITY.BACK, z, camX), q = cityPX(X_, z, camX), x = Math.min(l, q), w = Math.abs(q - l), y = cityPY(B.h, z), h = cityPY(0, z) - y, k = im_.naturalHeight / h, sw = Math.min(im_.naturalWidth * 0.28, CITY.THICK * sc * k * 1.2), tw = sw / k;
+      for (let t = 0; t < w; t += tw) { const d = Math.min(tw, w - t), o = dir > 0 ? q - t - d : q + t; ctx.drawImage(im_, 6, 0, sw * d / tw, im_.naturalHeight, o, y, d + 0.6, h); }
+      ctx.fillStyle = `rgba(64,34,26,${dir > 0 ? 0.2 : 0.12})`; ctx.fillRect(x, y, w, h);
+      const e = cityPX(X_, z, camX); ctx.fillStyle = "rgba(255,226,170,0.35)"; ctx.fillRect(e - (dir > 0 ? 2 : 0), y, 2, h);   // (light on its corner)
+      const g0 = cityPX(X, z, camX), g = ctx.createLinearGradient(g0, 0, g0 + dir * 16, 0); g.addColorStop(0, "rgba(40,18,10,0.45)"); g.addColorStop(1, "rgba(40,18,10,0)"); ctx.fillStyle = g; ctx.fillRect(Math.min(g0, g0 + dir * 16), y, 16, h);   // (and dark where it meets the house)
+    }
+    cityFace(roomImg("jerusalem3/side_" + hs), X, 0, A.len, A.h, dir, dark + 0.05, camX);
   }
   // things along it: jars, baskets, washing on a line from wall to wall
-  for (const [n, z, u, k, up] of [["w3_jar", 560, 0.2, 0.55, 0], ["w3_baskets", 380, 0.86, 0.65, 0], ["w3_jar", 170, 0.12, 0.6, 0]]) { const K = KIT[n], q = kitImg(n), sc = cityS(z) * k; if (q) ctx.drawImage(q, cityPX(a.x0 + (a.x1 - a.x0) * u, z, camX) - K.w * sc / 2, cityPY(up, z) - K.h * sc, K.w * sc, K.h * sc); }
-  for (const [z, up, cols] of [[620, 270, ["#b5483a", "#e8d9b8", "#3f6a94"]], [260, 300, ["#e8d9b8", "#7a4a8c", "#c98b3a"]]]) {
-    const l = cityPX(a.x0, z, camX), r = cityPX(a.x1, z, camX), y = cityPY(up, z), sc = cityS(z), now = last / 1000; ctx.strokeStyle = "#4a3020"; ctx.lineWidth = Math.max(1, 2.5 * sc); ctx.beginPath(); ctx.moveTo(l, y); ctx.quadraticCurveTo((l + r) / 2, y + 26 * sc, r, y); ctx.stroke();
+  for (const [n, z, u, k, up] of [["w3_jar", 600, 0.34, 0.55, 0], ["w3_baskets", 470, 0.68, 0.65, 0], ["w3_jar", 120, 0.17, 0.6, 0]]) { const K = KIT[n], q = kitImg(n), sc = cityS(z) * k; if (!q) continue; const jx = cityPX(a.x0 + (a.x1 - a.x0) * u, z, camX); ctx.fillStyle = "rgba(30,14,6,0.4)"; ctx.beginPath(); ctx.ellipse(jx, cityPY(0, z) - 2 * sc, K.w * sc * 0.5, 8 * sc, 0, 0, 7); ctx.fill(); ctx.drawImage(q, jx - K.w * sc / 2, cityPY(up, z) - K.h * sc, K.w * sc, K.h * sc); }
+  const top = Math.min(CITY_WALLS[a.L[1]].h, CITY_WALLS[a.R[1]].h) - 14;
+  for (const [z, up, cols] of [[720, top - 8, ["#b5483a", "#e8d9b8", "#3f6a94"]], [450, top, ["#e8d9b8", "#7a4a8c", "#c98b3a"]]]) {
+    const l = cityPX(a.x0 + CITY.THICK, z, camX), r = cityPX(a.x1 - CITY.THICK, z, camX), y = cityPY(up, z), sc = cityS(z), now = last / 1000; ctx.strokeStyle = "#4a3020"; ctx.lineWidth = Math.max(1, 2.5 * sc); ctx.beginPath(); ctx.moveTo(l, y); ctx.quadraticCurveTo((l + r) / 2, y + 26 * sc, r, y); ctx.stroke();
     cols.forEach((cl, i) => { const u = 0.2 + i * 0.27, cx = l + (r - l) * u, cy = y + 52 * sc * u * (1 - u), w = 44 * sc, h = (54 + i * 9) * sc, sw = Math.sin(now * 1.3 + i + z) * 4 * sc;
       ctx.fillStyle = cl; ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(cx + w, cy + 2 * sc); ctx.lineTo(cx + w + sw, cy + h); ctx.lineTo(cx + sw, cy + h + 3 * sc); ctx.closePath(); ctx.fill(); ctx.fillStyle = "rgba(30,14,24,0.18)"; ctx.fillRect(cx + w * 0.6, cy + 2, w * 0.12, h * 0.9); });
   }

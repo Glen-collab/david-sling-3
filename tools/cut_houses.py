@@ -26,5 +26,5 @@ for j, (_, i) in enumerate(boxes):
 # the old gray wall picture, warmed to the houses' stone: the alleys' walls, and (less) the great wall, till Glen has a new one
 R = os.path.dirname(os.path.dirname(OUT)); w = np.asarray(Image.open(os.path.join(R, "w8/jerusalem/jvalley/tileable_wall.png")).convert("RGBA")).astype(float); wa = w[..., 3:]; w = w[..., :3]   # (the sky shows over its battlements)
 h = np.asarray(Image.open(os.path.join(OUT, "house_4.png"))).astype(float); h = h[h[..., 3] > 250][:, :3]; h = np.percentile(h, 62, axis=0)
-for name, q in (("alley_wall", 0.8), ("great_wall", 0.45)):
+for name, q in (("great_wall", 0.45),):
     t = h / w[wa[..., 0] > 250].mean(0); Image.fromarray(np.dstack([w * (1 - q) + w * t * q, wa]).clip(0, 255).astype(np.uint8)).save(os.path.join(R, "jerusalem3", name + ".png"), optimize=True)
