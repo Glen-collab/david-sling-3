@@ -5,5 +5,7 @@
 const STAGES3 = [
   { hash: "9-21", key: "twofronts", name: "Two Fronts", region: TWOFRONTS, info: { p2: ["joab"] },
     place: { id: "twofronts", name: "Two Fronts", world: "2 Samuel 10", x: 1052, y: 214, stage: "9-21", done: ["tf_end"], after: null } },
+  // a test (Glen 12-16): the king's city between the missions, two streets and their alleys. No spot on the land map yet
+  { hash: "9-22", key: "city", name: "Jerusalem", region: JERUSALEM3, info: { p2: [] } },
 ];
 const STAGE3 = STAGES3.find(s => location.hash === "#" + s.hash) || null;

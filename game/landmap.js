@@ -4,7 +4,7 @@
 // LAND_PLACES: each region's spot on the 1280x720 map (draft, for Glen to move), its world, and the stage that plays it
 // (null: not built yet). after: the region whose gate opens it. Placing is a draft: Glen picks which painted town is which.
 const LAND_IMG = "../assets/maps/land_map.jpg";
-const LAND_PLACES = STAGES3.map(s => s.place);   // (Part Three: stages.js)
+const LAND_PLACES = STAGES3.map(s => s.place).filter(Boolean);   // (Part Three: stages.js)
 // (testing: "?landall" shows every place and road, numbered in story order, to see the whole land at once)
 const LAND_ALL = new URLSearchParams(location.search).has("landall");
 const LAND_TUNE = { RING: 26, REVEAL: 2.2, GOLD: "#ffd76a", INK: "#3b2a18" };

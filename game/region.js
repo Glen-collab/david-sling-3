@@ -933,7 +933,7 @@ function updateRegion(dt) {
   if (low && r.right && d.x > right - RTUNE.EDGE - BODY_W / 2 && held("right")) { const n = roomById(r.right); regionGo((n.c0 + (n.inL || 2)) * T, 1); return; }   // (inL: a room whose left end isn't floor: the watercourse's pillar)
   // (Glen 11-17) a path into the picture: Up, he turns his back and walks off along it
   if (region.pathWalk) { const w = region.pathWalk; w.t += dt;
-    if (!w.gone && w.t >= PATH.TURN + PATH.WALK) { w.gone = true; const n = roomById(w.p.to); regionGo((n.c0 + w.p.at) * T, 1, () => { region.pathWalk = null; }); }
+    if (!w.gone && w.t >= PATH.TURN + (w.p.walk || PATH.WALK)) { w.gone = true; const n = roomById(w.p.to); regionGo((n.c0 + w.p.at) * T, 1, () => { region.pathWalk = null; }); }
     return; }
   if (pressed("up") && d.onGround && !region.script.length && !(dialog.t > 0)) {
     const p = pathNear(r); if (p) { region.pathWalk = { p, t: 0, x: d.x }; d.vx = 0; d.charging = false; return; } }

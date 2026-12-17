@@ -93,6 +93,9 @@ P2_CHARS.king = {
   prayA: "king_pray",
   act: { sheet: "king_slash", seq: [1, 3, 4, 5, 6, 7, 8], time: 0.36, from: 0.4, to: 0.85, kind: "melee", reach: [36, 108], y: [-96, -70] },
 };
+// the king in his own city, crowned (city.js)
+P2_CHARS.king_crowned = { name: "David", w: 34, h: 110, lowH: 72, walk: 265, run: 420, jump: 800, crawl: 0, calm: true,
+  idle: "king_crown_idle", walkA: "king_crown_walk", runA: "king_crown_run", airFrame: ["king_crown_run", 6] };   // (calm: hero.js, nothing drawn; a stride of his run for a jump: there's no crowned one)
 // o (Player 2, or the Joab the game plays) draws his sword when there's a fight, and puts it away a moment after
 function swordOut(o, fight, dt) {
   const K = P2_CHARS.joab.sword; o.calm = fight ? 0 : (o.calm || 0) + dt;

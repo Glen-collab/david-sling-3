@@ -1,0 +1,23 @@
+{
+  "frames": 10,
+  "frame_w": 75,
+  "frame_h": 244,
+  "ms_per_frame": 110,
+  "loop": true,
+  "align": "feet",
+  "anchor_x": 37,
+  "anchor_y": 243,
+  "source": "elder_rust.mp4",
+  "video_frames": [
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16
+  ]
+}

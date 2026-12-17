@@ -5101,6 +5101,7 @@ let camX = 0, camY = 0, last = performance.now();   // (camY: 0 except up in a t
 function drawWorldView(now, shake = 0) {   // (Part Three) the world as the camera (camX, camY) sees it, taken out of frame() so it can be drawn twice
   ctx.save(); if (shake > 0.3) ctx.translate((Math.random() - 0.5) * shake, (Math.random() - 0.5) * shake);
   if (camY) ctx.translate(0, -Math.round(camY));   // up in a tall room: the world moves down
+  if (typeof REGION_ON !== "undefined" && REGION_ON && REGION.lens) REGION.lens(camX);   // (city.js: leaning in down an alley)
 
   if (cave.room) drawCaveBackdrop(camX); else if (!drawRegionBackdrop(camX)) drawBackground(camX);   // (a region: this room's own backdrop, region.js)
   drawLionRidge(camX);

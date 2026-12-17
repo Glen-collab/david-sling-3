@@ -420,6 +420,18 @@ window.SPRITE_DATA = {
   "ay": 291,
   "align": "feet"
  },
+ "boy_talk": {
+  "src": "../assets/sprites/boy_talk.png",
+  "frames": 30,
+  "w": 109,
+  "h": 200,
+  "ms": 201,
+  "loop": true,
+  "pingpong": false,
+  "ax": 56,
+  "ay": 197,
+  "align": "feet"
+ },
  "david_crawl": {
   "src": "../assets/sprites/david_crawl.png",
   "frames": 12,
@@ -492,6 +504,42 @@ window.SPRITE_DATA = {
   "ay": 245,
   "align": "feet"
  },
+ "donkey_idle": {
+  "src": "../assets/sprites/donkey_idle.png",
+  "frames": 16,
+  "w": 276,
+  "h": 211,
+  "ms": 378,
+  "loop": true,
+  "pingpong": true,
+  "ax": 201,
+  "ay": 208,
+  "align": "feet"
+ },
+ "elder_blue_idle": {
+  "src": "../assets/sprites/elder_blue_idle.png",
+  "frames": 12,
+  "w": 102,
+  "h": 244,
+  "ms": 174,
+  "loop": true,
+  "pingpong": false,
+  "ax": 52,
+  "ay": 243,
+  "align": "feet"
+ },
+ "elder_rust_idle": {
+  "src": "../assets/sprites/elder_rust_idle.png",
+  "frames": 10,
+  "w": 75,
+  "h": 244,
+  "ms": 110,
+  "loop": true,
+  "pingpong": false,
+  "ax": 37,
+  "ay": 243,
+  "align": "feet"
+ },
  "elder_staff_idle": {
   "src": "../assets/sprites/elder_staff_idle.png",
   "frames": 12,
@@ -562,6 +610,18 @@ window.SPRITE_DATA = {
   "pingpong": false,
   "ax": 181,
   "ay": 326,
+  "align": "feet"
+ },
+ "girl_talk": {
+  "src": "../assets/sprites/girl_talk.png",
+  "frames": 6,
+  "w": 95,
+  "h": 167,
+  "ms": 260,
+  "loop": true,
+  "pingpong": true,
+  "ax": 36,
+  "ay": 167,
   "align": "feet"
  },
  "joab_flip": {
@@ -790,6 +850,18 @@ window.SPRITE_DATA = {
   "pingpong": false,
   "ax": 80,
   "ay": 264,
+  "align": "feet"
+ },
+ "king_back_walk": {
+  "src": "../assets/sprites/king_back_walk.png",
+  "frames": 12,
+  "w": 155,
+  "h": 251,
+  "ms": 87,
+  "loop": true,
+  "pingpong": false,
+  "ax": 85,
+  "ay": 241,
   "align": "feet"
  },
  "king_crouch": {
@@ -1080,6 +1152,18 @@ window.SPRITE_DATA = {
   "ay": 270,
   "align": "feet"
  },
+ "king_turn_away": {
+  "src": "../assets/sprites/king_turn_away.png",
+  "frames": 14,
+  "w": 182,
+  "h": 251,
+  "ms": 90,
+  "loop": false,
+  "pingpong": false,
+  "ax": 116,
+  "ay": 241,
+  "align": "feet"
+ },
  "king_walk": {
   "src": "../assets/sprites/king_walk.png",
   "frames": 14,
@@ -1114,6 +1198,18 @@ window.SPRITE_DATA = {
   "pingpong": false,
   "ax": 117,
   "ay": 267,
+  "align": "feet"
+ },
+ "maids": {
+  "src": "../assets/sprites/maids.png",
+  "frames": 12,
+  "w": 457,
+  "h": 248,
+  "ms": 111,
+  "loop": true,
+  "pingpong": false,
+  "ax": 239,
+  "ay": 245,
   "align": "feet"
  },
  "phcap_lunge": {

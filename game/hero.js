@@ -78,7 +78,7 @@ function heroStart(d, m, hard) {
   sfx("sling_throw", d.x, hard ? 0.6 : 0.4, hard ? 0.65 : 0.9);
 }
 function heroMoves(d, dt) {   // main.js updateDavid, in place of the sling
-  heroSpeeds(); const C = P2_CHARS[heroWho()], H_ = heroS; H_.t += dt; H_.blockT = Math.max(0, H_.blockT - dt);
+  heroSpeeds(); const C = P2_CHARS[heroWho()], H_ = heroS; H_.t += dt; H_.blockT = Math.max(0, H_.blockT - dt); if (C.calm) return;   // (calm: no weapons, city.js)
   H_.cool -= dt;
   const up = heroShield() && held("y") && !H_.act && !held("b") && d.onGround && d.h !== LOW_H && d.deadT <= 0;   // (B lowers it: he can't thrust from behind it)
   if (up) { H_.upT = H_.up ? H_.upT + dt : 0; if (!H_.up) sfx("sling_throw", d.x, 0.25, 0.7); } H_.up = up;
@@ -140,7 +140,7 @@ function heroDraw(d, x, y) {   // a stage's drawDavid hook
   }
   drawSprite(nm, i, x, y, d.facing); return true;
 }
-const heroHelp = () => [...(heroLeaps() ? ["Z / Space again in the air: a second jump, over a wall or over a man's head"] : []),   // main.js drawHelpText (H)
+const heroHelp = () => P2_CHARS[heroWho()].calm ? ["Arrows: move (hold to run)   Z / Space = A: jump   Up by someone: talk   Up at an alley: turn down it", "M: set up a controller   H: hide this"] : [...(heroLeaps() ? ["Z / Space again in the air: a second jump, over a wall or over a man's head"] : []),   // main.js drawHelpText (H)
   "Arrows: move (hold to run)   Z / Space = A: jump   Down: crouch   Down + A on a ledge: drop down",
   ...(P2_CHARS[heroWho()].throwA ? ["B = R: throw the spear straight ahead. Up held too: high"] : []),
   ...(P2_CHARS[heroWho()].sling ? ["X = B: the sling. Hold it to whirl, then let go: full power. Up: high   V or F = X: the sword   Q = L: the harp"] : [`X = B: ${P2_CHARS[heroWho()].name}'s weapon. Hold it, then let go: a hard thrust that breaks a guard. Down or Up held: low or high`]),

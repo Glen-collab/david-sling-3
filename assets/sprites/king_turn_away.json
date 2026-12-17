@@ -1,0 +1,27 @@
+{
+  "frames": 14,
+  "frame_w": 182,
+  "frame_h": 251,
+  "ms_per_frame": 90,
+  "loop": false,
+  "align": "feet",
+  "anchor_x": 116,
+  "anchor_y": 241,
+  "source": "king_turn_away.mp4",
+  "video_frames": [
+    145,
+    149,
+    153,
+    157,
+    161,
+    165,
+    169,
+    173,
+    177,
+    181,
+    185,
+    189,
+    193,
+    197
+  ]
+}

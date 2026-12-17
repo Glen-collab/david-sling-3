@@ -1,0 +1,25 @@
+{
+  "frames": 12,
+  "frame_w": 102,
+  "frame_h": 244,
+  "ms_per_frame": 174,
+  "loop": true,
+  "align": "feet",
+  "anchor_x": 52,
+  "anchor_y": 243,
+  "source": "elder_bluestaff.mp4",
+  "video_frames": [
+    36,
+    40,
+    44,
+    48,
+    53,
+    57,
+    61,
+    65,
+    69,
+    74,
+    78,
+    82
+  ]
+}

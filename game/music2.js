@@ -15,6 +15,7 @@ const MUSIC2 = {
   INDOORS: { twofronts: ["court"] },
   UNDER: {},
   worlds: {
+    city: { day: "theme_wishes" },
     twofronts: { day: "music_w3_march", rooms: { court: "theme_wishes", road: "music_w3_march", field: "theme_arete" } },   // the king's hall; "Dusty March"; the battle
   },
 };
