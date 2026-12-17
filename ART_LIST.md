@@ -12,8 +12,8 @@ hurt, Benaiah's flip, jump, hurt and staff.
 - [x] The land map (12-17)
 - [ ] Jerusalem: ~~sky and hills, the town~~ (done 12-17); ~~five houses, their sides, four alley walls~~ (done 12-17); ~~the great wall~~ (done 12-17); ~~the paving~~ (done 12-17; `tools/cut_paving.py` lays it flat)
 - [x] Jerusalem's street things (12-17; the palm leaf in front is still old)
-- [x] Two Fronts: the King's Hall and its floor; the sky and hills (12-17)
-- [ ] Two Fronts: the bushes in front 4522x257; Rabbah's wall 2304x720
+- [x] Two Fronts: the King's Hall and its floor; the sky and hills; the city's wall, its doors, and the broken wall on the road (12-17)
+- [ ] Two Fronts: the bushes in front 4522x257
 - [ ] The ground and rock ledges
 
 ## 2. Enemies

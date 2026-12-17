@@ -42,10 +42,9 @@ const TF = {
     { id: "tf_p3", am: { n: 11, max: 6, every: 0.35, cap: true }, sy: { n: 5, max: 2 }, say: "Their captain is at the gate, and more behind him. Too strong for you? Call your brother: {x}." },
     { id: "tf_p4", am: { n: 999, max: 2 }, sy: { n: 13, max: 6, every: 0.35, from: 900, cap: true }, horn: true, last: true, say: "Both at once! Help Joab break the Syrians (left)." },
   ],
-  WALL: 1040,                        // ...and the part of it used: from this far along it, a corner tower at its end
   LEAP: { AT: 70, H: 6, LOST: 1.1 },   // the wall across the road: its column, how many tiles high; a man leapt over loses sight of him for this many s
   HIGH: { AT: 25, Y: 262 },          // the ledge with the jars, over the road: its column, and its top in px
-  GATE: [1700, 2000, 300],           // the fortress wall picture: its doorway, px from the picture's left, and its top
+  FORT: { W: 1348, FOOT: 618, GATE: [771, 1018, 267], AJAR: 0.2 },   // the city's wall (Glen's, 12-17): its picture's width, where its foot stands, its doorway (left, right, top, px in the picture), and how wide an open door still looks
   K: { joab: 1, isr: 1.1, king: 1.15 },
 };
 const TF_HERO = (h => ["benaiah", "king"].includes(h) ? h : "abishai")(new URLSearchParams(location.search).get("hero"));   // (testing: ?hero=benaiah or ?hero=king tries him here before his own world's built; the words stay Abishai's)
@@ -68,7 +67,7 @@ const tfMid = () => tfX("field", 70);
 const tfSide = f => f === "am" ? 1 : -1;                  // the gate is on the right, the open field on the left
 const tfLineX = f => tfMid() + tfSide(f) * (TF.BASE + tf.line[f] * TF.PX);
 const tfHome = f => f === "am" ? tfGateX() : tfX("field", 2);
-const tfGateX = () => { const r = roomById("field"); return (r.c0 + r.w) * T - 2304 + (TF.GATE[0] + TF.GATE[1]) / 2; };
+const tfGateX = () => { const r = roomById("field"); return (r.c0 + r.w) * T - TF.FORT.W + (TF.FORT.GATE[0] + TF.FORT.GATE[1]) / 2; };
 const tfTwo = () => typeof p2 !== "undefined" && p2.on;    // Player 2 is Joab
 
 const TWOFRONTS = {
@@ -83,7 +82,7 @@ const TWOFRONTS = {
       get right() { return tfHas("tf_road") ? "field" : null; },
       far: "twofronts/hills", near: "w8/hebron/chase/near.png", nearK: 0.6 },
     { id: "field", name: "Before the City Gate", w: 120, inL: 70, mx: 5, my: 1, mw: 4, get left() { return tf.on ? null : "road"; },
-      far: "twofronts/hills", fort: "w8/jerusalem/jvalley/fortress_wall.png" },
+      far: "twofronts/hills", fort: "twofronts/city_wall.png" },
   ],
   spreads: [
     { id: "tf_david", when: "tf_end", title: "Two Fronts",
@@ -111,7 +110,7 @@ const TWOFRONTS = {
     court: { trail: [[122, 349], [173, 320], [234, 304], [246, 339], [250, 378]], label: [173, 430] },
     road: { trail: [[253, 387], [288, 416], [358, 451], [493, 481], [576, 470], [640, 442], [717, 419], [826, 397], [896, 368], [922, 352]], label: [422, 525] },
     field: { trail: [[922, 352], [998, 307], [1088, 282], [1126, 261]], label: [1062, 365] } } },
-  mapDone: () => tfHas("tf_end"), mapGoal: () => tfGoal(), mapFace: (x, y, s) => { const q = SPR.abishai_idle; if (q) ctx.drawImage(q.img, 42, 74, 78, 78, x, y, s, s); }, mini: (g, r) => { const im = r.fort && roomImg(r.fort); if (im) { const c = TF.WALL; g.drawImage(im, c, 0, im.naturalWidth - c, 640, r.w * T - im.naturalWidth + c, 0, im.naturalWidth - c, 640); } },
+  mapDone: () => tfHas("tf_end"), mapGoal: () => tfGoal(), mapFace: (x, y, s) => { const q = SPR.abishai_idle; if (q) ctx.drawImage(q.img, 42, 74, 78, 78, x, y, s, s); }, mini: (g, r) => { const im = r.fort && roomImg(r.fort); if (im) tfCity(g, im, r.w * T - TF.FORT.W, 0); },
   cardFace: (x, y, s) => tfFace(x, y, s),
 };
 // the crawl before its first play (region.js CRAWLS)
@@ -507,40 +506,37 @@ function tfDrawJoab(camX) {
   else i = frameOf(s, J.t);
   drawSprite(s, i, x, FOOT, J.dir);
 }
+function tfCity(g, im, x, open) {   // the city's wall, its doorway, and its two doors: shut (0) to wide open (1)
+  const F = TF.FORT, [a, b, top] = F.GATE, y = F.FOOT - im.naturalHeight, w = (b - a) / 2, h = im.naturalHeight - top;
+  if (open > 0) { const d = g.createLinearGradient(0, y + top, 0, F.FOOT); d.addColorStop(0, "#0d0906"); d.addColorStop(1, "#2a1d12"); g.fillStyle = d; g.fillRect(x + a - 3, y + top - 3, 2 * w + 6, h + 3); }   // (the dark inside)
+  const k = 1 - open * (1 - F.AJAR), l = roomImg("twofronts/city_door_l.png"), r = roomImg("twofronts/city_door_r.png");
+  if (l && r) { g.drawImage(l, x + a, y + top, w * k + 1, h); g.drawImage(r, x + b - w * k, y + top, w * k, h);
+    if (open > 0) { g.fillStyle = `rgba(16,9,4,${0.45 * open})`; g.fillRect(x + a, y + top, w * k + 1, h); g.fillRect(x + b - w * k, y + top, w * k, h); } }   // (swung in, out of the sun)
+  g.drawImage(im, x, y);
+}
 function tfWall(r, camX) {   // the city: its wall along the right of the field
-  const im = roomImg(r.fort); if (!im || !im.naturalWidth) return false;
-  const x0 = (r.c0 + r.w) * T - im.naturalWidth - camX, c = TF.WALL, tw = 210;
-  ctx.drawImage(im, c, 0, im.naturalWidth - c, 640, Math.round(x0 + c), 0, im.naturalWidth - c, 640);   // (down to its foot: the ground is the field's)
-  {   // the corner: a tower of the same stones, standing a little proud of the wall and higher
-    const tx = Math.round(x0 + c - 70), ty = 44; ctx.save();
-    const sh = ctx.createLinearGradient(tx + tw, 0, tx + tw + 70, 0); sh.addColorStop(0, "rgba(40,22,10,0.45)"); sh.addColorStop(1, "rgba(40,22,10,0)"); ctx.fillStyle = sh; ctx.fillRect(tx + tw, 150, 70, 480);
-    ctx.drawImage(im, 300, 96, tw, 540, tx, ty, tw, 636 - ty);
-    const g = ctx.createLinearGradient(tx, 0, tx + tw, 0); g.addColorStop(0, "rgba(50,28,12,0.5)"); g.addColorStop(0.3, "rgba(50,28,12,0.08)"); g.addColorStop(0.75, "rgba(255,240,210,0.10)"); g.addColorStop(1, "rgba(50,28,12,0.28)");
-    ctx.globalCompositeOperation = "source-atop"; ctx.fillStyle = g; ctx.fillRect(tx, ty + 50, tw, 636 - ty - 50); ctx.restore();
-  }
-  const [a, b, top] = TF.GATE;
-  if (tf.gate === "open" || tf.shut > 0) {   // its doors standing open: the dark inside
-    const w = (b - a) * (tf.shut > 0 ? tf.shut / 0.5 : 1), cx = x0 + (a + b) / 2, rr = w / 2; ctx.save(); ctx.beginPath(); ctx.moveTo(cx - rr, 632); ctx.lineTo(cx - rr, top + 90); ctx.quadraticCurveTo(cx, top - 60, cx + rr, top + 90); ctx.lineTo(cx + rr, 632); ctx.closePath();
-    const g = ctx.createLinearGradient(0, top, 0, 632); g.addColorStop(0, "#120c08"); g.addColorStop(1, "#2c1f14"); ctx.fillStyle = g; ctx.fill(); ctx.restore();
-  }
+  const im = roomImg(r.fort); if (!im) return false;
+  const x = Math.round((r.c0 + r.w) * T - TF.FORT.W - camX); if (x > W) return false;
+  tfCity(ctx, im, x, tf.shut > 0 ? tf.shut / 0.5 : tf.gate === "open" ? 1 : 0);
+  const sh = ctx.createLinearGradient(0, TF.FORT.FOOT - 10, 0, TF.FORT.FOOT + 10); sh.addColorStop(0, "rgba(40,22,10,0)"); sh.addColorStop(0.5, "rgba(40,22,10,0.5)"); sh.addColorStop(1, "rgba(40,22,10,0)"); ctx.fillStyle = sh; ctx.fillRect(x + 18, TF.FORT.FOOT - 10, TF.FORT.W, 20);   // (it sits in the earth)
   return false;   // (the room's ground is still the earth tiles)
 }
 let tfWallPic = null;
 function tfBrokenWall(camX) {   // the wall across the road: the city wall's own stones, its top broken off, a few blocks at its foot
   const x = tfX("road", TF.LEAP.AT) - camX, w = 3 * T, h = TF.LEAP.H * T;
   if (!tfWallPic) {
-    const im = roomImg("w8/jerusalem/jvalley/fortress_wall.png"); if (!im || !im.naturalWidth) return;
+    const im = roomImg("twofronts/city_wall.png"); if (!im || !im.naturalWidth) return;
     const M = 70, c = tfWallPic = document.createElement("canvas"); c.width = w + M * 2; c.height = h + 40; const g = c.getContext("2d"), y0 = 24;
     const stones = (pts, sx, sy, dx, dy, dw, dh) => { g.save(); g.beginPath(); pts.forEach(([a, b], i) => i ? g.lineTo(a, b) : g.moveTo(a, b)); g.closePath(); g.save(); g.clip(); g.drawImage(im, sx, sy, dw, dh, dx, dy, dw, dh); g.restore(); g.strokeStyle = "rgba(60,36,16,0.55)"; g.lineWidth = 3; g.lineJoin = "round"; g.stroke(); g.restore(); };
-    stones([[M, y0 + h], [M - 5, y0 + 130], [M, y0 + 60], [M + 2, y0 + 2], [M + 26, y0 - 4], [M + 30, y0 + 3], [M + 58, y0], [M + 62, y0 - 14], [M + 84, y0 - 12], [M + 88, y0 + 2], [M + w, y0 + 3], [M + w + 4, y0 + 70], [M + w, y0 + 140], [M + w + 5, y0 + h]], 330, 330, M - 8, y0 - 16, w + 16, h + 18);
+    stones([[M, y0 + h], [M - 5, y0 + 130], [M, y0 + 60], [M + 2, y0 + 2], [M + 26, y0 - 4], [M + 30, y0 + 3], [M + 58, y0], [M + 62, y0 - 14], [M + 84, y0 - 12], [M + 88, y0 + 2], [M + w, y0 + 3], [M + w + 4, y0 + 70], [M + w, y0 + 140], [M + w + 5, y0 + h]], 444, 205, M - 8, y0 - 16, w + 16, h + 18);
     const s = g.createLinearGradient(M, 0, M + w, 0); s.addColorStop(0, "rgba(214,150,80,0.20)"); s.addColorStop(0.55, "rgba(170,105,50,0.26)"); s.addColorStop(1, "rgba(80,44,18,0.5)"); g.globalCompositeOperation = "source-atop"; g.fillStyle = s; g.fillRect(0, 0, c.width, c.height);
     g.globalCompositeOperation = "source-over";
-    const f = y0 + h; stones([[6, f + 2], [4, f - 24], [12, f - 32], [44, f - 30], [50, f - 20], [49, f + 2]], 420, 420, 0, f - 34, 56, 40); stones([[M + w + 12, f + 2], [M + w + 10, f - 20], [M + w + 40, f - 27], [M + w + 54, f - 16], [M + w + 54, f + 2]], 520, 470, M + w + 6, f - 30, 56, 40);
+    const f = y0 + h; stones([[6, f + 2], [4, f - 24], [12, f - 32], [44, f - 30], [50, f - 20], [49, f + 2]], 444, 290, 0, f - 34, 56, 40); stones([[M + w + 12, f + 2], [M + w + 10, f - 20], [M + w + 40, f - 27], [M + w + 54, f - 16], [M + w + 54, f + 2]], 500, 330, M + w + 6, f - 30, 56, 40);
   }
   if (!tfOff(x)) ctx.drawImage(tfWallPic, Math.round(x - 70), GR * T - h - 24);
 }
 function tfDrawBack(camX) {
-  if (region.room && region.room.id === "road") tfBrokenWall(camX); else roomImg("w8/jerusalem/jvalley/fortress_wall.png");   // (its picture loading before he gets there)
+  if (region.room && region.room.id === "road") tfBrokenWall(camX); else roomImg("twofronts/city_wall.png"); roomImg("twofronts/city_door_l.png"); roomImg("twofronts/city_door_r.png");   // (its picture loading before he gets there)
   if (!region.room || region.room.id !== "field") return;
   // Israel's standard, in the middle: where a line breaks if it's pushed this far
   const x = tfMid() - camX, y = FOOT, w = Math.sin(performance.now() / 500) * 6; if (tfOff(x)) return;
