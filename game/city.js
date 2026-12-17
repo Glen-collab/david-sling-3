@@ -82,7 +82,7 @@ function cityBuild(R) {
 function cityGoal() {
   const left = lmapPeople().filter(o => !lmapMet(o)), here = region.room && region.room.id;
   if (left.length) { left.sort((a, b) => (a.p.room !== here) - (b.p.room !== here) || Math.abs(a.p.x - david.x) - Math.abs(b.p.x - david.x)); const p = left[0].p; return { room: p.room, x: p.x, text: p.room === here ? "Walk your city. Someone here would like a word." : "Turn down an alley: there are people to meet on the other street." }; }
-  return { text: landDone("twofronts") ? "You have met everyone. The city is at peace." : "You have met everyone. Next: Two Fronts. Press Start, then Back to the map." };
+  return { text: landDone("twofronts") ? "You have met everyone. The city is at peace." : "You have met everyone. Next: Two Fronts, on the land map." };
 }
 function cityMini(g, r, across) {
   const sky = roomImg(r.far); if (sky) g.drawImage(sky, 0, 0, r.w * T, H);   // (the sky once, stretched: repeated, it shows a seam)

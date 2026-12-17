@@ -43,7 +43,7 @@ function drawLevelMap() {
   if (sheet) ctx.drawImage(sheet, M.x, M.y);
   else { ctx.fillStyle = "#e2d0a8"; ctx.fillRect(M.x, M.y, 1210, 660); }
   ctx.textAlign = "center"; ctx.fillStyle = L.INK; ctx.font = hand(50); ctx.fillText(REGION.name, W / 2, 92);
-  if (goal) { ctx.font = hand(28); const tw = ctx.measureText(goal.text).width; ctx.fillStyle = "rgba(217,154,28,0.22)"; ctx.beginPath(); ctx.roundRect(W / 2 - tw / 2 - 40, 102, tw + 64, 36, 12); ctx.fill(); lmapStar(W / 2 - tw / 2 - 18, 120, 10); ctx.fillStyle = L.INK; ctx.fillText(goal.text, W / 2 + 8, 128); }
+  if (goal) { ctx.font = hand(28); const tw = ctx.measureText(goal.text).width; const gx = Math.max(W / 2, 440 + tw / 2); ctx.fillStyle = "rgba(217,154,28,0.22)"; ctx.beginPath(); ctx.roundRect(gx - tw / 2 - 40, 102, tw + 64, 36, 12); ctx.fill(); lmapStar(gx - tw / 2 - 18, 120, 10); ctx.fillStyle = L.INK; ctx.fillText(goal.text, gx + 8, 128); }   // (a long one moves right, clear of the town drawing)
   const span = rooms.length * sh + (rooms.length - 1) * gap, y0 = L.TOP + Math.max(0, (L.END - L.TOP - span) / 2), later = [];
   rooms.forEach((r, n) => {
     const w = r.w * T * k, x0 = (W - w) / 2, y = y0 + n * (sh + gap), been = regionHas("explored", r.id), fx = x => x0 + (x - r.c0 * T) * k, fy = yy => y + yy * k;
