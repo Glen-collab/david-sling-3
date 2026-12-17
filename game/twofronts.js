@@ -44,7 +44,7 @@ const TF = {
   ],
   LEAP: { AT: 70, H: 6, LOST: 1.1 },   // the wall across the road: its column, how many tiles high; a man leapt over loses sight of him for this many s
   HIGH: { AT: 25, Y: 262 },          // the ledge with the jars, over the road: its column, and its top in px
-  FLAG: { MID: 40, AT: [46, 27], WAVE: 7 },   // Israel's standard (tools/cut_standard.py): its pole's middle and the banner's corner, px in the pole's picture; how far the cloth's free end swings
+  FLAG: { MID: 40, STEP: 0.32 },   // Israel's standard (tools/cut_standard4.py): its pole's middle, px in a frame; s from one picture of the cloth to the next
   FORT: { W: 1348, FOOT: 618, GATE: [771, 1018, 267], AJAR: 0.2 },   // the city's wall (Glen's, 12-17): its picture's width, where its foot stands, its doorway (left, right, top, px in the picture), and how wide an open door still looks
   K: { joab: 1, isr: 1.1, king: 1.15 },
 };
@@ -103,7 +103,7 @@ const TWOFRONTS = {
   heroShield: () => tfHas("tf_p3") || tfHas("tf_end"),   // his shield: the one their captain leaves at the gate, when part 3 is won
   split: () => !!region.room && region.room.id === "field",
   p2Apart: () => !!region.room && region.room.id === "field",
-  build: R => { for (const r of TWOFRONTS.rooms) for (const n of [r.strip, r.floor, r.far, r.near, r.fort]) roomImg(n); roomImg("twofronts/city_door_l.png"); roomImg("twofronts/city_door_r.png"); roomImg("twofronts/standard_pole.png"); roomImg("twofronts/standard_banner.png"); return tfBuild(R); }, enter: r => tfEnter(r), update: (dt, r) => tfUpdate(dt, r),
+  build: R => { for (const r of TWOFRONTS.rooms) for (const n of [r.strip, r.floor, r.far, r.near, r.fort]) roomImg(n); roomImg("twofronts/city_door_l.png"); roomImg("twofronts/city_door_r.png"); roomImg("twofronts/standard.png"); return tfBuild(R); }, enter: r => tfEnter(r), update: (dt, r) => tfUpdate(dt, r),
   drawDavid: (d, x, y) => heroDraw(d, x, y), drawBack: camX => tfDrawBack(camX), draw: camX => tfDraw(camX), drawHud: () => tfHud(),
   floor: (r, camX) => r.fort ? tfWall(r, camX) : false,
   stoneHits: s => tfStoneHits(s),
@@ -541,11 +541,11 @@ function tfBrokenWall(camX) {   // the wall across the road: the city wall's own
 function tfDrawBack(camX) {
   if (region.room && region.room.id === "road") tfBrokenWall(camX); else roomImg("twofronts/city_wall.png"); roomImg("twofronts/city_door_l.png"); roomImg("twofronts/city_door_r.png");   // (its picture loading before he gets there)
   if (!region.room || region.room.id !== "field") return;
-  // Israel's standard, in the middle: where a line breaks if it's pushed this far (Glen's, 12-17; its cloth ripples, more toward its free end)
-  const pole = roomImg("twofronts/standard_pole.png"), ban = roomImg("twofronts/standard_banner.png"), F = TF.FLAG; if (!pole || !ban) return;
-  const x = Math.round(tfMid() - camX - F.MID), y = FOOT + 6 - pole.naturalHeight; if (tfOff(x)) return;
-  ctx.drawImage(pole, x, y); const t = performance.now() / 1000, bw = ban.naturalWidth, bh = ban.naturalHeight;
-  for (let k = 0; k < bw; k += 3) { const f = k / bw, dy = Math.sin(t * 3.2 - f * 7) * F.WAVE * f; ctx.drawImage(ban, k, 0, 3, bh, x + F.AT[0] + k, y + F.AT[1] + dy, 3.6, bh); }
+  // Israel's standard, in the middle: where a line breaks if it's pushed this far (Glen's four pictures of it in the wind, 12-17, each melting into the next)
+  const im = roomImg("twofronts/standard.png"), F = TF.FLAG; if (!im) return;
+  const fw = im.naturalWidth / 4, fh = im.naturalHeight, x = Math.round(tfMid() - camX - F.MID), y = FOOT + 6 - fh; if (tfOff(x)) return;
+  const u = performance.now() / 1000 / F.STEP, a = Math.floor(u) % 4, f = u - Math.floor(u);
+  ctx.drawImage(im, a * fw, 0, fw, fh, x, y, fw, fh); ctx.save(); ctx.globalAlpha = f; ctx.drawImage(im, (a + 1) % 4 * fw, 0, fw, fh, x, y, fw, fh); ctx.restore();
 }
 function tfDraw(camX) {
   const r = region.room; if (!r) return;
