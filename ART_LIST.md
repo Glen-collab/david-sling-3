@@ -22,7 +22,8 @@ hurt, Benaiah's flip, jump, hurt and staff.
 - [x] Ammonite captain with a shield (12-17): stand, walk, run, thrust
 
 ## 3. The men's older clips
-- [ ] Abishai: stand, walk, talk, jump, jab, thrust, lunge, climb, sneak, swim
+- [x] Abishai: stand, walk, talk, jump (12-17; his jab and lunge were already new)
+- [ ] Abishai: climb, sneak, swim (not used in Two Fronts)
 - [ ] Joab: stand, talk, horn
 - [ ] Benaiah: stand, walk, run, talk, swing, smash, lift
 

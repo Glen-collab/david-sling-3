@@ -1,11 +1,25 @@
 {
   "frames": 12,
-  "frame_w": 181,
-  "frame_h": 284,
-  "ms_per_frame": 201,
+  "frame_w": 157,
+  "frame_h": 339,
+  "ms_per_frame": 100,
   "loop": true,
   "align": "feet",
-  "anchor_x": 91,
-  "anchor_y": 283,
-  "source": "david2"
+  "anchor_x": 74,
+  "anchor_y": 333,
+  "source": "abishai_moves_a.mp4",
+  "video_frames": [
+    130,
+    133,
+    137,
+    140,
+    143,
+    147,
+    150,
+    153,
+    157,
+    160,
+    163,
+    167
+  ]
 }

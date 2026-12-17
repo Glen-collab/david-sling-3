@@ -63,13 +63,13 @@ window.SPRITE_DATA = {
  "abishai_idle": {
   "src": "../assets/sprites/abishai_idle.png",
   "frames": 12,
-  "w": 169,
-  "h": 286,
-  "ms": 198,
+  "w": 77,
+  "h": 339,
+  "ms": 160,
   "loop": true,
   "pingpong": false,
-  "ax": 80,
-  "ay": 285,
+  "ax": 40,
+  "ay": 332,
   "align": "feet"
  },
  "abishai_jab": {
@@ -87,13 +87,13 @@ window.SPRITE_DATA = {
  "abishai_jump": {
   "src": "../assets/sprites/abishai_jump.png",
   "frames": 4,
-  "w": 186,
-  "h": 216,
+  "w": 105,
+  "h": 388,
   "ms": 120,
   "loop": false,
   "pingpong": false,
-  "ax": 87,
-  "ay": 214,
+  "ax": 52,
+  "ay": 381,
   "align": "feet"
  },
  "abishai_kneel_point": {
@@ -243,13 +243,13 @@ window.SPRITE_DATA = {
  "abishai_talk": {
   "src": "../assets/sprites/abishai_talk.png",
   "frames": 12,
-  "w": 173,
-  "h": 286,
-  "ms": 198,
+  "w": 118,
+  "h": 341,
+  "ms": 120,
   "loop": true,
   "pingpong": false,
-  "ax": 83,
-  "ay": 285,
+  "ax": 43,
+  "ay": 334,
   "align": "feet"
  },
  "abishai_throw": {
@@ -291,13 +291,13 @@ window.SPRITE_DATA = {
  "abishai_walk": {
   "src": "../assets/sprites/abishai_walk.png",
   "frames": 12,
-  "w": 181,
-  "h": 284,
-  "ms": 201,
+  "w": 157,
+  "h": 339,
+  "ms": 100,
   "loop": true,
   "pingpong": false,
-  "ax": 91,
-  "ay": 283,
+  "ax": 74,
+  "ay": 333,
   "align": "feet"
  },
  "abishai_wallclimb": {
