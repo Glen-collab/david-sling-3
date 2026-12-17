@@ -10,7 +10,7 @@ WK, RN, HU, TH, LH = sys.argv[1:6]
 # frames; how he's anchored: "mean" (one spot for the whole loop), "feet" (between his feet, each frame), "mass"; ms; loop; scale
 CUTS = {
     "abishai_shield_walk": (WK, list(range(117, 143, 2)), "mean", 70, True, 0.66),
-    "abishai_shield_run": (RN, list(range(39, 57, 2)), "mean", 62, True, 0.40),
+    # (abishai_shield_run: a newer clip now, cut_abishai_run.py)
     "abishai_shield_up": (RN, [92, 94, 96, 99, 104], "feet", 40, False, 0.40),
     "abishai_shield_hit": (RN, [114, 116, 118, 120, 122, 124, 126, 128], "feet", 55, False, 0.40),
     "abishai_hurt": (HU, [34, 35, 40, 42, 44, 47, 50, 53, 56, 60, 66], "mass", 80, False, 0.36),

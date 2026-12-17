@@ -47,7 +47,7 @@ const P2_CHARS = {
   },
   abishai: {
     name: "Abishai", w: 30, h: 108, lowH: 64, walk: 260, run: 400, jump: 950, crawl: 130,
-    idle: "abishai_idle", walkA: "abishai_walk", runA: "abishai_walk", jumpA: "abishai_jump", hit: "abishai_hurt",   // (Glen 11-08: jump and hit from his still sheet)
+    idle: "abishai_idle", walkA: "abishai_walk", runA: "abishai_run", jumpA: "abishai_jump", hit: "abishai_hurt",   // (Glen 11-08: jump and hit from his still sheet)
     climbA: "abishai_climb", ropeA: "abishai_rope", wallA: "abishai_wallclimb", swimA: "abishai_swim", treadA: "abishai_tread", ledgeA: "abishai_ledge",   // (Glen 11-08, his videos: back view on ladders; the rope frames picked by hand)
     crawlA: "abishai_sneak", talk: "abishai_talk",
     act: { sheet: "abishai_jab", seq: [4, 6, 8, 9, 7, 5], time: 0.24, from: 0.17, to: 0.75, kind: "melee", reach: [60, 140], y: [-80, -50] },   // (Glen 12-16: "speed it up by a lot, quick in and out": 0.6 before)

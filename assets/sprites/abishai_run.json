@@ -1,0 +1,27 @@
+{
+  "frames": 14,
+  "frame_w": 211,
+  "frame_h": 289,
+  "ms_per_frame": 46,
+  "loop": true,
+  "align": "feet",
+  "anchor_x": 109,
+  "anchor_y": 282,
+  "source": "abishai_run.mp4",
+  "video_frames": [
+    86,
+    88,
+    90,
+    92,
+    94,
+    96,
+    98,
+    100,
+    102,
+    104,
+    106,
+    108,
+    110,
+    112
+  ]
+}

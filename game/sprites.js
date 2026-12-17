@@ -156,6 +156,18 @@ window.SPRITE_DATA = {
   "ay": 245,
   "align": "feet"
  },
+ "abishai_run": {
+  "src": "../assets/sprites/abishai_run.png",
+  "frames": 14,
+  "w": 211,
+  "h": 289,
+  "ms": 46,
+  "loop": true,
+  "pingpong": false,
+  "ax": 109,
+  "ay": 282,
+  "align": "feet"
+ },
  "abishai_shield_hit": {
   "src": "../assets/sprites/abishai_shield_hit.png",
   "frames": 8,
@@ -170,14 +182,14 @@ window.SPRITE_DATA = {
  },
  "abishai_shield_run": {
   "src": "../assets/sprites/abishai_shield_run.png",
-  "frames": 9,
-  "w": 191,
-  "h": 267,
-  "ms": 62,
+  "frames": 14,
+  "w": 206,
+  "h": 268,
+  "ms": 46,
   "loop": true,
   "pingpong": false,
-  "ax": 113,
-  "ay": 260,
+  "ax": 121,
+  "ay": 261,
   "align": "feet"
  },
  "abishai_shield_up": {
