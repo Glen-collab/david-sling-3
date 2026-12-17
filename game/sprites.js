@@ -312,6 +312,54 @@ window.SPRITE_DATA = {
   "ay": 123,
   "align": "center"
  },
+ "ammonite_idle": {
+  "src": "../assets/sprites/ammonite_idle.png",
+  "frames": 1,
+  "w": 93,
+  "h": 277,
+  "ms": 100,
+  "loop": true,
+  "pingpong": false,
+  "ax": 38,
+  "ay": 270,
+  "align": "feet"
+ },
+ "ammonite_run": {
+  "src": "../assets/sprites/ammonite_run.png",
+  "frames": 14,
+  "w": 244,
+  "h": 274,
+  "ms": 50,
+  "loop": true,
+  "pingpong": false,
+  "ax": 119,
+  "ay": 266,
+  "align": "feet"
+ },
+ "ammonite_thrust": {
+  "src": "../assets/sprites/ammonite_thrust.png",
+  "frames": 10,
+  "w": 429,
+  "h": 250,
+  "ms": 70,
+  "loop": false,
+  "pingpong": false,
+  "ax": 182,
+  "ay": 243,
+  "align": "feet"
+ },
+ "ammonite_walk": {
+  "src": "../assets/sprites/ammonite_walk.png",
+  "frames": 12,
+  "w": 150,
+  "h": 290,
+  "ms": 100,
+  "loop": true,
+  "pingpong": false,
+  "ax": 72,
+  "ay": 283,
+  "align": "feet"
+ },
  "benaiah_flip": {
   "src": "../assets/sprites/benaiah_flip.png",
   "frames": 12,

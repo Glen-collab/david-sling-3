@@ -18,7 +18,7 @@ hurt, Benaiah's flip, jump, hurt and staff.
 
 ## 2. Enemies
 - [ ] Syrian soldier (now the raider): stand, walk, run, spear thrust, hit, run away
-- [ ] Ammonite soldier (now a Philistine / Saul's soldier)
+- [x] Ammonite soldier (12-17): stand, walk, run, thrust; [ ] still to come: getting hit
 - [ ] Ammonite captain with a shield (now Gath's elite)
 
 ## 3. The men's older clips

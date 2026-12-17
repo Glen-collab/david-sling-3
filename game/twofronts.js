@@ -51,7 +51,7 @@ const TF_HERO = (h => ["benaiah", "king"].includes(h) ? h : "abishai")(new URLSe
 // each side's sheets. wind / thrust: [sheet, first frame, last frame]
 const TF_ART = {
   sy: { idle: "raider_idle", walk: "raider_walk", run: "raider_run", wind: ["raider_attack", 5, 6], thrust: ["raider_attack", 0, 3], hit: "raider_hit", flee: "raider_flee", k: 1 },
-  am: { idle: "phcap_walk", still: true, walk: "phcap_walk", run: "phcap_run", wind: ["phcap_lunge", 0, 2], thrust: ["phcap_lunge", 3, 8], hit: null, flee: "phcap_run", k: 1 },
+  am: { idle: "ammonite_idle", walk: "ammonite_walk", run: "ammonite_run", wind: ["ammonite_thrust", 0, 2], thrust: ["ammonite_thrust", 3, 9], hit: null, flee: "ammonite_run", k: 1 },   // (Glen's, 12-17)
   amcap: { idle: "gath_elite_block_hold", walk: "gath_elite_walk", run: "gath_elite_run", wind: ["gath_elite_guard", 0, 2], thrust: ["gath_elite_lunge", 0, 6], hit: null, flee: "gath_elite_run", k: 1.2 },
 };
 const tf = { people: [], foes: [], men: [], line: { am: 0, sy: 0 }, sent: { am: 0, sy: 0 }, out: { am: 0, sy: 0 }, wait: { am: 0, sy: 0 }, part: -1, on: false,

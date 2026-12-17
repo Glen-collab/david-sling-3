@@ -27,6 +27,15 @@ def key(d, n, white=False, keep=0.02, shade=False):   # keep: a loose piece smal
     al[(lab > 0) & ~np.isin(lab, 1 + np.where(size > keep * size.max())[0])] = 0
     im = Image.fromarray(a.clip(0, 255).astype(np.uint8)).convert("RGBA")
     im.putalpha(Image.fromarray((al * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(0.5))); return im
+UP = 30   # (room over the picture's top)
+def tip(im):   # the picture's top cuts the point off his spear: the last of it, drawn on to a point over the edge
+    a = np.asarray(im).copy(); c = np.zeros((a.shape[0] + UP, a.shape[1], 4), np.uint8); c[UP:] = a; xs = np.where(a[2, :, 3] > 128)[0]
+    if len(xs) < 3: return Image.fromarray(c)
+    w, mid, row = len(xs), xs.mean(), a[3, xs].copy(); row[:, 3] = 255; h = round(w * 1.7)
+    for i in range(-2, h):
+        half = w / 2 * (1 - max(0, i) / h); y = UP - 1 - i
+        for x in range(int(mid - half), int(mid + half) + 1): c[y, x] = [*row[min(w - 1, max(0, round((x - mid + half) / max(1, 2 * half) * (w - 1))))][:3], round(255 * min(1, max(0.25, half + 0.5 - abs(x - mid))))]
+    return Image.fromarray(c)
 
 def sheet(name, frames, how, ms, loop, K, source, video_frames, body_foot=False, half=0):
     """how he's anchored: "mean" (one spot for the whole loop), "feet" (between his feet, each frame), "mass" (his middle, each

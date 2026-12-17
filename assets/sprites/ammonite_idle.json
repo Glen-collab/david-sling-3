@@ -1,0 +1,14 @@
+{
+  "frames": 1,
+  "frame_w": 93,
+  "frame_h": 277,
+  "ms_per_frame": 100,
+  "loop": true,
+  "align": "feet",
+  "anchor_x": 38,
+  "anchor_y": 270,
+  "source": "ammonite_walk_run.mp4",
+  "video_frames": [
+    2
+  ]
+}
