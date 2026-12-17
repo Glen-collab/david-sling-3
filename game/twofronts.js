@@ -107,6 +107,7 @@ const TWOFRONTS = {
   drawDavid: (d, x, y) => heroDraw(d, x, y), drawBack: camX => tfDrawBack(camX), draw: camX => tfDraw(camX), drawHud: () => tfHud(),
   floor: (r, camX) => r.fort ? tfWall(r, camX) : false,
   stoneHits: s => tfStoneHits(s),
+  mapGoal: () => tfGoal(), mapFace: (x, y, s) => { const q = SPR.abishai_idle; if (q) ctx.drawImage(q.img, 42, 74, 78, 78, x, y, s, s); }, mini: (g, r) => { const im = r.fort && roomImg(r.fort); if (im) { const c = TF.WALL; g.drawImage(im, c, 0, im.naturalWidth - c, 640, r.w * T - im.naturalWidth + c, 0, im.naturalWidth - c, 640); } },
   cardFace: (x, y, s) => tfFace(x, y, s),
 };
 // the crawl before its first play (region.js CRAWLS)
@@ -162,6 +163,14 @@ function tfBuild(R) {
   for (const f of ["am", "sy"]) for (let i = 0; i < 4; i++) tf.men.push({ f, i, x: tfMid() + tfSide(f) * (300 + i * 50), dir: tfSide(f), t: Math.random() * 3, v: 0 });
   tf.line.am = tf.line.sy = TF.START;
   if (tfHas("tf_end")) tf.gate = "shut";
+}
+// the map's marker (levelmap.js): the story's next step
+function tfGoal() {
+  if (!tfHas("tf_court")) return { room: "court", x: tfX("court", 31), text: "Go to the king. He has had news from Ammon." };
+  if (!tfHas("tf_road")) return TWOFRONTS.heroLeap() || david.x > tfX("road", TF.LEAP.AT + 2) ? { room: "road", x: tfX("road", 112), text: "Meet Joab at the end of the road." } : { room: "road", x: tfX("road", TF.LEAP.AT + 1), text: "Follow the road, and find a way over the broken wall." };
+  if (!tfHas("tf_end")) return { room: "field", x: tfMid() + 620, text: "Hold the line at the city gate, and help your brother." };
+  const left = region.relics.filter(f => f.kind === "truth" && !regionHas("taken", f.id)).length;
+  return { text: left ? `The battle is won. ${left === 1 ? "One Truth is" : left + " Truths are"} still out there: look up high.` : "The battle is won, and you found every Truth." };
 }
 function tfFoe(room, f, x, o = {}) {
   const e = Object.assign({ room, f, x, y: FOOT, dir: -tfSide(f), st: "come", t: 0, at: Math.random() * 3, hp: o.cap ? TF.CAP_HP : TF.HP, inv: 0, alpha: 1, slot: 0, cool: Math.random(), lunged: false }, o);

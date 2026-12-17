@@ -23,8 +23,3 @@ for j, (_, i) in enumerate(boxes):
     A = np.where(lab == i, al, 0); ys, xs = np.where(A > 0.3); y0, y1, x0, x1 = ys.min(), ys.max() + 1, xs.min(), xs.max() + 1
     o = Image.fromarray(np.dstack([c, A * 255])[y0:y1, x0:x1].clip(0, 255).astype(np.uint8)); o = o.resize((round(o.width * k), round(o.height * k)), Image.LANCZOS); o.save(os.path.join(OUT, f"house_{j + 1}.png"), optimize=True); print(j + 1, o.size, "foot", y1)
     f = np.asarray(o).astype(float); f[..., :3] = f[..., :3] * (1 - FAR) + np.array(HAZE) * FAR; Image.fromarray(f.clip(0, 255).astype(np.uint8)).save(os.path.join(OUT, f"house_far_{j + 1}.png"), optimize=True)
-# the old gray wall picture, warmed to the houses' stone: the alleys' walls, and (less) the great wall, till Glen has a new one
-R = os.path.dirname(os.path.dirname(OUT)); w = np.asarray(Image.open(os.path.join(R, "w8/jerusalem/jvalley/tileable_wall.png")).convert("RGBA")).astype(float); wa = w[..., 3:]; w = w[..., :3]   # (the sky shows over its battlements)
-h = np.asarray(Image.open(os.path.join(OUT, "house_4.png"))).astype(float); h = h[h[..., 3] > 250][:, :3]; h = np.percentile(h, 62, axis=0)
-for name, q in (("great_wall", 0.45),):
-    t = h / w[wa[..., 0] > 250].mean(0); Image.fromarray(np.dstack([w * (1 - q) + w * t * q, wa]).clip(0, 255).astype(np.uint8)).save(os.path.join(R, "jerusalem3", name + ".png"), optimize=True)

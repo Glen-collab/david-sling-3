@@ -878,9 +878,10 @@ function updateRegion(dt) {
   const d = david; regionStoneTop(d);
   // the room he's in: the camera, the background and the map follow it
   const r = roomAt(d.x);
+  lmapWalk(r);   // (levelmap.js: what he's covered)
   if (r !== region.room) {
     region.room = r;
-    if (!regionHas("explored", r.id)) { regionAdd("explored", r.id); toast(r.name); }
+    if (!regionHas("explored", r.id)) { regionAdd("explored", r.id); toast(region.save.explored.length === 2 ? r.name + ".  Press Select for the map." : r.name); }
     for (const b of region.breaks) if (b.room === r.id) { b.broken = false; b.t = 0; }   // come back in: they're whole again
     for (const b of region.beasts) if (b.room === r.id) Object.assign(b, b.ly != null ? { hy: b.ly } : {}, { x: b.hx, y: b.ly != null ? b.ly : b.hy, state: b.kind === "spider" || b.kind === "bat2" ? "hang" : BIRD[b.kind] ? "perch" : b.kind === "phil" ? "wait" : WILD[b.kind] ? "idle" : "walk", t: Math.random() * 3, dead: false, cool: BIRD[b.kind] ? RTUNE.BIRD_WAKE : 0, hp: WILD[b.kind] ? WILD[b.kind].hp || 1 : PHIL.HP, alpha: 1, dropX: undefined, strTaken: false, air: false, vy: 0, gone: false, flash: 0, down: false });   // (wildlife.js: the road animals)
     for (const k of region.crumbles) if (k.room === r.id && k.state !== "whole") { k.state = "whole"; k.t = 0; platAt(k.c, GR * T, k.w); }
@@ -2075,6 +2076,7 @@ function updateTalkers(r) {
   const n = talkerNear(r); if (!n) return;
   const { o, L } = n; o.i = (o.i + 1) % L.length;
   david.facing = Math.sign(o.p.x - david.x) || david.facing; david.vx = 0;
+  regionAdd("seen", "@met:" + region.talkers.indexOf(o));   // (the map: who he's met)
   rPlay([{ say: L[o.i] }]);
 }
 function drawTalkers(camX) {
@@ -2469,7 +2471,7 @@ function regionMapFrame(dt) {   // true while the map (or the card, or the Journ
     else if (back) { bookClose(); return true; }
   }
   region.mapT += dt;
-  if (region.page === 1) drawCardSpread(); else drawRegionMap();
+  if (region.page === 1) drawCardSpread(); else drawLevelMap();   // (Part Three's own: levelmap.js)
   return true;
 }
 

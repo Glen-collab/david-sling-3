@@ -17,6 +17,7 @@ const CITY = {
   ARRIVE: 0.9, ARRIVE_K: 0.22,   // s it takes to settle back in the next street, from this much nearer
   HOUSE: 1,          // the houses' size (a door a man can walk in by)
   ROW: { P: 0.62, K: 0.74, UP: 26 },   // the roofs behind: their speed, size, and how far up the street's foot stands
+  WALL_TOP: 72,         // where its battlements start, px down the screen
   WALL_P: 0.8,          // the great wall's speed, behind the upper street
 };
 const CITY_HOUSE = [{ w: 317, h: 228 }, { w: 394, h: 275 }, { w: 255, h: 466 }, { w: 428, h: 362 }, { w: 272, h: 486 }];   // (Glen's five, 12-17: tools/cut_houses.py)
@@ -32,14 +33,15 @@ const JERUSALEM3 = {
   key: "city", name: "Jerusalem", start: "market", strCap: 1, steps: [], entries: [], ownPage: false, cardName: "David",
   verse: ["Our feet are standing", "within your gates, Jerusalem!"], song: { title: "A Song of Ascents", ref: "Psalm 122, by David" },
   rooms: [
-    { id: "market", name: "Market Street", w: 112, mx: 0, my: 2, mw: 3, far: "jerusalem3/sky", mid: "jerusalem3/town.png", midY: 0, midP: 0.2, floor: "gibeah/wall2_floor" },
-    { id: "wall", name: "The Street Under the Wall", w: 112, mx: 0, my: 1, mw: 3, far: "jerusalem3/sky", floor: "gibeah/wall2_floor" },
+    { id: "market", name: "Market Street", w: 112, mx: 0, my: 2, mw: 3, far: "jerusalem3/sky", mid: "jerusalem3/town.png", midY: 0, midP: 0.2, floor: "jerusalem3/paving" },
+    { id: "wall", name: "The Street Under the Wall", w: 112, mx: 0, my: 1, mw: 3, far: "jerusalem3/sky", floor: "jerusalem3/paving" },
   ],
   spreads: [], card: {},
   hero: () => "king_crowned",
   build: R => cityBuild(R), update: dt => { city.arrive = Math.max(0, city.arrive - dt); },
   afterMid: (r, camX) => cityRow(r, camX), afterFar: () => {},
   drawBack: camX => cityBack(camX), draw: camX => cityPeople(camX), drawFront: () => {},
+  mapGoal: () => cityGoal(), mini: (g, r, k, across) => cityMini(g, r, across), mapFace: (x, y, s) => { if (LAND_FACE.complete && LAND_FACE.naturalWidth) ctx.drawImage(LAND_FACE, x, y, s, s); },
   drawDavid: (d, x, y) => cityDavid(d, x, y), lens: camX => cityLens(camX),
 };
 
@@ -48,7 +50,7 @@ const CITY_KIT = { j3_stall_fruit: { w: 192, h: 188 }, j3_stall_pots: { w: 182, 
   j3_baskets: { w: 69, h: 73 }, j3_crates: { w: 155, h: 107 }, j3_well: { w: 143, h: 164 }, j3_fg_cloth: { w: 205, h: 434 }, j3_fg_jar: { w: 245, h: 324 } };
 function cityBuild(R) {
   Object.assign(KIT, CITY_KIT); for (const n in CITY_KIT) kitImg(n); for (let i = 1; i < 4; i++) kitImg("j3_cloth_" + i);
-  for (const n of ["sky", "town.png", "great_wall.png", "alley_1", "alley_2", "alley_3", "alley_4", "side_1", "side_2", "side_3", "side_4", "side_5"]) roomImg("jerusalem3/" + n);   // (all loaded before he gets to them)
+  for (const n of ["sky", "town.png", "alley_floor", "paving", "great_wall.png", "alley_1", "alley_2", "alley_3", "alley_4", "side_1", "side_2", "side_3", "side_4", "side_5"]) roomImg("jerusalem3/" + n);   // (all loaded before he gets to them)
   for (let i = 1; i < 6; i++) { kitImg("house_" + i); kitImg("house_far_" + i); }
   city.people.length = city.houses.length = city.alleys.length = city.things.length = 0;
   // house: which of Glen's five, its left edge in columns; alley: from column a to b
@@ -76,6 +78,22 @@ function cityBuild(R) {
   man("wall", "benaiah_idle", 60, -1, [["Benaiah", "All quiet, my king. I've walked the wall twice today."], ["Benaiah", "The alleys all join up. If you lose one street, turn down the next."]], { k: 1 });
 }
 
+// ---- the map (levelmap.js): someone he hasn't met yet, nearest first; then off to the next place on the land map ----
+function cityGoal() {
+  const left = lmapPeople().filter(o => !lmapMet(o)), here = region.room && region.room.id;
+  if (left.length) { left.sort((a, b) => (a.p.room !== here) - (b.p.room !== here) || Math.abs(a.p.x - david.x) - Math.abs(b.p.x - david.x)); const p = left[0].p; return { room: p.room, x: p.x, text: p.room === here ? "Walk your city. Someone here would like a word." : "Turn down an alley: there are people to meet on the other street." }; }
+  return { text: landDone("twofronts") ? "You have met everyone. The city is at peace." : "You have met everyone. Next: Two Fronts. Press Start, then Back to the map." };
+}
+function cityMini(g, r, across) {
+  const sky = roomImg(r.far); if (sky) g.drawImage(sky, 0, 0, r.w * T, H);   // (the sky once, stretched: repeated, it shows a seam)
+  if (r.id === "wall") { const im = roomImg("jerusalem3/great_wall.png"); if (im) across(im, CITY.WALL_TOP, im.naturalHeight); }
+  else { const im = roomImg("jerusalem3/town.png"); if (im) g.drawImage(im, 0, 60, r.w * T, im.naturalHeight * 1.1); }
+  const X = x => x - r.c0 * T;
+  for (const a of city.alleys) if (a.room === r.id) { g.fillStyle = "#6b4a2a"; g.fillRect(X(a.x0), FOOT - 235, a.x1 - a.x0, 235); g.fillStyle = "#2e1d10"; g.beginPath(); g.moveTo(X(a.x0), FOOT); g.lineTo(X(a.x1), FOOT); g.lineTo(X((a.x0 + a.x1) / 2) + 30, FOOT - 200); g.lineTo(X((a.x0 + a.x1) / 2) - 30, FOOT - 200); g.fill(); }
+  for (const h of city.houses) if (h.room === r.id) { const im = kitImg(h.n); if (im) g.drawImage(im, X(h.x), FOOT + 4 - h.h, h.w, h.h); }
+  for (const o of city.things) if (o.room === r.id) { const K = KIT[o.n], im = kitImg(o.n); if (im) g.drawImage(im, X(o.x), FOOT + 3 - K.h, K.w, K.h); }
+}
+
 // ---- the depth ----
 const cityS = z => CITY.F / (CITY.F + z), cityHY = () => GR * T - CITY.HY;
 const cityPX = (x, z, camX) => W / 2 + (x - camX - W / 2) * cityS(z), cityPY = (up, z) => cityHY() + (FOOT - up - cityHY()) * cityS(z);   // (up: px above the street)
@@ -84,7 +102,7 @@ function cityRow(r, camX) {   // the next street's roofs, over the near ones; or
   const R_ = CITY.ROW, rel = camX - r.c0 * T;
   if (r.id === "wall") {
     const im = roomImg("jerusalem3/great_wall.png"); if (!im) return;
-    const w = im.naturalWidth, o = -((rel * CITY.WALL_P) % w + w) % w; for (let x = o; x < W; x += w - 1) ctx.drawImage(im, Math.round(x), -4); return;
+    const w = im.naturalWidth, o = -((rel * CITY.WALL_P) % w + w) % w; for (let x = o; x < W; x += w - 1) ctx.drawImage(im, Math.round(x), CITY.WALL_TOP); return;
   }
   const L = [1, 4, 3, 2, 5, 1, 3], gap = 34; let x = -rel * R_.P - 220;
   for (let i = 0; x < W; i++) { const n = L[i % L.length], s = CITY_HOUSE[n - 1], w = s.w * R_.K, h = s.h * R_.K, im = kitImg("house_far_" + n);
@@ -104,7 +122,7 @@ function cityFace(im, X, z0, z1, h, dir, dark, camX) {
 }
 function cityAlley(a, camX) {
   const x0 = a.x0 - camX, x1 = a.x1 - camX; if (x1 < -260 || x0 > W + 260) return;
-  const fl = roomImg("gibeah/wall2_floor"), N = CITY.SLICES, hy = cityHY();
+  const fl = roomImg("jerusalem3/alley_floor"), N = CITY.SLICES, hy = cityHY();
   ctx.save(); ctx.beginPath(); ctx.rect(x0 - CITY_HOUSE[a.L[0] - 1].w + 12, -300, x1 - x0 + CITY_HOUSE[a.L[0] - 1].w + CITY_HOUSE[a.R[0] - 1].w - 24, H + 600); ctx.clip();   // (no wider than its two corner houses: past them it would show through the open street)
   // what's at the far end: the other street, small and bright
   const e = CITY.DEEP, s = cityS(e + 120), im = kitImg("house_4"), hw = 428 * s, hh = 362 * s, mx = cityPX((a.x0 + a.x1) / 2, e + 120, camX);
@@ -113,7 +131,7 @@ function cityAlley(a, camX) {
   // its paving, strip by strip
   ctx.save(); ctx.beginPath(); ctx.rect(x0, hy, x1 - x0, H); ctx.clip();
   if (fl) for (let i = N - 1; i >= 0; i--) { const z0 = CITY.DEEP * (i / N) ** 1.6, z1 = CITY.DEEP * ((i + 1) / N) ** 1.6, y0 = cityPY(0, z0), y1 = cityPY(0, z1), l = cityPX(a.x0, z0, camX), r = cityPX(a.x1, z0, camX), v = z0 * 0.5 % 96;
-    ctx.drawImage(fl, 60, 12 + v, 460, Math.max(2, Math.min(108 - v, (z1 - z0) * 0.5)), l, y1 - 0.5, r - l, y0 - y1 + 1.5); ctx.fillStyle = `rgba(54,32,10,${0.34 - 0.16 * i / N})`; ctx.fillRect(l, y1 - 0.5, r - l, y0 - y1 + 1.5); }
+    ctx.drawImage(fl, 60, v, 460, Math.max(2, Math.min(108 - v, (z1 - z0) * 0.5)), l, y1 - 0.5, r - l, y0 - y1 + 1.5); ctx.fillStyle = `rgba(54,32,10,${0.34 - 0.16 * i / N})`; ctx.fillRect(l, y1 - 0.5, r - l, y0 - y1 + 1.5); }
   ctx.restore();
   // its two sides, the far block first, then the corner house
   for (const [X, dir, [hs, wl], dark] of [[a.x0, 1, a.L, 0.1], [a.x1, -1, a.R, 0.3]]) {
