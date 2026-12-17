@@ -19,6 +19,7 @@ const CITY = {
   ROW: { P: 0.62, K: 0.74, UP: 26 },   // the roofs behind: their speed, size, and how far up the street's foot stands
   WALL_TOP: 72,         // where its battlements start, px down the screen
   WALL_P: 0.8,          // the great wall's speed, behind the upper street
+  STAIRS: { X: 120, P: 0.55, UP: 60 },   // the stair street behind the King's Street: where it starts, its speed, and how far up its foot stands
 };
 const CITY_HOUSE = [{ w: 317, h: 228 }, { w: 394, h: 275 }, { w: 255, h: 466 }, { w: 428, h: 362 }, { w: 272, h: 486 }];   // (Glen's five, 12-17: tools/cut_houses.py)
 // Each side of an alley: the corner house's own side (Glen's side views), running back as deep as the house is, as high as its
@@ -33,8 +34,9 @@ const JERUSALEM3 = {
   key: "city", name: "Jerusalem", start: "market", strCap: 1, steps: [], entries: [], ownPage: false, cardName: "David",
   verse: ["Our feet are standing", "within your gates, Jerusalem!"], song: { title: "A Song of Ascents", ref: "Psalm 122, by David" },
   rooms: [
-    { id: "market", name: "Market Street", w: 112, mx: 0, my: 2, mw: 3, far: "jerusalem3/sky", mid: "jerusalem3/town.png", midY: 0, midP: 0.2, floor: "jerusalem3/paving" },
+    { id: "market", name: "Market Street", w: 112, mx: 0, my: 2, mw: 3, far: "jerusalem3/sky", mid: "jerusalem3/town.png", midY: 0, midP: 0.2, floor: "jerusalem3/paving", right: "palace" },
     { id: "wall", name: "The Street Under the Wall", w: 112, mx: 0, my: 1, mw: 3, far: "jerusalem3/sky", floor: "jerusalem3/paving" },
+    { id: "palace", name: "The King's Street", w: 100, mx: 0, my: 0, mw: 3, far: "jerusalem3/sky", floor: "jerusalem3/paving", left: "market" },   // (Glen's palace, courtyard and stair street, 12-17: up from Market Street's east end)
   ],
   spreads: [], card: {},
   hero: () => "king_crowned",
@@ -43,7 +45,8 @@ const JERUSALEM3 = {
   drawBack: camX => cityBack(camX), draw: camX => cityPeople(camX), drawFront: () => {},
   area: { src: "../maps/area_city.jpg", R: 150, rooms: {   // (Glen's painting of the city, 2026-12-17)
     market: { trail: [[314, 200], [448, 248], [595, 301], [736, 336], [909, 364], [1075, 385]], label: [960, 298] },
-    wall: { trail: [[307, 408], [435, 443], [576, 481], [736, 522], [896, 566], [973, 579]], label: [470, 548] } },
+    wall: { trail: [[307, 408], [435, 443], [576, 481], [736, 522], [896, 566], [973, 579]], label: [470, 548] },
+    palace: { trail: [[1088, 352], [1062, 262], [996, 178], [884, 132], [762, 98], [640, 72]], label: [930, 60] } },   // (up the east side, to the palace by the tent)
     ways: { "market>wall": [[[573, 326], [522, 422]], [[947, 387], [890, 544]]] } },   // (down its stairs)
   mapDone: () => lmapPeople().every(lmapMet), mapGoal: () => cityGoal(), mini: (g, r, k, across) => cityMini(g, r, across), mapFace: (x, y, s) => { if (LAND_FACE.complete && LAND_FACE.naturalWidth) ctx.drawImage(LAND_FACE, x, y, s, s); },
   drawDavid: (d, x, y) => cityDavid(d, x, y), lens: camX => cityLens(camX),
@@ -51,10 +54,11 @@ const JERUSALEM3 = {
 
 // Glen's street things (12-17, tools/cut_street.py): their sizes, put in with the region kit's (region.js KIT)
 const CITY_KIT = { j3_stall_fruit: { w: 192, h: 188 }, j3_stall_pots: { w: 182, h: 184 }, j3_cart: { w: 186, h: 121 }, j3_rug: { w: 146, h: 169 }, j3_line: { w: 180, h: 171 }, j3_jar: { w: 54, h: 73 }, j3_jars: { w: 94, h: 87 },
-  j3_baskets: { w: 69, h: 73 }, j3_crates: { w: 155, h: 107 }, j3_well: { w: 143, h: 164 }, j3_fg_cloth: { w: 205, h: 434 }, j3_fg_jar: { w: 245, h: 324 } };
+  j3_baskets: { w: 69, h: 73 }, j3_crates: { w: 155, h: 107 }, j3_well: { w: 143, h: 164 },
+  j3_palace: { w: 995, h: 500 }, j3_court: { w: 1034, h: 400 }, j3_court_wall: { w: 1058, h: 158 }, j3_fg_cloth: { w: 205, h: 434 }, j3_fg_jar: { w: 245, h: 324 } };   // (the palace street's, tools/cut_palace_street.py)
 function cityBuild(R) {
   Object.assign(KIT, CITY_KIT); for (const n in CITY_KIT) kitImg(n); for (let i = 1; i < 4; i++) kitImg("j3_cloth_" + i);
-  for (const n of ["sky", "town.png", "alley_floor", "paving", "great_wall.png", "alley_1", "alley_2", "alley_3", "alley_4", "side_1", "side_2", "side_3", "side_4", "side_5"]) roomImg("jerusalem3/" + n);   // (all loaded before he gets to them)
+  for (const n of ["sky", "town.png", "alley_floor", "paving", "great_wall.png", "alley_1", "alley_2", "alley_3", "alley_4", "side_1", "side_2", "side_3", "side_4", "side_5", "stairs.png"]) roomImg("jerusalem3/" + n);   // (all loaded before he gets to them)
   for (let i = 1; i < 6; i++) { kitImg("house_" + i); kitImg("house_far_" + i); }
   city.people.length = city.houses.length = city.alleys.length = city.things.length = 0;
   // house: which of Glen's five, its left edge in columns; alley: from column a to b
@@ -70,6 +74,10 @@ function cityBuild(R) {
   c = row("wall", [[5, 0.5], [4, 20], [3, 38.2], [2, 55], [1, 74], [5, 90.6]]);
   alley("wall", 31.9, 38.3, "market", 34, null, [4, 2], [3, 1]); alley("wall", 82.8, 90.7, "market", 86, null, [1, 3], [5, 4]);
   for (const [n, k] of [["line", 12.3], ["crates", 27.4], ["well", 47.4], ["jars", 51.9], ["line", 68], ["cart", 101.5]]) put("wall", "j3_" + n, k);
+  // the King's Street: a house, the courtyard wall running on to the fig tree's courtyard, the palace, and a house past it
+  c = R("palace"); ground(c, c + 99); const big = (n, k) => city.houses.push({ room: "palace", n, ...KIT[n], x: (c + k) * T });
+  city.houses.push({ room: "palace", n: "house_5", ...CITY_HOUSE[4], x: (c + 0.5) * T }); big("j3_court_wall", 8.6); big("j3_court", 30); big("j3_palace", 60); city.houses.push({ room: "palace", n: "house_4", ...CITY_HOUSE[3], x: (c + 88) * T });
+  put("palace", "j3_jars", 57.2);
   for (const [room, n, k, par, y] of [["market", "j3_fg_cloth", 28, 1.3, -230], ["market", "tfg_palm", 57, 1.3, -40], ["market", "j3_fg_jar", 80, 1.35, FOOT + 12], ["wall", "tfg_palm", 24, 1.3, -40], ["wall", "j3_fg_cloth", 64, 1.3, -230]]) rDeco(room, n, roomById(room).c0 + k, true, par, y);
   // the people
   const man = (room, spr, k, dir, lines, o = {}) => { const p = { room, spr, x: cityAt(room, k), y: FOOT, dir, t: Math.random() * 3, ...o }; city.people.push(p); if (lines) rTalker(p, lines); return p; };
@@ -78,8 +86,9 @@ function cityBuild(R) {
   man("market", "donkey_idle", 40.4, -1, null);
   man("market", "elder_rust_idle", 67.6, -1, [["An old man", "I remember when they said the blind and the lame could keep you out of this city."], ["An old man", "The LORD was with you, my king. That's why we stand here."]]);
   // (Glen 12-17: the five women apart, each going about her own day, at her own pace, up and down her own stretch of street)
-  for (const [room, n, k, dir, walk, a, b] of [["market", 1, 50, 1, 40, 44, 62], ["market", 2, 96, -1, 34, 84, 108], ["market", 4, 76, 1, 48, 70, 90],
+  for (const [room, n, k, dir, walk, a, b] of [["market", 1, 50, 1, 40, 44, 62], ["market", 2, 96, -1, 34, 84, 108], ["palace", 4, 40, 1, 42, 32, 54],
     ["wall", 3, 34, -1, 38, 28, 50], ["wall", 5, 80, 1, 44, 70, 96]]) man(room, "woman_" + n, k, dir, null, { walk, a: cityAt(room, a), b: cityAt(room, b) });
+  man("palace", "elder_staff_idle", 76, -1, [["An old man", "\u201cHiram king of Tyre sent messengers to David, with cedar trees, carpenters, and masons; and they built David a house.\u201d (2 Samuel 5:11)"], ["An old man", "Cedar from Lebanon, my king, and a roof over your head at last. The LORD has made you king, and he has not forgotten you."]]);
   man("wall", "boy_talk", 22, 1, [["A boy", "I can almost throw a stone over the wall. Almost!"], ["David", "Aim past it, not at it."]]);
   man("wall", "benaiah_idle", 60, -1, [["Benaiah", "All quiet, my king. I've walked the wall twice today."], ["Benaiah", "The alleys all join up. If you lose one street, turn down the next."]], { k: 1 });
 }
@@ -87,7 +96,7 @@ function cityBuild(R) {
 // ---- the map (levelmap.js): someone he hasn't met yet, nearest first; then off to the next place on the land map ----
 function cityGoal() {
   const left = lmapPeople().filter(o => !lmapMet(o)), here = region.room && region.room.id;
-  if (left.length) { left.sort((a, b) => (a.p.room !== here) - (b.p.room !== here) || Math.abs(a.p.x - david.x) - Math.abs(b.p.x - david.x)); const p = left[0].p; return { room: p.room, x: p.x, text: p.room === here ? "Walk your city. Someone here would like a word." : "Turn down an alley: there are people to meet on the other street." }; }
+  if (left.length) { left.sort((a, b) => (a.p.room !== here) - (b.p.room !== here) || Math.abs(a.p.x - david.x) - Math.abs(b.p.x - david.x)); const p = left[0].p; return { room: p.room, x: p.x, text: p.room === here ? "Walk your city. Someone here would like a word." : p.room === "palace" ? (here === "market" ? "Walk east to the end of Market Street, and climb up to the palace." : "Go up to Market Street, then east, up to the palace.") : here === "palace" ? "Walk back west, down to Market Street: there are people to meet below." : "Turn down an alley: there are people to meet on the other street." }; }
   return { text: landDone("twofronts") ? "You have met everyone. The city is at peace." : "You have met everyone. Next: Two Fronts, on the land map." };
 }
 function cityMini(g, r, across) {
@@ -113,6 +122,7 @@ function cityRow(r, camX) {   // the next street's roofs, over the near ones; or
   const L = [1, 4, 3, 2, 5, 1, 3], gap = 34; let x = -rel * R_.P - 220;
   for (let i = 0; x < W; i++) { const n = L[i % L.length], s = CITY_HOUSE[n - 1], w = s.w * R_.K, h = s.h * R_.K, im = kitImg("house_far_" + n);
     if (im && x + w > 0) ctx.drawImage(im, Math.round(x), Math.round(FOOT - R_.UP - h), w, h); x += w + gap; }
+  if (r.id === "palace") { const im = roomImg("jerusalem3/stairs.png"); if (im) ctx.drawImage(im, Math.round(CITY.STAIRS.X - rel * CITY.STAIRS.P), FOOT - CITY.STAIRS.UP - im.naturalHeight); }   // (Glen's stair street, climbing up behind)
 }
 // a flat picture running straight back from z0 to z1 along the line x = X, h px high; dir 1: an alley's left side, -1: its right
 function cityFace(im, X, z0, z1, h, dir, dark, camX) {
