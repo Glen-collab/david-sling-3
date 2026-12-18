@@ -19,6 +19,7 @@ const CITY = {
   ROW: { P: 0.62, K: 0.74, UP: 26 },   // the roofs behind: their speed, size, and how far up the street's foot stands
   WALL_TOP: 72,         // where its battlements start, px down the screen
   WALL_P: 0.8,          // the great wall's speed, behind the upper street
+  BACK_K: 0.86, BACK_UP: 12, BACK_SHADE: "brightness(0.74) saturate(0.85)",   // townspeople sat back against the houses: their size, how far up, their shade
   STAIRS: { X: 120, P: 0.55, UP: 60 },   // the stair street behind the King's Street: where it starts, its speed, and how far up its foot stands
 };
 const CITY_HOUSE = [{ w: 317, h: 228 }, { w: 394, h: 275 }, { w: 255, h: 466 }, { w: 428, h: 362 }, { w: 272, h: 486 }];   // (Glen's five, 12-17: tools/cut_houses.py)
@@ -90,9 +91,11 @@ function cityBuild(R) {
     ["wall", 3, 34, -1, 38, 28, 50], ["wall", 5, 80, 1, 44, 70, 96]]) man(room, "woman_" + n, k, dir, null, { walk, a: cityAt(room, a), b: cityAt(room, b) });
   man("palace", "elder_staff_idle", 76, -1, [["An old man", "\u201cHiram king of Tyre sent messengers to David, with cedar trees, carpenters, and masons; and they built David a house.\u201d (2 Samuel 5:11)"], ["An old man", "Cedar from Lebanon, my king, and a roof over your head at last. The LORD has made you king, and he has not forgotten you."]]);
   // (Glen's townspeople at rest, 12-18: tools/cut_townsfolk.py; three of each, every one a little different, none in a row)
-  for (const [room, spr, k, dir] of [["market", "mother_2", 23, 1], ["market", "potter_1", 57.2, 1], ["market", "pray_3", 74, 1], ["market", "bowed_2", 99, -1],
-    ["wall", "bow_1", 8, 1], ["wall", "mother_1", 45, -1], ["wall", "potter_3", 76, -1], ["wall", "bowed_3", 95, 1],
-    ["palace", "pray_2", 20, 1], ["palace", "mother_3", 36.5, 1], ["palace", "pray_1", 63, 1], ["palace", "bow_2", 69, 1], ["palace", "bowed_1", 82.5, -1], ["palace", "potter_2", 95, -1]]) man(room, spr, k, dir, null);
+  //  back: 1 sits back against the houses, a little smaller, a little higher, and in their shade (Glen 12-18, for depth)
+  for (const [room, spr, k, dir, back] of [["market", "mother_2", 23, 1, 1], ["market", "bowed_1", 47, -1, 1], ["market", "potter_1", 57.2, 1, 1], ["market", "pray_3", 74, 1], ["market", "bowed_2", 99, -1, 1],
+    ["wall", "bow_1", 8, 1], ["wall", "mother_1", 45, -1, 1], ["wall", "pray_2", 58, 1, 1], ["wall", "potter_3", 76, -1, 1], ["wall", "bowed_3", 95, 1],
+    ["palace", "pray_2", 20, 1], ["palace", "mother_3", 36.5, 1, 1], ["palace", "potter_1", 47, -1, 1], ["palace", "pray_1", 63, 1], ["palace", "bow_2", 69, 1], ["palace", "bowed_1", 82.5, -1], ["palace", "potter_2", 95, -1, 1]])
+    man(room, spr, k, dir, null, back ? { still: 1, back: 1, y: FOOT - CITY.BACK_UP, k: CITY.BACK_K } : { still: 1 });
   man("wall", "boy_talk", 22, 1, [["A boy", "I can almost throw a stone over the wall. Almost!"], ["David", "Aim past it, not at it."]]);
   man("wall", "benaiah_idle", 60, -1, [["Benaiah", "All quiet, my king. I've walked the wall twice today."], ["Benaiah", "The alleys all join up. If you lose one street, turn down the next."]], { k: 1 });
 }
@@ -187,13 +190,16 @@ function cityPeople(camX) {   // (Glen 12-17: while he walks off down an alley, 
 }
 function cityPeopleNow(camX) {
   const r = region.room; if (!r) return; const dt = Math.max(0, Math.min(0.1, (last - city.drawn) / 1000)); city.drawn = last;
-  for (const p of city.people) {
-    p.t += dt; if (p.room !== r.id) continue;
+  for (const p of city.people) p.t += dt;
+  for (const p of [...city.people.filter(p => p.back), ...city.people.filter(p => !p.back)]) {   // (those sat back first, behind the rest)
+    if (p.room !== r.id) continue;
     if (p.walk) {   // (the women's picture faces left, the rest of them right)
     p.x += p.dir * p.walk * dt; if (p.x < p.a) p.dir = 1; if (p.x > p.b) p.dir = -1; }
     const x = p.x - camX; if (x < -260 || x > W + 260) continue;
-    const near = !p.walk && p.spr !== "donkey_idle" && Math.abs(david.x - p.x) < 220 && Math.abs(david.x - p.x) > 20; if (near) p.dir = Math.sign(david.x - p.x);   // (they turn to their king)
+    const near = !p.walk && !p.still && p.spr !== "donkey_idle" && Math.abs(david.x - p.x) < 220 && Math.abs(david.x - p.x) > 20; if (near) p.dir = Math.sign(david.x - p.x);   // (they turn to their king)
+    if (p.back) { ctx.save(); ctx.filter = CITY.BACK_SHADE; }
     drawSprite(p.spr, frameOf(p.spr, p.t), x, p.y, p.spr === "maids" || p.spr.startsWith("woman_") ? -p.dir : p.dir, p.k || 1);
+    if (p.back) ctx.restore();
   }
 }
 function cityDavid(d, x, y) {
