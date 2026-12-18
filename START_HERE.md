@@ -13,6 +13,8 @@ Last updated 2026-12-16. If you're a Claude Code session or ChatGPT, read this f
 
 - **The men level up (Glen's idea, 2026-12-16):** planned in GROWTH_PLAN.md. Built so far, for Abishai: the double jump, learned at the broken wall on the road; his spear throw (R, the B key: straight ahead; Up + R: high; jars on a high ledge teach it); quick thrusts (B; Down + B low, Up + B high); his shield (hold Y / G), from the captain who runs at the end of part 3. Benaiah's jump, backflip and hurt clips are cut and wired for World 1; `?hero=benaiah#9-21` tries him in Two Fronts. Read it before planning any world.
 
+- **What David does, and every world's map (Claude's draft, 2026-12-18):** LEVELS.md. Read it before planning or building any world; its questions at the end are Glen's to answer.
+
 ## Next steps, in order
 1. Glen plays Two Fronts and says what to change.
 2. Run Part Two on the Raspberry Pi and note how smoothly it plays. No record of that test was found, and this game uses the same engine.
