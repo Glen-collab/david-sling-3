@@ -5052,8 +5052,20 @@ function drawSpecialCount() {
   hudIcon("stone", HUD_X, 52, 34, david.specialStones > 0 ? 1 : 0.45);
   hudText(`× ${david.specialStones}`, HUD_X + 44, 77);
 }
+// (Glen 12-18) Part Three: the face by the lives is whoever you're playing, in a round gold frame; HUD_FACES says where his face is
+//  in which picture (sx, sy, size). Not in the list: Part One's young David, as before.
+const HUD_FACES = { king: ["landface", 78, 22, 118], king_crowned: ["landface", 78, 22, 118], abishai: ["abishai_idle", 14, 58, 56] };
+function drawHeroFace(x, y, s) {
+  const h = REGION_ON && REGION.hero ? REGION.hero() : null, f = h && HUD_FACES[h];
+  const im = !f ? null : f[0] === "landface" ? (typeof LAND_FACE !== "undefined" && LAND_FACE.complete && LAND_FACE.naturalWidth ? LAND_FACE : null) : SPR[f[0]] && SPR[f[0]].img;
+  if (!im) return hudIcon("face", x, y, s);
+  const r = s / 2, cx = x + r, cy = y + r; ctx.save();
+  ctx.beginPath(); ctx.arc(cx, cy, r + 3, 0, 7); ctx.fillStyle = "#3a2410"; ctx.fill();
+  ctx.beginPath(); ctx.arc(cx, cy, r, 0, 7); ctx.clip(); ctx.fillStyle = "#c9a36a"; ctx.fillRect(x, y, s, s); ctx.drawImage(im, f[1], f[2], f[3], f[3], x, y, s, s); ctx.restore();
+  ctx.save(); ctx.beginPath(); ctx.arc(cx, cy, r + 1.5, 0, 7); ctx.strokeStyle = "#e7c25a"; ctx.lineWidth = 3; ctx.stroke(); ctx.restore();
+}
 function drawLivesAndOil() {
-  hudIcon("face", HUD_X, 92, 36);
+  drawHeroFace(HUD_X - 4, 88, 42);
   hudText(`× ${david.lives}`, HUD_X + 44, 118);
   // the oil flask fills as you pick olives; full = +1 life
   const f = Math.max(0, Math.min(1, david.olives / TUNE.OLIVES_PER_LIFE)), fh = 52, fy = 134;
