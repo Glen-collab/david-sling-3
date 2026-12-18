@@ -89,6 +89,10 @@ function cityBuild(R) {
   for (const [room, n, k, dir, walk, a, b] of [["market", 1, 50, 1, 40, 44, 62], ["market", 2, 96, -1, 34, 84, 108], ["palace", 4, 40, 1, 42, 32, 54],
     ["wall", 3, 34, -1, 38, 28, 50], ["wall", 5, 80, 1, 44, 70, 96]]) man(room, "woman_" + n, k, dir, null, { walk, a: cityAt(room, a), b: cityAt(room, b) });
   man("palace", "elder_staff_idle", 76, -1, [["An old man", "\u201cHiram king of Tyre sent messengers to David, with cedar trees, carpenters, and masons; and they built David a house.\u201d (2 Samuel 5:11)"], ["An old man", "Cedar from Lebanon, my king, and a roof over your head at last. The LORD has made you king, and he has not forgotten you."]]);
+  // (Glen's townspeople at rest, 12-18: tools/cut_townsfolk.py; three of each, every one a little different, none in a row)
+  for (const [room, spr, k, dir] of [["market", "mother_2", 23, 1], ["market", "potter_1", 57.2, 1], ["market", "pray_3", 74, 1], ["market", "bowed_2", 99, -1],
+    ["wall", "bow_1", 8, 1], ["wall", "mother_1", 45, -1], ["wall", "potter_3", 76, -1], ["wall", "bowed_3", 95, 1],
+    ["palace", "pray_2", 20, 1], ["palace", "mother_3", 36.5, 1], ["palace", "pray_1", 63, 1], ["palace", "bow_2", 69, 1], ["palace", "bowed_1", 82.5, -1], ["palace", "potter_2", 95, -1]]) man(room, spr, k, dir, null);
   man("wall", "boy_talk", 22, 1, [["A boy", "I can almost throw a stone over the wall. Almost!"], ["David", "Aim past it, not at it."]]);
   man("wall", "benaiah_idle", 60, -1, [["Benaiah", "All quiet, my king. I've walked the wall twice today."], ["Benaiah", "The alleys all join up. If you lose one street, turn down the next."]], { k: 1 });
 }
