@@ -1,0 +1,11 @@
+{
+  "frames": 1,
+  "frame_w": 181,
+  "frame_h": 170,
+  "ms_per_frame": 1000,
+  "loop": true,
+  "align": "feet",
+  "anchor_x": 90,
+  "anchor_y": 168,
+  "source": "townsfolk_d.png (tools/cut_townsfolk.py)"
+}

@@ -29,7 +29,7 @@ hurt, Benaiah's flip, jump, hurt and staff.
 - [ ] Benaiah: stand, walk, run, talk, swing, smash, lift
 
 ## 4. People of the city
-- [ ] Three old men, boy, girl, women walking, donkey; ~~townspeople at rest: praying, bowed, mother, potter (three of each)~~ (12-18, `tools/cut_townsfolk.py`)
+- [ ] Three old men, boy, girl, women walking, donkey; ~~townspeople at rest: praying, bowed, mother, potter (three of each); scroll reader, two elders, two kids, grinder, resting man, shepherd boy~~ (12-18, `tools/cut_townsfolk.py`)
 
 ## 5. Small things
 - [ ] Fruit, olives, hearts and the top-of-screen pictures, jars, grain sacks, olive press, campfire, the Journal's page

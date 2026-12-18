@@ -732,6 +732,18 @@ window.SPRITE_DATA = {
   "ay": 244,
   "align": "feet"
  },
+ "elders_1": {
+  "src": "../assets/sprites/elders_1.png",
+  "frames": 1,
+  "w": 189,
+  "h": 237,
+  "ms": 1000,
+  "loop": true,
+  "pingpong": false,
+  "ax": 94,
+  "ay": 235,
+  "align": "feet"
+ },
  "gath_elite_block_hold": {
   "src": "../assets/sprites/gath_elite_block_hold.png",
   "frames": 12,
@@ -802,6 +814,18 @@ window.SPRITE_DATA = {
   "pingpong": true,
   "ax": 36,
   "ay": 167,
+  "align": "feet"
+ },
+ "grind_1": {
+  "src": "../assets/sprites/grind_1.png",
+  "frames": 1,
+  "w": 181,
+  "h": 170,
+  "ms": 1000,
+  "loop": true,
+  "pingpong": false,
+  "ax": 90,
+  "ay": 168,
   "align": "feet"
  },
  "israel_cheer": {
@@ -1090,6 +1114,18 @@ window.SPRITE_DATA = {
   "pingpong": false,
   "ax": 80,
   "ay": 264,
+  "align": "feet"
+ },
+ "kids_1": {
+  "src": "../assets/sprites/kids_1.png",
+  "frames": 1,
+  "w": 143,
+  "h": 152,
+  "ms": 1000,
+  "loop": true,
+  "pingpong": false,
+  "ax": 71,
+  "ay": 150,
   "align": "feet"
  },
  "king_back_walk": {
@@ -1464,6 +1500,18 @@ window.SPRITE_DATA = {
   "ay": 267,
   "align": "feet"
  },
+ "lamb_1": {
+  "src": "../assets/sprites/lamb_1.png",
+  "frames": 1,
+  "w": 83,
+  "h": 206,
+  "ms": 1000,
+  "loop": true,
+  "pingpong": false,
+  "ax": 41,
+  "ay": 204,
+  "align": "feet"
+ },
  "maids": {
   "src": "../assets/sprites/maids.png",
   "frames": 12,
@@ -1692,6 +1740,18 @@ window.SPRITE_DATA = {
   "ay": 243,
   "align": "feet"
  },
+ "rest_1": {
+  "src": "../assets/sprites/rest_1.png",
+  "frames": 1,
+  "w": 188,
+  "h": 157,
+  "ms": 1000,
+  "loop": true,
+  "pingpong": false,
+  "ax": 94,
+  "ay": 155,
+  "align": "feet"
+ },
  "saul_soldier_alert": {
   "src": "../assets/sprites/saul_soldier_alert.png",
   "frames": 10,
@@ -1714,6 +1774,18 @@ window.SPRITE_DATA = {
   "pingpong": false,
   "ax": 59,
   "ay": 256,
+  "align": "feet"
+ },
+ "scroll_1": {
+  "src": "../assets/sprites/scroll_1.png",
+  "frames": 1,
+  "w": 163,
+  "h": 206,
+  "ms": 1000,
+  "loop": true,
+  "pingpong": false,
+  "ax": 81,
+  "ay": 204,
   "align": "feet"
  },
  "syrian_idle": {

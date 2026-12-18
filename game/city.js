@@ -93,8 +93,11 @@ function cityBuild(R) {
   // (Glen's townspeople at rest, 12-18: tools/cut_townsfolk.py; three of each, every one a little different, none in a row)
   //  back: 1 sits back against the houses, a little smaller, a little higher, and in their shade (Glen 12-18, for depth)
   for (const [room, spr, k, dir, back] of [["market", "mother_2", 23, 1, 1], ["market", "bowed_1", 47, -1, 1], ["market", "potter_1", 57.2, 1, 1], ["market", "pray_3", 74, 1], ["market", "bowed_2", 99, -1, 1],
-    ["wall", "bow_1", 8, 1], ["wall", "mother_1", 45, -1, 1], ["wall", "pray_2", 58, 1, 1], ["wall", "potter_3", 76, -1, 1], ["wall", "bowed_3", 95, 1],
-    ["palace", "pray_2", 20, 1], ["palace", "mother_3", 36.5, 1, 1], ["palace", "potter_1", 47, -1, 1], ["palace", "pray_1", 63, 1], ["palace", "bow_2", 69, 1], ["palace", "bowed_1", 82.5, -1], ["palace", "potter_2", 95, -1, 1]])
+    ["wall", "bow_1", 8, 1], ["wall", "mother_1", 46, -1, 1], ["wall", "pray_2", 58, 1, 1], ["wall", "potter_3", 76, -1, 1], ["wall", "bowed_3", 95, 1],
+    ["palace", "pray_2", 20, 1], ["palace", "mother_3", 36.5, 1, 1], ["palace", "potter_1", 47, -1, 1], ["palace", "pray_1", 63, 1], ["palace", "bow_2", 69, 1], ["palace", "bowed_1", 82.5, -1], ["palace", "potter_2", 95, -1, 1],
+    ["market", "elders_1", 4, 1], ["market", "lamb_1", 50, -1], ["market", "kids_1", 70.5, 1, 1], ["market", "grind_1", 107, -1, 1],   // (Glen's second picture, 12-18)
+    ["wall", "rest_1", 2.5, 1, 1], ["wall", "scroll_1", 19.5, 1, 1], ["wall", "elders_1", 40, -1],
+    ["palace", "lamb_1", 12, 1], ["palace", "scroll_1", 27, -1, 1], ["palace", "kids_1", 89.5, -1, 1]])
     man(room, spr, k, dir, null, back ? { still: 1, back: 1, y: FOOT - CITY.BACK_UP, k: CITY.BACK_K } : { still: 1 });
   man("wall", "boy_talk", 22, 1, [["A boy", "I can almost throw a stone over the wall. Almost!"], ["David", "Aim past it, not at it."]]);
   man("wall", "benaiah_idle", 60, -1, [["Benaiah", "All quiet, my king. I've walked the wall twice today."], ["Benaiah", "The alleys all join up. If you lose one street, turn down the next."]], { k: 1 });
