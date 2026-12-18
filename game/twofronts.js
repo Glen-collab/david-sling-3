@@ -111,7 +111,7 @@ const TWOFRONTS = {
     court: { trail: [[122, 349], [173, 320], [234, 304], [246, 339], [250, 378]], label: [173, 430] },
     road: { trail: [[253, 387], [288, 416], [358, 451], [493, 481], [576, 470], [640, 442], [717, 419], [826, 397], [896, 368], [922, 352]], label: [422, 525] },
     field: { trail: [[922, 352], [998, 307], [1088, 282], [1126, 261]], label: [1062, 365] } } },
-  mapDone: () => tfHas("tf_end"), mapGoal: () => tfGoal(), mapFace: (x, y, s) => { const q = SPR.abishai_idle; if (q) ctx.drawImage(q.img, 10, 58, 58, 58, x, y, s, s); }, mini: (g, r) => { const im = r.fort && roomImg(r.fort); if (im) tfCity(g, im, r.w * T - TF.FORT.W, 0); },
+  mapDone: () => tfHas("tf_end"), mapGoal: () => tfGoal(), mapFace: (x, y, s) => { if (drawPortrait(TF_HERO, x, y, s, 0)) return; const q = SPR.abishai_idle; if (q) ctx.drawImage(q.img, 10, 58, 58, 58, x, y, s, s); }, mini: (g, r) => { const im = r.fort && roomImg(r.fort); if (im) tfCity(g, im, r.w * T - TF.FORT.W, 0); },
   cardFace: (x, y, s) => tfFace(x, y, s),
 };
 // the crawl before its first play (region.js CRAWLS)

@@ -49,7 +49,7 @@ const JERUSALEM3 = {
     wall: { trail: [[307, 408], [435, 443], [576, 481], [736, 522], [896, 566], [973, 579]], label: [470, 548] },
     palace: { trail: [[1088, 352], [1062, 262], [996, 178], [884, 132], [762, 98], [640, 72]], label: [930, 60] } },   // (up the east side, to the palace by the tent)
     ways: { "market>wall": [[[573, 326], [522, 422]], [[947, 387], [890, 544]]] } },   // (down its stairs)
-  mapDone: () => lmapPeople().every(lmapMet), mapGoal: () => cityGoal(), mini: (g, r, k, across) => cityMini(g, r, across), mapFace: (x, y, s) => { if (LAND_FACE.complete && LAND_FACE.naturalWidth) ctx.drawImage(LAND_FACE, x, y, s, s); },
+  mapDone: () => lmapPeople().every(lmapMet), mapGoal: () => cityGoal(), mini: (g, r, k, across) => cityMini(g, r, across), mapFace: (x, y, s) => { if (!drawPortrait("king", x, y, s, 0) && LAND_FACE.complete && LAND_FACE.naturalWidth) ctx.drawImage(LAND_FACE, x, y, s, s); },
   drawDavid: (d, x, y) => cityDavid(d, x, y), lens: camX => cityLens(camX),
 };
 

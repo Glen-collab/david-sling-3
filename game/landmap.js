@@ -129,7 +129,8 @@ const LandMap = {
     });
     // David, where he is: his portrait in a gold ring above the place, bobbing
     const h = this.here, face = LAND_FACE;
-    if (h && face && face.complete && face.naturalWidth) {
+    if (h && drawPortrait("king", h.x - 30, h.y - T_.RING - 44 + Math.sin(now * 2.2) * 4 - 30, 60, 4)) {}   // (Glen's portrait, 12-18)
+    else if (h && face && face.complete && face.naturalWidth) {
       const fx = h.x, fy = h.y - T_.RING - 44 + Math.sin(now * 2.2) * 4, r = 30;
       ctx.save(); ctx.beginPath(); ctx.arc(fx, fy, r, 0, Math.PI * 2); ctx.clip(); ctx.drawImage(face, fx - r, fy - r, r * 2, r * 2); ctx.restore();
       ctx.lineWidth = 4; ctx.strokeStyle = T_.GOLD; ctx.beginPath(); ctx.arc(fx, fy, r, 0, Math.PI * 2); ctx.stroke();
